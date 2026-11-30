@@ -267,9 +267,9 @@ export function WeddingTemplateDetail({
                 <div className="progress-fill w-2/5 h-full rounded-full" />
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-subtle">
+              <div className="flex items-center justify-between gap-3 text-[10px] text-subtle">
                 <span>Género: <strong className="text-ink-soft">{template.music.genre}</strong></span>
-                <span>Auto-play sutil</span>
+                <span className="text-right">{template.music.playback}</span>
               </div>
             </div>
 
@@ -311,30 +311,16 @@ export function WeddingTemplateDetail({
             </p>
 
             <div className="grid grid-cols-3 gap-2 text-center mb-4">
-              <div className="p-2.5 rounded-2xl bg-inset border border-line-soft">
-                <span className="font-serif-luxury text-xl sm:text-2xl font-bold text-brand block">
-                  {template.photoCapacity.galleryMaxPhotos}
-                </span>
-                <span className="text-[10px] text-subtle font-light">
-                  Galería Álbum
-                </span>
-              </div>
-              <div className="p-2.5 rounded-2xl bg-inset border border-line-soft">
-                <span className="font-serif-luxury text-xl sm:text-2xl font-bold text-brand block">
-                  {template.photoCapacity.coverPhotos}
-                </span>
-                <span className="text-[10px] text-subtle font-light">
-                  Portada / Header
-                </span>
-              </div>
-              <div className="p-2.5 rounded-2xl bg-inset border border-line-soft">
-                <span className="font-serif-luxury text-xl sm:text-2xl font-bold text-brand block">
-                  {template.photoCapacity.timelinePhotos}
-                </span>
-                <span className="text-[10px] text-subtle font-light">
-                  Timeline
-                </span>
-              </div>
+              {template.photoCapacity.stats.map((stat) => (
+                <div key={stat.label} className="p-2.5 rounded-2xl bg-inset border border-line-soft">
+                  <span className="font-serif-luxury text-xl sm:text-2xl font-bold text-brand block">
+                    {stat.count}
+                  </span>
+                  <span className="text-[10px] text-subtle font-light">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
             </div>
 
             <p className="text-xs text-muted font-light leading-relaxed">

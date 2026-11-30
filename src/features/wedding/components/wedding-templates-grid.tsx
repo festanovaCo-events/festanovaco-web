@@ -67,7 +67,7 @@ export function WeddingTemplatesGrid({ templates }: WeddingTemplatesGridProps) {
         </motion.div>
       </AnimatePresence>
 
-      {totalPages > 1 && (
+      {templates.length > 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

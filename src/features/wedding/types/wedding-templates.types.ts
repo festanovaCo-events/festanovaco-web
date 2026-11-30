@@ -15,12 +15,16 @@ export interface MusicSuggestion {
   artist: string;
   genre: string;
   vibe: string;
+  playback: string;
+}
+
+export interface PhotoStat {
+  count: number;
+  label: string;
 }
 
 export interface PhotoCapacity {
-  galleryMaxPhotos: number;
-  coverPhotos: number;
-  timelinePhotos: number;
+  stats: PhotoStat[];
   description: string;
 }
 
