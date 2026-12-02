@@ -41,9 +41,8 @@ export const allCategories: HeroCategory[] = [
     id: "15-anos",
     title: "15 Años",
     subtitle: "Magia & brillo",
-    badge: "Próximamente",
-    isAvailable: false,
     href: ROUTES.fifteen,
+    isAvailable: true,
     theme: {
       ...brandTheme,
       tagline: "Mis Quince",

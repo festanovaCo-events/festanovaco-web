@@ -7,7 +7,9 @@ Sitio principal de [festanovaco.com](https://festanovaco.com). Las invitaciones 
 - Modelo 03 → `/invitations-wedding-model-03`
 - Modelo 04 → `/invitations-wedding-model-04`
 
-Los subdominios `wedding-invitations-m01/m02/m03/m04.festanovaco.com` son el origen de cada SPA Angular (destino de los rewrites). La URL pública sigue siendo `festanovaco.com/invitations-wedding-model-0X`. En Vercel, `WEDDING_APP_URL` debe apuntar a esos subdominios (con `https://`). Los proyectos Angular no deben redirigir esos hosts de vuelta a `festanovaco.com`, o se crea un bucle.
+El primer modelo de quince vive igual: la URL pública es `festanovaco.com/invitations-xv-model-01` y el origen del rewrite es `https://xv-invitations-m01.festanovaco.com` (`FIFTEEN_APP_URL`, o ese origen si la variable se omite). Los siguientes modelos se agregan en el mismo orden.
+
+Los subdominios `wedding-invitations-m01/m02/m03/m04.festanovaco.com` son el origen de cada SPA Angular de bodas (destino de los rewrites). La URL pública sigue siendo `festanovaco.com/invitations-wedding-model-0X`. En Vercel, `WEDDING_APP_URL` debe apuntar a esos subdominios (con `https://`). Los proyectos Angular no deben redirigir esos hosts de vuelta a `festanovaco.com`, o se crea un bucle.
 
 Documentación de objetivo, razones, arquitectura y alcance: [docs/arquitectura.md](./docs/arquitectura.md).
 

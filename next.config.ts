@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
         destination: `${ROUTES.invitationsWedding}/:path*`,
         permanent: true,
       },
+      {
+        source: ROUTES.legacyInvitationsFifteen,
+        destination: ROUTES.invitationsXv,
+        permanent: true,
+      },
+      {
+        source: `${ROUTES.legacyInvitationsFifteen}/:path*`,
+        destination: `${ROUTES.invitationsXv}/:path*`,
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
