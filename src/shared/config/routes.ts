@@ -1,5 +1,6 @@
 export const FIRST_WEDDING_MODEL_NUMBER = 1;
-const WEDDING_MODEL_NUMBER_WIDTH = 2;
+export const FIRST_XV_MODEL_NUMBER = 1;
+const MODEL_NUMBER_WIDTH = 2;
 
 const PATHS = {
   home: "/",
@@ -8,10 +9,12 @@ const PATHS = {
   fifteen: "/15-anos",
   /** Primer origen de WEDDING_APP_URL. */
   invitationsWedding: "/invitations-wedding-model-01",
+  /** Primer origen de FIFTEEN_APP_URL. */
+  invitationsXv: "/invitations-xv-model-01",
   invitationsBirthday: "/invitations-birthday",
-  invitationsFifteen: "/invitations-15-anos",
   /** Prefijo anterior a los modelos numerados. Sigue redirigiendo al modelo 01. */
   legacyInvitationsWedding: "/invitations-wedding",
+  legacyInvitationsFifteen: "/invitations-15-anos",
 } as const;
 
 export const SECTION_IDS = {
@@ -21,6 +24,9 @@ export const SECTION_IDS = {
   weddingFeatures: "caracteristicas",
   weddingCatalog: "catalogo",
   weddingCustom: "personalizable",
+  fifteenFeatures: "caracteristicas",
+  fifteenCatalog: "catalogo",
+  fifteenCustom: "personalizable",
 } as const;
 
 function sectionRoute(path: string, sectionId: string): string {
@@ -35,6 +41,9 @@ export const ROUTES = {
   weddingFeatures: sectionRoute(PATHS.wedding, SECTION_IDS.weddingFeatures),
   weddingCatalog: sectionRoute(PATHS.wedding, SECTION_IDS.weddingCatalog),
   weddingCustom: sectionRoute(PATHS.wedding, SECTION_IDS.weddingCustom),
+  fifteenFeatures: sectionRoute(PATHS.fifteen, SECTION_IDS.fifteenFeatures),
+  fifteenCatalog: sectionRoute(PATHS.fifteen, SECTION_IDS.fifteenCatalog),
+  fifteenCustom: sectionRoute(PATHS.fifteen, SECTION_IDS.fifteenCustom),
 } as const;
 
 export type Category = "wedding" | "birthday" | "fifteen";
@@ -45,16 +54,27 @@ export function weddingInvitationPath(modelNumber: number): string {
     throw new Error(`Número de modelo de boda inválido: ${modelNumber}`);
   }
 
-  const paddedModelNumber = String(modelNumber).padStart(
-    WEDDING_MODEL_NUMBER_WIDTH,
-    "0",
-  );
+  const paddedModelNumber = String(modelNumber).padStart(MODEL_NUMBER_WIDTH, "0");
 
   return `/invitations-wedding-model-${paddedModelNumber}`;
 }
 
 export function weddingTemplatePath(templateId: string): string {
   return `${ROUTES.wedding}/${templateId}`;
+}
+
+/** Prefijo público de un modelo de quince: `/invitations-xv-model-01`, `-02`, … */
+export function xvInvitationPath(modelNumber: number): string {
+  if (!Number.isInteger(modelNumber) || modelNumber < FIRST_XV_MODEL_NUMBER) {
+    throw new Error(`Número de modelo de quince años inválido: ${modelNumber}`);
+  }
+
+  const paddedModelNumber = String(modelNumber).padStart(MODEL_NUMBER_WIDTH, "0");
+  return `/invitations-xv-model-${paddedModelNumber}`;
+}
+
+export function fifteenTemplatePath(templateId: string): string {
+  return `${ROUTES.fifteen}/${templateId}`;
 }
 
 export function categoryPath(category: Category): string {
@@ -77,16 +97,35 @@ export function categoryPath(category: Category): string {
  * @param token — opcional
  * @param modelNumber — 1 → model-01, 2 → model-02 (por defecto 1)
  */
-export function invitationsWeddingUrl(
-  token?: string,
-  modelNumber: number = FIRST_WEDDING_MODEL_NUMBER,
-): string {
-  const path = weddingInvitationPath(modelNumber);
-
+function withOptionalToken(path: string, token?: string): string {
   if (!token) {
     return path;
   }
 
   const params = new URLSearchParams({ token });
   return `${path}?${params.toString()}`;
+}
+
+/**
+ * URL pública de una invitación de boda en el shell.
+ * @param token — opcional
+ * @param modelNumber — 1 → model-01, 2 → model-02 (por defecto 1)
+ */
+export function invitationsWeddingUrl(
+  token?: string,
+  modelNumber: number = FIRST_WEDDING_MODEL_NUMBER,
+): string {
+  return withOptionalToken(weddingInvitationPath(modelNumber), token);
+}
+
+/**
+ * URL pública de una invitación de quince años en el shell.
+ * @param token — opcional
+ * @param modelNumber — 1 → model-01, 2 → model-02 (por defecto 1)
+ */
+export function invitationsXvUrl(
+  token?: string,
+  modelNumber: number = FIRST_XV_MODEL_NUMBER,
+): string {
+  return withOptionalToken(xvInvitationPath(modelNumber), token);
 }

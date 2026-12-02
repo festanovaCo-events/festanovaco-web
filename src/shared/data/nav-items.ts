@@ -12,3 +12,9 @@ export const weddingNavItems: NavItem[] = [
   { href: ROUTES.weddingCatalog, label: "Catálogo" },
   { href: ROUTES.weddingCustom, label: "Personalizable" },
 ];
+
+export const fifteenNavItems: NavItem[] = [
+  { href: ROUTES.fifteenFeatures, label: "Características" },
+  { href: ROUTES.fifteenCatalog, label: "Catálogo" },
+  { href: ROUTES.fifteenCustom, label: "Personalizable" },
+];

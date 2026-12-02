@@ -4,7 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/shared/config/routes";
-import { homeNavItems, weddingNavItems } from "@/shared/data/nav-items";
+import {
+  fifteenNavItems,
+  homeNavItems,
+  weddingNavItems,
+} from "@/shared/data/nav-items";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
 export function SiteNavbar() {
@@ -12,7 +16,17 @@ export function SiteNavbar() {
   const pathname = usePathname();
 
   const isWeddingPage = pathname.startsWith(ROUTES.wedding);
-  const currentNavItems = isWeddingPage ? weddingNavItems : homeNavItems;
+  const isFifteenPage = pathname.startsWith(ROUTES.fifteen);
+  const currentNavItems = isWeddingPage
+    ? weddingNavItems
+    : isFifteenPage
+      ? fifteenNavItems
+      : homeNavItems;
+  const advisoryHref = isWeddingPage
+    ? ROUTES.weddingCustom
+    : isFifteenPage
+      ? ROUTES.fifteenCustom
+      : ROUTES.contact;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-line-soft bg-navbar backdrop-blur-xl transition-all duration-300">
@@ -42,7 +56,7 @@ export function SiteNavbar() {
           <ThemeToggle />
 
           <Link
-            href={isWeddingPage ? ROUTES.weddingCustom : ROUTES.contact}
+            href={advisoryHref}
             className="btn-primary btn-asesoria inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <span>Pedir Asesoría</span>
@@ -122,7 +136,7 @@ export function SiteNavbar() {
 
           <div className="pt-2">
             <Link
-              href={isWeddingPage ? ROUTES.weddingCustom : ROUTES.contact}
+              href={advisoryHref}
               onClick={() => setMobileMenuOpen(false)}
               className="btn-primary btn-asesoria w-full flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider rounded-xl active:scale-[0.98] transition-all"
             >
