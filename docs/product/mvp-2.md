@@ -10,10 +10,10 @@ El MVP 2 transforma la solución creada para una boda específica en una platafo
 
 La evolución principal consiste en separar:
 
-- el sitio comercial y el catálogo;
-- las aplicaciones de invitación;
-- el panel administrativo;
-- el API y los datos;
+- el sitio comercial y el catálogo.
+- las aplicaciones de invitación.
+- el panel administrativo.
+- el API y los datos.
 - el proceso de creación de nuevos modelos.
 
 El visitante navega por `festanovaco.com`, elige una categoría y un diseño, y abre la invitación en el mismo dominio. Internamente, el sitio comercial está construido con Next.js y cada modelo de invitación puede desplegarse como una aplicación Angular independiente.
@@ -26,13 +26,13 @@ El MVP 2 está **en desarrollo**. Bodas es la única categoría activa de extrem
 
 El [MVP 1](./mvp-1.md) validó:
 
-- una boda real;
-- panel administrativo;
-- carga de invitados;
-- enlaces con token;
-- RSVP;
-- cupos y acompañantes;
-- expiración;
+- una boda real.
+- panel administrativo.
+- carga de invitados.
+- enlaces con token.
+- RSVP.
+- cupos y acompañantes.
+- expiración.
 - invitación web desplegada.
 
 La limitación principal era que la solución estaba ligada a una boda y a un diseño concreto. Crear una nueva invitación implicaba duplicar y modificar código sin un proceso uniforme, y no existía un sitio comercial para mostrar alternativas.
@@ -43,13 +43,13 @@ La limitación principal era que la solución estaba ligada a una boda y a un di
 
 Para convertir el MVP 1 en un producto comercial se necesita:
 
-- mostrar diferentes estilos antes de cotizar;
-- publicar varios modelos simultáneamente;
-- evitar que un modelo afecte a los demás;
-- conservar una sola marca y dominio;
-- reutilizar RSVP, expiración y servicios comunes;
-- crear nuevos modelos de forma repetible;
-- preparar la plataforma para otros tipos de evento;
+- mostrar diferentes estilos antes de cotizar.
+- publicar varios modelos simultáneamente.
+- evitar que un modelo afecte a los demás.
+- conservar una sola marca y dominio.
+- reutilizar RSVP, expiración y servicios comunes.
+- crear nuevos modelos de forma repetible.
+- preparar la plataforma para otros tipos de evento.
 - permitir que equipos React y Angular trabajen sin reescribir todo.
 
 ---
@@ -107,44 +107,44 @@ El alcance comercial del MVP 2 incluye las seis categorías, pero el alcance imp
 
 El visitante entra a la página principal y puede:
 
-- conocer la propuesta de FestanovaCo;
-- explorar tipos de celebración;
-- entender el proceso;
-- consultar preguntas frecuentes;
+- conocer la propuesta de FestanovaCo.
+- explorar tipos de celebración.
+- entender el proceso.
+- consultar preguntas frecuentes.
 - contactar por WhatsApp o correo.
 
 ### Catálogo de bodas
 
 La landing de bodas incluye:
 
-- presentación de la categoría;
-- beneficios y módulos incluidos;
-- catálogo paginado;
-- acceso a fichas de modelos;
+- presentación de la categoría.
+- beneficios y módulos incluidos.
+- catálogo paginado.
+- acceso a fichas de modelos.
 - contacto y cotización.
 
 ### Detalle del modelo
 
 Cada ficha puede mostrar:
 
-- nombre y número;
-- estilo;
-- descripción;
-- historia conceptual;
-- paleta de colores;
-- música sugerida;
-- capacidad de fotografías;
-- módulos incluidos;
-- opciones de personalización;
-- acceso a demostración;
+- nombre y número.
+- estilo.
+- descripción.
+- historia conceptual.
+- paleta de colores.
+- música sugerida.
+- capacidad de fotografías.
+- módulos incluidos.
+- opciones de personalización.
+- acceso a demostración.
 - mensaje de cotización.
 
 ### Proceso comercial
 
 El proceso comunicado al cliente es:
 
-1. elegir evento y estilo;
-2. compartir fecha, fotografías, música, itinerario, vestimenta y ubicación;
+1. elegir evento y estilo.
+2. compartir fecha, fotografías, música, itinerario, vestimenta y ubicación.
 3. recibir un enlace exclusivo con RSVP.
 
 En esta fase, la personalización continúa siendo principalmente asistida por una persona mediante WhatsApp, correo y panel administrativo.
@@ -155,15 +155,15 @@ En esta fase, la personalización continúa siendo principalmente asistida por u
 
 El repositorio contiene diez propuestas editoriales:
 
-1. Cartagena Romance;
-2. Botanical Serenade;
-3. Minimalist Couture;
-4. Carta Terracota;
-5. modelo editorial 05;
-6. modelo editorial 06;
-7. modelo editorial 07;
-8. modelo editorial 08;
-9. modelo editorial 09;
+1. Cartagena Romance.
+2. Botanical Serenade.
+3. Minimalist Couture.
+4. Carta Terracota.
+5. modelo editorial 05.
+6. modelo editorial 06.
+7. modelo editorial 07.
+8. modelo editorial 08.
+9. modelo editorial 09.
 10. Timeless Ivory.
 
 Los nombres exactos y sus metadatos viven en `src/features/wedding/data/wedding-templates-data.ts`.
@@ -177,9 +177,9 @@ Los nombres exactos y sus metadatos viven en `src/features/wedding/data/wedding-
 
 ### Categorías editoriales de diseño
 
-- clásica;
-- moderna;
-- botánica;
+- clásica.
+- moderna.
+- botánica.
 - destino.
 
 Estas categorías describen estilos de plantillas de boda y no deben confundirse con tipos de evento.
@@ -192,50 +192,50 @@ Estas categorías describen estilos de plantillas de boda y no deben confundirse
 
 Origen del MVP 1:
 
-- boda de Jorge y Yina;
-- portada, cuenta regresiva y eventos;
-- galería;
-- instrucciones;
-- regalos;
-- Instagram;
-- RSVP;
-- vencimiento;
+- boda de Jorge y Yina.
+- portada, cuenta regresiva y eventos.
+- galería.
+- instrucciones.
+- regalos.
+- Instagram.
+- RSVP.
+- vencimiento.
 - temas navy y forest.
 
 ### Modelo 02
 
 Añade una composición visual diferente y secciones como:
 
-- hero;
-- presentación;
-- eventos;
-- cronología;
-- pases;
-- regalos;
-- RSVP;
-- indicación para adultos;
+- hero.
+- presentación.
+- eventos.
+- cronología.
+- pases.
+- regalos.
+- RSVP.
+- indicación para adultos.
 - pie de página propio.
 
 ### Modelo 03
 
 Modelo derivado de la base compartida con:
 
-- hero propio;
-- eventos;
-- regalos;
-- RSVP;
-- cierre;
+- hero propio.
+- eventos.
+- regalos.
+- RSVP.
+- cierre.
 - reproductor musical.
 
 ### Modelo 04
 
 Modelo con identidad visual propia:
 
-- hero;
-- cuenta regresiva;
-- eventos;
-- regalos;
-- RSVP;
+- hero.
+- cuenta regresiva.
+- eventos.
+- regalos.
+- RSVP.
 - cierre.
 
 ### Modelos 05 a 10
@@ -252,50 +252,50 @@ Repositorio: `festanovaco-web`.
 
 Tecnologías:
 
-- Next.js 16;
-- React 19;
-- TypeScript;
-- Tailwind CSS 4;
-- Motion;
+- Next.js 16.
+- React 19.
+- TypeScript.
+- Tailwind CSS 4.
+- Motion.
 - App Router.
 
 Responsabilidades:
 
-- página principal;
-- categorías;
-- SEO;
-- catálogo;
-- fichas de modelos;
-- contacto;
-- navegación;
-- tema claro y oscuro;
+- página principal.
+- categorías.
+- SEO.
+- catálogo.
+- fichas de modelos.
+- contacto.
+- navegación.
+- tema claro y oscuro.
 - rewrites hacia las invitaciones.
 
 ### Aplicaciones de invitación
 
 Repositorios:
 
-- `wedding-model-01`;
-- `wedding-model-02`;
-- `wedding-model-03`;
-- `wedding-model-04`;
+- `wedding-model-01`.
+- `wedding-model-02`.
+- `wedding-model-03`.
+- `wedding-model-04`.
 - futuros modelos.
 
 Tecnología principal:
 
-- Angular 18;
-- TypeScript;
-- Tailwind CSS;
+- Angular 18.
+- TypeScript.
+- Tailwind CSS.
 - aplicaciones SPA.
 
 Responsabilidades:
 
-- experiencia pública;
-- presentación visual;
-- información de la celebración;
-- RSVP;
-- cupos y acompañantes;
-- vencimiento;
+- experiencia pública.
+- presentación visual.
+- información de la celebración.
+- RSVP.
+- cupos y acompañantes.
+- vencimiento.
 - mapas, música y recursos.
 
 ### Panel administrativo
@@ -304,12 +304,12 @@ Repositorio: `admin-festanovaco`.
 
 Responsabilidades reutilizadas del MVP 1:
 
-- autenticación;
-- eventos;
-- configuración de boda;
-- recursos;
-- importación de invitados;
-- consulta de RSVP;
+- autenticación.
+- eventos.
+- configuración de boda.
+- recursos.
+- importación de invitados.
+- consulta de RSVP.
 - copia y exportación de enlaces.
 
 El panel no forma parte del repositorio del shell, pero sigue siendo una pieza de la plataforma.
@@ -318,13 +318,13 @@ El panel no forma parte del repositorio del shell, pero sigue siendo una pieza d
 
 Responsabilidades evidenciadas por los clientes:
 
-- autenticación;
-- cuentas;
-- eventos;
-- configuración;
-- recursos;
-- invitaciones;
-- tokens;
+- autenticación.
+- cuentas.
+- eventos.
+- configuración.
+- recursos.
+- invitaciones.
+- tokens.
 - RSVP.
 
 El backend no se encuentra en los repositorios revisados para estos documentos.
@@ -364,10 +364,10 @@ festanovaco.com/invitations-wedding-model-04?token=...
 
 Esta arquitectura:
 
-- conserva un solo dominio de marca;
-- permite despliegues independientes;
-- evita mezclar Angular y React en el mismo documento;
-- permite reutilizar aplicaciones existentes;
+- conserva un solo dominio de marca.
+- permite despliegues independientes.
+- evita mezclar Angular y React en el mismo documento.
+- permite reutilizar aplicaciones existentes.
 - reduce el impacto de cambios entre modelos.
 
 ### Alternativas descartadas
@@ -400,9 +400,9 @@ origen-modelo-01,origen-modelo-02,origen-modelo-03,origen-modelo-04
 
 El orden determina la correspondencia:
 
-- primer origen → modelo 01;
-- segundo origen → modelo 02;
-- tercer origen → modelo 03;
+- primer origen → modelo 01.
+- segundo origen → modelo 02.
+- tercer origen → modelo 03.
 - cuarto origen → modelo 04.
 
 Cada modelo recibe dos reglas:
@@ -431,28 +431,28 @@ Su objetivo es reducir el trabajo repetido al crear una nueva invitación.
 
 ### Contenido común
 
-- estructura Angular;
-- layout;
-- acceso por token;
-- servicios de invitación;
-- RSVP;
-- vencimiento;
-- estado compartido;
-- música;
-- temas;
-- mocks;
-- scripts;
+- estructura Angular.
+- layout.
+- acceso por token.
+- servicios de invitación.
+- RSVP.
+- vencimiento.
+- estado compartido.
+- música.
+- temas.
+- mocks.
+- scripts.
 - configuración de Vercel.
 
 ### Contenido específico del modelo
 
-- identidad visual;
-- componentes;
-- composición de página;
-- copy;
-- recursos;
-- datos de ejemplo;
-- paleta;
+- identidad visual.
+- componentes.
+- composición de página.
+- copy.
+- recursos.
+- datos de ejemplo.
+- paleta.
 - tipografía.
 
 ### Proceso de creación
@@ -474,10 +474,10 @@ Su objetivo es reducir el trabajo repetido al crear una nueva invitación.
 
 Los modelos recientes incluyen `model.identity.json`, utilizado para generar:
 
-- identificador;
-- nombre de paquete;
-- prefijo;
-- configuración Angular;
+- identificador.
+- nombre de paquete.
+- prefijo.
+- configuración Angular.
 - configuración de despliegue.
 
 El modelo 02 es anterior a este proceso y mantiene parte de su configuración de forma manual.
@@ -488,19 +488,19 @@ El modelo 02 es anterior a este proceso y mantiene parte de su configuración de
 
 Los modelos reutilizan, con variaciones según su antigüedad:
 
-- consulta de invitación por token;
-- API HTTP;
-- estado de carga y error;
-- aceptación y rechazo;
-- cupos y acompañantes;
-- modal de confirmación;
-- guía de RSVP;
-- página expirada;
-- música de fondo;
-- layout;
-- temas;
-- mocks;
-- utilidades de fechas;
+- consulta de invitación por token.
+- API HTTP.
+- estado de carga y error.
+- aceptación y rechazo.
+- cupos y acompañantes.
+- modal de confirmación.
+- guía de RSVP.
+- página expirada.
+- música de fondo.
+- layout.
+- temas.
+- mocks.
+- utilidades de fechas.
 - generación de entorno.
 
 ### Limitación de la reutilización
@@ -509,8 +509,8 @@ La base común está copiada dentro de varios repositorios. No es un paquete com
 
 Consecuencia:
 
-- corregir un error en un modelo no actualiza automáticamente los demás;
-- los cambios deben portarse o sincronizarse manualmente;
+- corregir un error en un modelo no actualiza automáticamente los demás.
+- los cambios deben portarse o sincronizarse manualmente.
 - pueden aparecer diferencias de comportamiento entre modelos.
 
 Esta decisión conserva independencia, pero aumenta el costo de mantenimiento.
@@ -570,45 +570,45 @@ La arquitectura no obliga a que todos los modelos compartan exactamente la misma
 
 ### Implementado
 
-- shell comercial;
-- home;
-- landing de bodas;
-- catálogo de diez propuestas;
-- páginas de detalle;
-- contacto por WhatsApp y correo;
-- cuatro repositorios de modelos de boda;
-- rewrites configurables;
-- rutas públicas con prefijo;
-- plantilla para nuevos modelos;
-- proceso de sellado;
-- panel administrativo reutilizable;
-- RSVP y expiración en los modelos;
-- soporte opcional de rutas para cumpleaños y 15 años;
+- shell comercial.
+- home.
+- landing de bodas.
+- catálogo de diez propuestas.
+- páginas de detalle.
+- contacto por WhatsApp y correo.
+- cuatro repositorios de modelos de boda.
+- rewrites configurables.
+- rutas públicas con prefijo.
+- plantilla para nuevos modelos.
+- proceso de sellado.
+- panel administrativo reutilizable.
+- RSVP y expiración en los modelos.
+- soporte opcional de rutas para cumpleaños y 15 años.
 - páginas “Próximamente”.
 
 ### Parcial
 
-- conexión de las cuatro demos depende de variables de producción;
-- catálogo 05 a 10 sin aplicación correspondiente;
-- continuidad de tema depende de cada modelo;
-- proceso común coexistiendo con modelos antiguos;
-- administración enfocada en bodas;
+- conexión de las cuatro demos depende de variables de producción.
+- catálogo 05 a 10 sin aplicación correspondiente.
+- continuidad de tema depende de cada modelo.
+- proceso común coexistiendo con modelos antiguos.
+- administración enfocada en bodas.
 - personalización todavía manual.
 
 ### Pendiente
 
-- invitaciones de 15 años;
-- invitaciones de cumpleaños;
-- invitaciones empresariales;
-- invitaciones de graduación;
-- invitaciones de baby shower;
-- landings dedicadas para empresarial, graduación y baby shower;
-- configuración administrativa por categoría;
-- contratos de datos específicos por categoría;
-- modelos 05 a 10;
-- automatización de publicación;
-- analítica real;
-- pruebas end-to-end;
+- invitaciones de 15 años.
+- invitaciones de cumpleaños.
+- invitaciones empresariales.
+- invitaciones de graduación.
+- invitaciones de baby shower.
+- landings dedicadas para empresarial, graduación y baby shower.
+- configuración administrativa por categoría.
+- contratos de datos específicos por categoría.
+- modelos 05 a 10.
+- automatización de publicación.
+- analítica real.
+- pruebas end-to-end.
 - estrategia para sincronizar correcciones entre modelos.
 
 ---
@@ -617,16 +617,16 @@ La arquitectura no obliga a que todos los modelos compartan exactamente la misma
 
 El MVP 2 completo debería cumplir:
 
-- al menos una invitación operativa por cada categoría anunciada;
-- landing o flujo público por categoría;
-- configuración administrativa compatible;
-- contrato de datos definido;
-- demo accesible desde catálogo;
-- personalización y publicación verificadas;
-- RSVP funcional cuando aplique;
-- despliegue documentado;
-- pruebas mínimas del flujo crítico;
-- contacto y cotización con datos reales;
+- al menos una invitación operativa por cada categoría anunciada.
+- landing o flujo público por categoría.
+- configuración administrativa compatible.
+- contrato de datos definido.
+- demo accesible desde catálogo.
+- personalización y publicación verificadas.
+- RSVP funcional cuando aplique.
+- despliegue documentado.
+- pruebas mínimas del flujo crítico.
+- contacto y cotización con datos reales.
 - métricas de uso y conversión.
 
 Con el estado actual, el MVP 2 puede considerarse validado para **múltiples modelos de boda**, pero no terminado para **múltiples categorías de evento**.
@@ -639,8 +639,8 @@ Con el estado actual, el MVP 2 puede considerarse validado para **múltiples mod
 
 Comandos disponibles:
 
-- lint;
-- typecheck;
+- lint.
+- typecheck.
 - build.
 
 No se encontraron pruebas unitarias o end-to-end en el repositorio del shell.
@@ -649,12 +649,12 @@ No se encontraron pruebas unitarias o end-to-end en el repositorio del shell.
 
 Los modelos y la plantilla incluyen pruebas para partes como:
 
-- servicios de invitación;
-- estado;
-- confirmación;
-- vencimiento;
-- temas;
-- generación de recursos;
+- servicios de invitación.
+- estado.
+- confirmación.
+- vencimiento.
+- temas.
+- generación de recursos.
 - cuenta regresiva en algunos modelos.
 
 No se encontró una suite end-to-end común que pruebe:
@@ -709,32 +709,32 @@ Los componentes pueden funcionar de manera aislada mientras falla el flujo integ
 
 ### Comerciales
 
-- visitas por categoría;
-- aperturas de ficha;
-- aperturas de demo;
-- contactos por modelo;
-- cotizaciones;
-- conversión a evento publicado;
-- modelos más solicitados;
+- visitas por categoría.
+- aperturas de ficha.
+- aperturas de demo.
+- contactos por modelo.
+- cotizaciones.
+- conversión a evento publicado.
+- modelos más solicitados.
 - categorías más solicitadas.
 
 ### Operativas
 
-- tiempo de personalización;
-- tiempo de publicación;
-- errores por despliegue;
-- incidencias por modelo;
-- correcciones replicadas entre repositorios;
+- tiempo de personalización.
+- tiempo de publicación.
+- errores por despliegue.
+- incidencias por modelo.
+- correcciones replicadas entre repositorios.
 - eventos administrados por mes.
 
 ### Invitaciones
 
-- enlaces creados;
-- invitaciones abiertas;
-- aceptación;
-- rechazo;
-- pendientes;
-- acompañantes;
+- enlaces creados.
+- invitaciones abiertas.
+- aceptación.
+- rechazo.
+- pendientes.
+- acompañantes.
 - tiempo hasta RSVP.
 
 ---
@@ -743,13 +743,13 @@ Los componentes pueden funcionar de manera aislada mientras falla el flujo integ
 
 El MVP 2 debe demostrar que FestanovaCo puede dejar de ser una sola invitación y convertirse en una plataforma:
 
-- con marca propia;
-- catálogo;
-- varios diseños;
-- arquitectura multi-repositorio;
-- despliegues independientes;
-- administración central;
-- base técnica reutilizable;
+- con marca propia.
+- catálogo.
+- varios diseños.
+- arquitectura multi-repositorio.
+- despliegues independientes.
+- administración central.
+- base técnica reutilizable.
 - capacidad de crecer por categoría.
 
 La validación actual es sólida para múltiples modelos de boda. La siguiente validación de producto consiste en completar una segunda categoría con un evento real y comprobar que el patrón no depende exclusivamente del dominio de bodas.
@@ -760,22 +760,22 @@ La validación actual es sólida para múltiples modelos de boda. La siguiente v
 
 El MVP 2 aporta:
 
-- catálogo;
-- plantillas;
-- aplicaciones desplegables;
-- panel;
-- API;
-- contratos de invitación;
+- catálogo.
+- plantillas.
+- aplicaciones desplegables.
+- panel.
+- API.
+- contratos de invitación.
 - operación real.
 
 El [MVP 3](./mvp-3.md) utiliza esta base para reducir el trabajo manual mediante:
 
-- descripción del evento en lenguaje natural;
-- propuesta estructurada;
-- contenido y estilo recomendados;
-- detección de datos faltantes;
-- previsualización;
-- revisión humana;
+- descripción del evento en lenguaje natural.
+- propuesta estructurada.
+- contenido y estilo recomendados.
+- detección de datos faltantes.
+- previsualización.
+- revisión humana.
 - publicación controlada.
 
 La IA no reemplaza la arquitectura del MVP 2; la utiliza como sistema de entrega.
@@ -787,7 +787,7 @@ La IA no reemplaza la arquitectura del MVP 2; la utiliza como sistema de entrega
 ### Shell
 
 - `festanovaco-web/README.md`
-- `festanovaco-web/docs/arquitectura.md`
+- `festanovaco-web/docs/architecture/arquitectura.md`
 - `festanovaco-web/src/features/home/`
 - `festanovaco-web/src/features/wedding/`
 - `festanovaco-web/src/features/birthday/`

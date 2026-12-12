@@ -20,11 +20,11 @@ La meta no es añadir un chatbot, sino reducir el tiempo entre la solicitud y el
 
 El primer MVP fue una invitación digital utilizada en la boda de un familiar. Permitió validar el flujo completo con un evento real:
 
-- acceso mediante enlace único y token;
-- experiencia web adaptable a dispositivos móviles;
-- información de la celebración;
-- confirmación de asistencia;
-- control de vigencia de la invitación;
+- acceso mediante enlace único y token.
+- experiencia web adaptable a dispositivos móviles.
+- información de la celebración.
+- confirmación de asistencia.
+- control de vigencia de la invitación.
 - integración con el backend y operación desde un panel administrativo.
 
 Referencias:
@@ -38,21 +38,21 @@ El token real no se incluye en este documento porque funciona como identificador
 
 El segundo MVP amplía el producto para aceptar más clientes, modelos y tipos de evento:
 
-- bodas;
-- 15 años;
-- cumpleaños;
-- eventos empresariales;
-- graduaciones;
+- bodas.
+- 15 años.
+- cumpleaños.
+- eventos empresariales.
+- graduaciones.
 - baby showers.
 
 También introduce:
 
-- sitio comercial en Next.js;
-- catálogo de modelos;
-- páginas de detalle;
-- contacto y cotización;
-- múltiples aplicaciones de invitación;
-- despliegues independientes bajo el dominio `festanovaco.com`;
+- sitio comercial en Next.js.
+- catálogo de modelos.
+- páginas de detalle.
+- contacto y cotización.
+- múltiples aplicaciones de invitación.
+- despliegues independientes bajo el dominio `festanovaco.com`.
 - administración central en `admin.festanovaco.com`.
 
 #### Estado comprobado en este repositorio
@@ -85,10 +85,10 @@ El tercer MVP añade una capa de inteligencia sobre la plataforma construida en 
 
 El proceso actual requiere recopilar información por chat, interpretar referencias, redactar textos, escoger una plantilla y trasladar manualmente los datos. Esto produce varios problemas:
 
-- el primer borrador puede tardar entre 24 y 48 horas;
-- los datos pueden llegar incompletos o desordenados;
-- las revisiones se repiten por WhatsApp;
-- la calidad depende del tiempo disponible de la persona que personaliza;
+- el primer borrador puede tardar entre 24 y 48 horas.
+- los datos pueden llegar incompletos o desordenados.
+- las revisiones se repiten por WhatsApp.
+- la calidad depende del tiempo disponible de la persona que personaliza.
 - crecer a más categorías aumenta el trabajo operativo.
 
 El MVP 3 debe reducir ese trabajo sin eliminar la revisión humana.
@@ -105,15 +105,15 @@ Ejemplo de entrada:
 
 La plataforma transforma esta descripción, junto con los datos del formulario, en una propuesta que incluya:
 
-- plantilla recomendada;
-- título y texto de bienvenida;
-- historia o presentación de los anfitriones;
-- paleta de colores compatible;
-- tono de comunicación;
-- sugerencia musical;
-- módulos recomendados;
-- textos de itinerario, vestimenta, ubicación y RSVP;
-- lista de información faltante;
+- plantilla recomendada.
+- título y texto de bienvenida.
+- historia o presentación de los anfitriones.
+- paleta de colores compatible.
+- tono de comunicación.
+- sugerencia musical.
+- módulos recomendados.
+- textos de itinerario, vestimenta, ubicación y RSVP.
+- lista de información faltante.
 - advertencias sobre datos que requieren confirmación.
 
 ### Decisión técnica principal
@@ -142,12 +142,12 @@ El contrato definitivo debe versionarse y validarse en el servidor. Cada categor
 
 ### Por qué esta solución
 
-- aprovecha las plantillas y aplicaciones que ya existen;
-- evita ejecutar código inventado por un modelo;
-- permite validar cada campo antes de guardar;
-- facilita previsualización, edición y auditoría;
-- controla costos y tiempos de respuesta;
-- hace posible cambiar de proveedor de IA;
+- aprovecha las plantillas y aplicaciones que ya existen.
+- evita ejecutar código inventado por un modelo.
+- permite validar cada campo antes de guardar.
+- facilita previsualización, edición y auditoría.
+- controla costos y tiempos de respuesta.
+- hace posible cambiar de proveedor de IA.
 - permite medir la calidad con casos repetibles.
 
 ---
@@ -156,32 +156,32 @@ El contrato definitivo debe versionarse y validarse en el servidor. Cada categor
 
 ### Incluido
 
-- flujo guiado para bodas como primera categoría;
-- entrada en lenguaje natural;
-- formulario con datos obligatorios;
-- generación de una propuesta estructurada;
-- selección de una plantilla compatible;
-- generación y reescritura de textos;
-- recomendación de paleta, música y módulos;
-- detección de información faltante;
-- previsualización antes de publicar;
-- edición manual de cada campo;
-- regeneración por sección;
-- guardado de borradores;
-- revisión y aprobación administrativa;
-- registro de versión, estado y fecha de generación;
+- flujo guiado para bodas como primera categoría.
+- entrada en lenguaje natural.
+- formulario con datos obligatorios.
+- generación de una propuesta estructurada.
+- selección de una plantilla compatible.
+- generación y reescritura de textos.
+- recomendación de paleta, música y módulos.
+- detección de información faltante.
+- previsualización antes de publicar.
+- edición manual de cada campo.
+- regeneración por sección.
+- guardado de borradores.
+- revisión y aprobación administrativa.
+- registro de versión, estado y fecha de generación.
 - métricas de tiempo, costo, errores y aceptación.
 
 ### No incluido inicialmente
 
-- generación libre de código;
-- publicación completamente automática;
-- clonación de diseños desde una URL;
-- creación de imágenes o videos por IA;
-- entrenamiento de un modelo propio;
-- reemplazo del panel administrativo;
-- decisiones automáticas sobre pagos, cupos o RSVP;
-- conversación abierta con invitados;
+- generación libre de código.
+- publicación completamente automática.
+- clonación de diseños desde una URL.
+- creación de imágenes o videos por IA.
+- entrenamiento de un modelo propio.
+- reemplazo del panel administrativo.
+- decisiones automáticas sobre pagos, cupos o RSVP.
+- conversación abierta con invitados.
 - generación simultánea para todas las categorías.
 
 ### Orden de expansión
@@ -205,11 +205,11 @@ Quiere obtener rápidamente una invitación atractiva sin saber diseño, redacci
 
 Necesita:
 
-- instrucciones sencillas;
-- una primera propuesta en pocos minutos;
-- control sobre la información generada;
-- claridad sobre qué falta;
-- previsualización antes de compartir;
+- instrucciones sencillas.
+- una primera propuesta en pocos minutos.
+- control sobre la información generada.
+- claridad sobre qué falta.
+- previsualización antes de compartir.
 - posibilidad de solicitar ayuda humana.
 
 ### Administrador
@@ -218,12 +218,12 @@ Quiere atender más eventos sin perder calidad.
 
 Necesita:
 
-- ver borradores pendientes;
-- comparar contenido original y generado;
-- corregir campos;
-- aprobar o rechazar;
-- conocer costos y errores;
-- publicar solo configuraciones válidas;
+- ver borradores pendientes.
+- comparar contenido original y generado.
+- corregir campos.
+- aprobar o rechazar.
+- conocer costos y errores.
+- publicar solo configuraciones válidas.
 - consultar quién generó y modificó cada versión.
 
 ### Invitado
@@ -246,22 +246,22 @@ El formulario separa:
 
 **Datos obligatorios**
 
-- nombres;
-- fecha y hora;
-- lugar;
-- fecha límite de RSVP;
-- datos de contacto;
+- nombres.
+- fecha y hora.
+- lugar.
+- fecha límite de RSVP.
+- datos de contacto.
 - idioma.
 
 **Datos opcionales**
 
-- historia;
-- fotos;
-- música;
-- itinerario;
-- código de vestimenta;
-- mesa de regalos o lluvia de sobres;
-- instrucciones de transporte;
+- historia.
+- fotos.
+- música.
+- itinerario.
+- código de vestimenta.
+- mesa de regalos o lluvia de sobres.
+- instrucciones de transporte.
 - tono y referencias visuales.
 
 La IA nunca debe inventar datos obligatorios ausentes.
@@ -270,32 +270,32 @@ La IA nunca debe inventar datos obligatorios ausentes.
 
 El backend combina:
 
-- datos confirmados por el cliente;
-- descripción libre;
-- reglas de la categoría;
-- capacidades de la plantilla;
-- guía de voz de FestanovaCo;
+- datos confirmados por el cliente.
+- descripción libre.
+- reglas de la categoría.
+- capacidades de la plantilla.
+- guía de voz de FestanovaCo.
 - esquema de salida.
 
 ### 4. Validar
 
 Antes de guardar:
 
-- validar el esquema;
-- rechazar módulos incompatibles;
-- comprobar límites de longitud;
-- detectar campos obligatorios ausentes;
-- filtrar contenido inseguro;
+- validar el esquema.
+- rechazar módulos incompatibles.
+- comprobar límites de longitud.
+- detectar campos obligatorios ausentes.
+- filtrar contenido inseguro.
 - separar hechos confirmados de sugerencias.
 
 ### 5. Editar y previsualizar
 
 El cliente puede:
 
-- editar directamente;
-- aceptar o descartar sugerencias;
-- regenerar solo una sección;
-- cambiar tono;
+- editar directamente.
+- aceptar o descartar sugerencias.
+- regenerar solo una sección.
+- cambiar tono.
 - comparar la última versión con la anterior.
 
 ### 6. Aprobar y publicar
@@ -310,33 +310,33 @@ El administrador revisa la propuesta. Solo una versión aprobada puede convertir
 
 **Shell Next.js**
 
-- landing del producto de IA;
-- inicio del flujo;
-- formulario o acceso al configurador;
+- landing del producto de IA.
+- inicio del flujo.
+- formulario o acceso al configurador.
 - marketing, catálogo y SEO.
 
 **Backend/API**
 
-- autenticación y autorización;
-- almacenamiento de solicitudes y versiones;
-- construcción del contexto;
-- llamada al proveedor de IA;
-- validación del resultado;
-- límites de uso;
+- autenticación y autorización.
+- almacenamiento de solicitudes y versiones.
+- construcción del contexto.
+- llamada al proveedor de IA.
+- validación del resultado.
+- límites de uso.
 - auditoría y métricas.
 
 **Panel administrativo**
 
-- cola de revisión;
-- edición;
-- aprobación;
-- publicación;
+- cola de revisión.
+- edición.
+- aprobación.
+- publicación.
 - seguimiento de errores y costos.
 
 **Aplicaciones de invitación**
 
-- renderizar una configuración aprobada;
-- conservar RSVP, expiración y experiencia del invitado;
+- renderizar una configuración aprobada.
+- conservar RSVP, expiración y experiencia del invitado.
 - no llamar directamente al proveedor de IA.
 
 ### Flujo técnico
@@ -431,17 +431,17 @@ Las metas deben revisarse después de los primeros diez eventos reales.
 
 El MVP 3 se considera funcional cuando:
 
-- un cliente puede crear un borrador de boda;
-- el sistema impide generar sin los datos mínimos definidos;
-- la respuesta de IA se valida con un esquema versionado;
-- los hechos no confirmados se muestran como pendientes;
-- el cliente puede editar y regenerar una sección;
-- existe una previsualización fiel;
-- el borrador conserva historial de versiones;
-- un administrador puede aprobar o rechazar;
-- solo una versión aprobada puede publicarse;
-- la invitación publicada conserva RSVP y expiración;
-- una caída del proveedor de IA no afecta invitaciones ya publicadas;
+- un cliente puede crear un borrador de boda.
+- el sistema impide generar sin los datos mínimos definidos.
+- la respuesta de IA se valida con un esquema versionado.
+- los hechos no confirmados se muestran como pendientes.
+- el cliente puede editar y regenerar una sección.
+- existe una previsualización fiel.
+- el borrador conserva historial de versiones.
+- un administrador puede aprobar o rechazar.
+- solo una versión aprobada puede publicarse.
+- la invitación publicada conserva RSVP y expiración.
+- una caída del proveedor de IA no afecta invitaciones ya publicadas.
 - existen métricas de latencia, costo, validación y aceptación.
 
 ---
@@ -450,51 +450,51 @@ El MVP 3 se considera funcional cuando:
 
 ### Fase 0 — Contrato y evaluación
 
-- definir `EventBrief`;
-- definir `GeneratedEventDraft`;
-- definir `PublishedInvitationConfig`;
-- documentar campos obligatorios de boda;
-- crear entre 20 y 30 casos de evaluación;
+- definir `EventBrief`.
+- definir `GeneratedEventDraft`.
+- definir `PublishedInvitationConfig`.
+- documentar campos obligatorios de boda.
+- crear entre 20 y 30 casos de evaluación.
 - fijar límites de costo y latencia.
 
 ### Fase 1 — Generación interna
 
-- endpoint protegido;
-- prompt versionado;
-- salida estructurada;
-- validación;
-- registro de intentos;
+- endpoint protegido.
+- prompt versionado.
+- salida estructurada.
+- validación.
+- registro de intentos.
 - interfaz interna para probar casos.
 
 Resultado: el equipo puede generar y evaluar borradores, todavía sin acceso de clientes.
 
 ### Fase 2 — Configurador y previsualización
 
-- formulario guiado;
-- descripción libre;
-- carga de borrador;
-- edición por campo;
-- regeneración por sección;
+- formulario guiado.
+- descripción libre.
+- carga de borrador.
+- edición por campo.
+- regeneración por sección.
 - previsualización.
 
 Resultado: un cliente piloto puede producir una propuesta.
 
 ### Fase 3 — Revisión y publicación
 
-- cola en el panel administrativo;
-- comparación de versiones;
-- aprobación y rechazo;
-- publicación de configuración;
+- cola en el panel administrativo.
+- comparación de versiones.
+- aprobación y rechazo.
+- publicación de configuración.
 - asociación con enlace y token.
 
 Resultado: flujo de extremo a extremo con control humano.
 
 ### Fase 4 — Piloto real
 
-- usar el flujo con entre 5 y 10 celebraciones;
-- medir tiempos y correcciones;
-- entrevistar clientes;
-- revisar costos;
+- usar el flujo con entre 5 y 10 celebraciones.
+- medir tiempos y correcciones.
+- entrevistar clientes.
+- revisar costos.
 - corregir prompts, esquema y experiencia.
 
 ### Fase 5 — Segunda categoría
@@ -547,10 +547,10 @@ Un asistente responde preguntas sobre horario, ubicación, vestimenta, transport
 
 Condiciones para una fase futura:
 
-- respuestas con fuente;
-- prohibición de inventar;
-- respuesta segura cuando no exista información;
-- aislamiento estricto entre eventos;
+- respuestas con fuente.
+- prohibición de inventar.
+- respuesta segura cuando no exista información.
+- aislamiento estricto entre eventos.
 - escalamiento al anfitrión.
 
 No se prioriza ahora porque añade una nueva experiencia para invitados antes de optimizar el proceso principal de creación.
@@ -573,14 +573,14 @@ Debe operar sobre datos estructurados y mostrar siempre los registros originales
 
 El valor técnico no está en mostrar una llamada a un modelo de lenguaje. Está en resolver un proceso real de extremo a extremo:
 
-- producto usado en una celebración real;
-- arquitectura con Next.js y aplicaciones Angular bajo un mismo dominio;
-- panel administrativo y backend existentes;
-- IA con salida estructurada;
-- validaciones y guardrails;
-- revisión humana;
-- evaluación medible;
-- control de costos;
+- producto usado en una celebración real.
+- arquitectura con Next.js y aplicaciones Angular bajo un mismo dominio.
+- panel administrativo y backend existentes.
+- IA con salida estructurada.
+- validaciones y guardrails.
+- revisión humana.
+- evaluación medible.
+- control de costos.
 - continuidad del servicio sin dependencia de IA en tiempo de consulta.
 
 Esta combinación permite presentar FestanovaCo como un caso de producto, arquitectura e ingeniería de IA, no como un clon ni como un chatbot genérico.
@@ -589,15 +589,15 @@ Esta combinación permite presentar FestanovaCo como un caso de producto, arquit
 
 ## Indicadores de negocio
 
-- tiempo promedio hasta el primer borrador;
-- tiempo humano por invitación;
-- porcentaje de propuestas aprobadas;
-- cantidad de regeneraciones;
-- conversión desde catálogo a solicitud;
-- conversión desde borrador a publicación;
-- costo de IA por invitación publicada;
-- satisfacción del cliente;
-- número de eventos atendidos por mes;
+- tiempo promedio hasta el primer borrador.
+- tiempo humano por invitación.
+- porcentaje de propuestas aprobadas.
+- cantidad de regeneraciones.
+- conversión desde catálogo a solicitud.
+- conversión desde borrador a publicación.
+- costo de IA por invitación publicada.
+- satisfacción del cliente.
+- número de eventos atendidos por mes.
 - distribución de demanda por categoría.
 
 ---

@@ -12,6 +12,6 @@ Lee y aplica estas guías sobre el código actual de `src/`:
 
 - `.cursor/rules/component-boundaries.mdc`
 - `.cursor/skills/clean-code/SKILL.md`
-- `docs/DESIGN.md` — identidad visual (tokens + reglas de UI para agentes; formato [Stitch DESIGN.md](https://stitch.withgoogle.com/docs/learn/overview/))
+- `docs/design/DESIGN.md` — identidad visual (tokens + reglas de UI para agentes; formato [Stitch DESIGN.md](https://stitch.withgoogle.com/docs/learn/overview/))
 
 Deja cada archivo como esas guías lo piden. El cambio se queda en lo que no cumple. No reescribas la arquitectura ni crees `index.ts` de reexportación.

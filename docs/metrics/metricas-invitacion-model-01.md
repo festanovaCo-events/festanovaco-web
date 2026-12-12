@@ -147,10 +147,10 @@ Historial del shell `festanovaco-web`: primer commit `b2dfbfd` el 2026-08-28.
 
 1. Confirmar si existe el API de `/v1/invitation/*` en producción.
 2. Pedir una exportación, sin datos personales, con:
-   - tokens hasheados o identificadores internos;
-   - estado (`PENDING`, `ACCEPTED`, `DECLINED`);
-   - `responded_at`;
-   - número de acompañantes;
+   - tokens hasheados o identificadores internos.
+   - estado (`PENDING`, `ACCEPTED`, `DECLINED`).
+   - `responded_at`.
+   - número de acompañantes.
    - fechas de creación y última actualización.
 3. Confirmar si el backend registra consultas por token (`GET /v1/invitation/info/:token`) y desde cuándo.
 

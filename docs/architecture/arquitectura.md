@@ -12,6 +12,32 @@ Dominio público: `festanovaco.com`. Hosting: Vercel.
 
 ---
 
+## Microfrontends por ruta
+
+La arquitectura es **microfrontends por ruta**, montada con **rewrites de Vercel (zonas)**.
+
+Cada microfrontend es una aplicación con su repositorio, su deploy y su tecnología. El visitante no cambia de sitio. El DNS de `festanovaco.com` apunta solo al shell Next.js, y Vercel reescribe el prefijo de cada invitación hacia el proyecto Angular de esa zona. El navegador sigue en un único origen. Cada aplicación conserva su página y su runtime.
+
+Una zona es un proyecto Vercel publicado aparte. El rewrite es la regla que une un prefijo público (`/invitations-…`) con el origen de esa zona. El shell no absorbe el código Angular: le cede la ruta.
+
+### En qué consiste
+
+- **Shell.** `festanovaco-web` es el proyecto dueño del dominio. Responde las rutas de marketing: `/`, `/wedding`, `/15-anos` y `/birthday`.
+- **Zonas de invitación.** Cada celebración es otro deploy. El prefijo público apunta a su origen: `WEDDING_APP_URL`, `FIFTEEN_APP_URL` o `BIRTHDAY_APP_URL`.
+- **Cambio de página.** La invitación ocupa la ventana entera. El enlace desde el catálogo es una navegación de documento completo (`<a>`), para que el rewrite ocurra en el servidor.
+- **API.** El SPA Angular lee el `token` de la URL y llama a `/v1/invitation/info/:token`. Esa llamada sale de la invitación.
+
+### Objetivos que cumple
+
+- Un solo sitio de marca: la invitación se abre en `festanovaco.com`, a pantalla completa, y el invitado se distingue por `token`.
+- Equipos y deploys separados: React publica el shell y Angular publica la invitación. Un release no arrastra al otro.
+- Reutilizar la invitación Angular que ya existe, enchufada al dominio por su prefijo.
+- Crecer por categoría: una mini-web nueva es un repositorio, un rewrite y un prefijo `/invitations-…`.
+
+El mapa, las piezas y las reglas de rewrite de más abajo son el detalle de este patrón.
+
+---
+
 ## Objetivo
 
 Tener **un solo sitio de marca** (`festanovaco.com`) donde el visitante vea el marketing y las categorías (bodas, cumpleaños, y más adelante otras), y al pulsar **ir a la invitación** entre a la mini-web real de esa celebración **en el mismo dominio**, a pantalla completa.
@@ -78,6 +104,27 @@ El DNS apunta solo al proyecto Next. `/invitations-wedding-model-01` y sus asset
 ---
 
 ## Arquitectura planteada
+
+### Mapa
+
+El navegador no sale de `festanovaco.com`. Next responde las rutas de marketing y reescribe cada prefijo de invitación al deploy Angular correspondiente. Esos SPA llaman al API por su cuenta.
+
+```mermaid
+flowchart TB
+  browser["Navegador<br/>la URL sigue siendo festanovaco.com"]
+  shell["Shell Next.js<br/>festanovaco-web<br/>el DNS apunta a este proyecto"]
+
+  browser -->|"documento completo, no next/link"| shell
+
+  shell -->|"responde"| marketing["/ · /wedding · /15-anos · /birthday<br/>features home, wedding, fifteen, birthday"]
+  shell -->|"rewrite WEDDING_APP_URL"| wedding["Angular bodas<br/>wedding-invitation-tmp<br/>/invitations-wedding-model-01, 02, …"]
+  shell -->|"rewrite FIFTEEN_APP_URL"| xv["Angular 15 años<br/>xv-model-01<br/>/invitations-xv-model-01"]
+  shell -->|"rewrite BIRTHDAY_APP_URL"| birthday["Angular cumpleaños<br/>repo futuro<br/>/invitations-birthday"]
+
+  wedding -->|"token · el shell no intermedia"| api["API<br/>/v1/invitation/info/:token"]
+  xv --> api
+  birthday --> api
+```
 
 ### Piezas
 

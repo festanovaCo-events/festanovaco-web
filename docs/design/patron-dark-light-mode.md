@@ -1,6 +1,6 @@
 # Guía y Patrón: Dark Mode / Light Mode en FestanovaCo
 
-Cookbook técnico para implementar light/dark en el shell. La identidad visual (qué se ve y por qué) está en [`docs/DESIGN.md`](./DESIGN.md). Los valores canónicos viven en `src/app/globals.css`.
+Cookbook técnico para implementar light/dark en el shell. La identidad visual (qué se ve y por qué) está en [`docs/design/DESIGN.md`](./DESIGN.md). Los valores canónicos viven en `src/app/globals.css`.
 
 **Regla base:** usa tokens semánticos (`bg-brand`, `text-ink`, `border-line`, …). Casi nunca hace falta `dark:*` en el JSX: la clase `.dark` en `<html>` ya redefine las CSS variables.
 
@@ -254,7 +254,7 @@ Toggle: `border-toggle-border bg-toggle text-toggle-fg shadow-[var(--shadow-togg
 
 ## 6. Microfrontends (Next.js ⇄ Angular)
 
-Ver `docs/arquitectura.md`. Shell e invitaciones Angular comparten tema vía:
+Ver `docs/architecture/arquitectura.md`. Shell e invitaciones Angular comparten tema vía:
 
 ```typescript
 import { THEME_STORAGE_KEY } from "@/shared/config/theme";

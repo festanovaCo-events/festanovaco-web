@@ -23,15 +23,15 @@ Su objetivo es responder con datos confiables:
 
 El MVP no consiste en instalar una sola herramienta. Define un sistema de medición compuesto por:
 
-1. analítica de producto;
-2. rendimiento web;
-3. errores de frontend y backend;
-4. logs estructurados;
-5. trazas distribuidas;
-6. métricas técnicas;
-7. monitoreo de disponibilidad;
-8. dashboards y alertas;
-9. privacidad, consentimiento y retención;
+1. analítica de producto.
+2. rendimiento web.
+3. errores de frontend y backend.
+4. logs estructurados.
+5. trazas distribuidas.
+6. métricas técnicas.
+7. monitoreo de disponibilidad.
+8. dashboards y alertas.
+9. privacidad, consentimiento y retención.
 10. validación automática de la instrumentación.
 
 ---
@@ -40,17 +40,17 @@ El MVP no consiste en instalar una sola herramienta. Define un sistema de medici
 
 El análisis de `wedding-model-01` dejó varias limitaciones:
 
-- no existía analítica de navegación;
-- no había eventos personalizados;
-- no se registraba la elección de música;
-- no podía reconstruirse el embudo de RSVP;
-- no había monitoreo documentado de disponibilidad;
-- no se encontró registro centralizado de errores del navegador;
-- las llamadas de invitación estaban configuradas en modo mock;
-- el estado mock vivía únicamente en memoria del navegador;
+- no existía analítica de navegación.
+- no había eventos personalizados.
+- no se registraba la elección de música.
+- no podía reconstruirse el embudo de RSVP.
+- no había monitoreo documentado de disponibilidad.
+- no se encontró registro centralizado de errores del navegador.
+- las llamadas de invitación estaban configuradas en modo mock.
+- el estado mock vivía únicamente en memoria del navegador.
 - los datos históricos de julio a septiembre no pueden reconstruirse con certeza.
 
-El inventario detallado está en [Métricas de model-01](./metricas-invitacion-model-01.md).
+El inventario detallado está en [Métricas de model-01](../metrics/metricas-invitacion-model-01.md).
 
 La lección principal es:
 
@@ -130,26 +130,26 @@ Poder seguir el recorrido completo de una invitación y diagnosticar cualquier p
 
 No enviar a herramientas de analítica:
 
-- nombres;
-- teléfonos;
-- correos;
-- direcciones;
-- nombres de acompañantes;
-- textos privados;
-- cuentas bancarias;
-- fotografías;
+- nombres.
+- teléfonos.
+- correos.
+- direcciones.
+- nombres de acompañantes.
+- textos privados.
+- cuentas bancarias.
+- fotografías.
 - token de invitación.
 
 ### 2. Usar identificadores seudónimos
 
 Los eventos pueden incluir:
 
-- `event_id`;
-- `invitation_id_hash`;
-- `model_id`;
-- `category`;
-- `session_id`;
-- `release`;
+- `event_id`.
+- `invitation_id_hash`.
+- `model_id`.
+- `category`.
+- `session_id`.
+- `release`.
 - `environment`.
 
 El hash debe generarse en servidor con una clave privada. No debe ser un hash simple y reversible por diccionario.
@@ -166,20 +166,20 @@ El hash debe generarse en servidor con una clave privada. No debe ser un hash si
 
 Una caída de analítica nunca debe impedir:
 
-- abrir una invitación;
-- consultar datos;
-- aceptar o rechazar;
+- abrir una invitación.
+- consultar datos.
+- aceptar o rechazar.
 - utilizar mapas o calendario.
 
 ### 5. Instrumentación versionada
 
 Cada evento debe tener:
 
-- nombre estable;
-- versión;
-- descripción;
-- propiedades permitidas;
-- responsable;
+- nombre estable.
+- versión.
+- descripción.
+- propiedades permitidas.
+- responsable.
 - fecha de incorporación.
 
 ---
@@ -190,43 +190,43 @@ Cada evento debe tener:
 
 **Sitio comercial Next.js**
 
-- analítica de navegación y conversión;
-- Web Vitals;
-- errores de cliente y servidor;
-- trazas de requests;
+- analítica de navegación y conversión.
+- Web Vitals.
+- errores de cliente y servidor.
+- trazas de requests.
 - relación catálogo → demo → contacto.
 
 **Invitaciones Angular**
 
-- apertura;
-- experiencia de bienvenida;
-- interacción por secciones;
-- flujo de RSVP;
-- Web Vitals;
-- errores del navegador;
+- apertura.
+- experiencia de bienvenida.
+- interacción por secciones.
+- flujo de RSVP.
+- Web Vitals.
+- errores del navegador.
 - versión y modelo.
 
 **Panel administrativo**
 
-- acciones operativas;
-- errores;
-- latencia;
-- trazas;
+- acciones operativas.
+- errores.
+- latencia.
+- trazas.
 - auditoría de publicación y cambios.
 
 **Backend/API**
 
-- logs estructurados;
-- métricas RED;
-- trazas distribuidas;
-- auditoría;
+- logs estructurados.
+- métricas RED.
+- trazas distribuidas.
+- auditoría.
 - fuente de verdad de eventos, invitaciones y RSVP.
 
 **Monitor externo**
 
-- disponibilidad;
-- latencia desde fuera de la infraestructura;
-- certificado TLS;
+- disponibilidad.
+- latencia desde fuera de la infraestructura.
+- certificado TLS.
 - rutas públicas y endpoint de salud.
 
 ### Flujo de correlación
@@ -255,45 +255,45 @@ Opción recomendada: **PostHog**.
 
 Alternativas:
 
-- Amplitude;
-- Mixpanel;
-- Plausible para analítica básica;
+- Amplitude.
+- Mixpanel.
+- Plausible para analítica básica.
 - Vercel Web Analytics para tráfico agregado.
 
 PostHog encaja porque permite:
 
-- eventos personalizados;
-- embudos;
-- retención;
-- dashboards;
-- feature flags;
+- eventos personalizados.
+- embudos.
+- retención.
+- dashboards.
+- feature flags.
 - grabaciones de sesión con privacidad configurada.
 
 Las grabaciones deben permanecer desactivadas inicialmente o aplicar enmascarado total de textos y campos.
 
 ### Rendimiento
 
-- Vercel Speed Insights para el shell;
-- medición de Web Vitals en Angular;
-- Resource Timing para recursos pesados;
+- Vercel Speed Insights para el shell.
+- medición de Web Vitals en Angular.
+- Resource Timing para recursos pesados.
 - métricas del API.
 
 ### Errores
 
 Opción recomendada: **Sentry** en:
 
-- `festanovaco-web`;
-- `wedding-model-*`;
-- `admin-festanovaco`;
+- `festanovaco-web`.
+- `wedding-model-*`.
+- `admin-festanovaco`.
 - backend.
 
 Debe incluir:
 
-- source maps privados;
-- release asociada al commit;
-- entorno;
-- breadcrumbs sin información sensible;
-- alertas por regresión;
+- source maps privados.
+- release asociada al commit.
+- entorno.
+- breadcrumbs sin información sensible.
+- alertas por regresión.
 - muestreo controlado.
 
 ### Logs, métricas y trazas
@@ -302,10 +302,10 @@ Estándar recomendado: **OpenTelemetry**.
 
 Destino posible:
 
-- Grafana Cloud;
-- Datadog;
-- Honeycomb;
-- New Relic;
+- Grafana Cloud.
+- Datadog.
+- Honeycomb.
+- New Relic.
 - proveedor compatible con OTLP.
 
 El panel ya contiene una integración inicial de OpenTelemetry; debe alinearse con el resto de la plataforma.
@@ -314,8 +314,8 @@ El panel ya contiene una integración inicial de OpenTelemetry; debe alinearse c
 
 Opción recomendada:
 
-- Better Stack;
-- UptimeRobot;
+- Better Stack.
+- UptimeRobot.
 - Grafana Synthetic Monitoring.
 
 Debe ejecutarse fuera de Vercel.
@@ -334,9 +334,9 @@ dominio_entidad_accion
 
 Ejemplos:
 
-- `invitation_page_viewed`;
-- `rsvp_modal_opened`;
-- `rsvp_response_submitted`;
+- `invitation_page_viewed`.
+- `rsvp_modal_opened`.
+- `rsvp_response_submitted`.
 - `catalog_template_viewed`.
 
 Usar pasado para acciones completadas.
@@ -444,15 +444,15 @@ invitation_page_viewed
 
 ### Segmentos
 
-- modelo;
-- categoría;
-- evento;
-- móvil/escritorio;
-- navegador;
-- país;
-- campaña;
-- versión;
-- periodo antes/después de recordatorio;
+- modelo.
+- categoría.
+- evento.
+- móvil/escritorio.
+- navegador.
+- país.
+- campaña.
+- versión.
+- periodo antes/después de recordatorio.
 - primera visita/recurrente.
 
 Los reportes deben usar agregados y umbrales mínimos para evitar identificar personas.
@@ -474,19 +474,19 @@ Objetivos iniciales en percentil 75:
 
 Separar por:
 
-- ruta;
-- modelo;
-- dispositivo;
-- país;
-- conexión;
+- ruta.
+- modelo.
+- dispositivo.
+- país.
+- conexión.
 - release.
 
 ### API: método RED
 
 Por endpoint medir:
 
-- **Rate:** solicitudes por minuto;
-- **Errors:** porcentaje de errores;
+- **Rate:** solicitudes por minuto.
+- **Errors:** porcentaje de errores.
 - **Duration:** p50, p75, p95 y p99.
 
 Endpoints críticos:
@@ -504,12 +504,12 @@ Las métricas no deben incluir el token como etiqueta, porque generaría alta ca
 
 ### Recursos
 
-- tamaño total de JavaScript;
-- tamaño de imágenes;
-- audio transferido;
-- tiempo de carga de imagen principal;
-- fallos de CDN;
-- tasa de caché;
+- tamaño total de JavaScript.
+- tamaño de imágenes.
+- audio transferido.
+- tiempo de carga de imagen principal.
+- fallos de CDN.
+- tasa de caché.
 - requests por página.
 
 ---
@@ -538,22 +538,22 @@ Formato JSON recomendado:
 
 ### Niveles
 
-- `debug`: diagnóstico temporal, desactivado normalmente en producción;
-- `info`: operación completada;
-- `warn`: condición recuperable;
-- `error`: operación fallida;
+- `debug`: diagnóstico temporal, desactivado normalmente en producción.
+- `info`: operación completada.
+- `warn`: condición recuperable.
+- `error`: operación fallida.
 - `fatal`: servicio no operativo.
 
 ### Prohibido en logs
 
-- tokens;
-- cabecera `Authorization`;
-- cookies;
-- contraseñas;
-- nombres;
-- correos;
-- teléfonos;
-- cuerpos completos de RSVP;
+- tokens.
+- cabecera `Authorization`.
+- cookies.
+- contraseñas.
+- nombres.
+- correos.
+- teléfonos.
+- cuerpos completos de RSVP.
 - URLs con query sensible.
 
 Las URLs deben normalizarse:
@@ -568,32 +568,32 @@ Las URLs deben normalizarse:
 
 ### Servicios
 
-- shell Next.js;
-- invitación Angular;
-- panel Next.js;
-- API;
-- base de datos;
-- almacenamiento de archivos;
-- proveedor de correo o mensajería;
+- shell Next.js.
+- invitación Angular.
+- panel Next.js.
+- API.
+- base de datos.
+- almacenamiento de archivos.
+- proveedor de correo o mensajería.
 - proveedor de IA en MVP 3.
 
 ### Spans importantes
 
-- carga de invitación;
-- consulta por token;
-- aceptación/rechazo;
-- creación de evento;
-- configuración;
-- carga de recursos;
-- importación Excel;
-- publicación;
+- carga de invitación.
+- consulta por token.
+- aceptación/rechazo.
+- creación de evento.
+- configuración.
+- carga de recursos.
+- importación Excel.
+- publicación.
 - generación por IA.
 
 ### Muestreo
 
-- 100 % de errores;
-- porcentaje configurable de solicitudes exitosas;
-- mayor muestreo en endpoints críticos;
+- 100 % de errores.
+- porcentaje configurable de solicitudes exitosas.
+- mayor muestreo en endpoints críticos.
 - reducción automática en picos.
 
 ---
@@ -615,10 +615,10 @@ No utilizar tokens reales de invitados. Crear una invitación sintética exclusi
 
 ### Objetivos iniciales
 
-- disponibilidad mensual: 99.9 %;
-- API p95: menos de 500 ms;
-- carga de invitación p75: menos de 2.5 s;
-- detección de caída: menos de 2 minutos;
+- disponibilidad mensual: 99.9 %.
+- API p95: menos de 500 ms.
+- carga de invitación p75: menos de 2.5 s.
+- detección de caída: menos de 2 minutos.
 - notificación: menos de 5 minutos.
 
 ---
@@ -627,34 +627,34 @@ No utilizar tokens reales de invitados. Crear una invitación sintética exclusi
 
 ### Críticas
 
-- sitio o API sin respuesta durante dos comprobaciones;
-- tasa de errores 5xx superior al 5 % durante 5 minutos;
-- RSVP con errores superior al 2 % durante 10 minutos;
-- fallo de base de datos;
-- fallo de carga de invitaciones para múltiples eventos;
+- sitio o API sin respuesta durante dos comprobaciones.
+- tasa de errores 5xx superior al 5 % durante 5 minutos.
+- RSVP con errores superior al 2 % durante 10 minutos.
+- fallo de base de datos.
+- fallo de carga de invitaciones para múltiples eventos.
 - mocks habilitados en producción.
 
 ### Advertencias
 
-- API p95 superior a 800 ms;
-- LCP p75 superior a 3 s;
-- aumento de errores JavaScript;
-- archivos o imágenes con fallos;
-- caída de conversión de RSVP;
+- API p95 superior a 800 ms.
+- LCP p75 superior a 3 s.
+- aumento de errores JavaScript.
+- archivos o imágenes con fallos.
+- caída de conversión de RSVP.
 - certificado próximo a vencer.
 
 ### Información incluida
 
 Cada alerta debe indicar:
 
-- servicio;
-- entorno;
-- release;
-- periodo;
-- métrica;
-- dashboard;
-- trazas o logs relacionados;
-- responsable;
+- servicio.
+- entorno.
+- release.
+- periodo.
+- métrica.
+- dashboard.
+- trazas o logs relacionados.
+- responsable.
 - procedimiento de respuesta.
 
 ---
@@ -663,50 +663,50 @@ Cada alerta debe indicar:
 
 ### 1. Producto
 
-- invitaciones creadas;
-- invitaciones abiertas;
-- tasa de apertura;
-- aceptación, rechazo y pendientes;
-- acompañantes;
-- tiempo hasta respuesta;
-- conversión por modelo;
+- invitaciones creadas.
+- invitaciones abiertas.
+- tasa de apertura.
+- aceptación, rechazo y pendientes.
+- acompañantes.
+- tiempo hasta respuesta.
+- conversión por modelo.
 - conversión por dispositivo.
 
 ### 2. Experiencia
 
-- elección de música;
-- secciones visitadas;
-- mapas y calendario;
-- galería;
-- embudo de RSVP;
-- errores de validación;
+- elección de música.
+- secciones visitadas.
+- mapas y calendario.
+- galería.
+- embudo de RSVP.
+- errores de validación.
 - abandono por paso.
 
 ### 3. Rendimiento
 
-- LCP, INP, CLS y TTFB;
-- tamaño de recursos;
-- latencia del API;
-- rutas lentas;
+- LCP, INP, CLS y TTFB.
+- tamaño de recursos.
+- latencia del API.
+- rutas lentas.
 - comparación por release.
 
 ### 4. Operación
 
-- disponibilidad;
-- errores 4xx y 5xx;
-- solicitudes por minuto;
-- endpoints lentos;
-- errores por servicio;
+- disponibilidad.
+- errores 4xx y 5xx.
+- solicitudes por minuto.
+- endpoints lentos.
+- errores por servicio.
 - estado de despliegues.
 
 ### 5. MVP 3 / IA
 
-- generaciones;
-- validez de salida;
-- latencia;
-- costo;
-- regeneraciones;
-- aprobación;
+- generaciones.
+- validez de salida.
+- latencia.
+- costo.
+- regeneraciones.
+- aprobación.
 - errores por proveedor.
 
 ---
@@ -717,30 +717,30 @@ Cada alerta debe indicar:
 
 **Necesario**
 
-- seguridad;
-- prevención de fraude;
-- errores críticos;
+- seguridad.
+- prevención de fraude.
+- errores críticos.
 - disponibilidad.
 
 **Analítica**
 
-- comportamiento;
-- embudos;
-- rendimiento real;
+- comportamiento.
+- embudos.
+- rendimiento real.
 - grabaciones de sesión.
 
 Se debe definir si la jurisdicción y el uso requieren consentimiento previo para analítica no esencial.
 
 ### Reglas
 
-- política de privacidad actualizada;
-- consentimiento cuando corresponda;
-- opción de retirar consentimiento;
-- anonimización o seudonimización;
-- retención definida por tipo de dato;
-- acceso restringido por rol;
-- auditoría de exportaciones;
-- procedimiento de eliminación;
+- política de privacidad actualizada.
+- consentimiento cuando corresponda.
+- opción de retirar consentimiento.
+- anonimización o seudonimización.
+- retención definida por tipo de dato.
+- acceso restringido por rol.
+- auditoría de exportaciones.
+- procedimiento de eliminación.
 - contratos con proveedores.
 
 ### Retención inicial propuesta
@@ -765,27 +765,27 @@ La política definitiva debe validarse legalmente.
 
 El build de producción debe fallar si:
 
-- una flag crítica de API está en modo mock;
-- la URL del API es `api.example.com`;
-- falta la configuración de errores;
-- falta la release;
+- una flag crítica de API está en modo mock.
+- la URL del API es `api.example.com`.
+- falta la configuración de errores.
+- falta la release.
 - se intenta desplegar con entorno de desarrollo.
 
 ### Validación de eventos
 
-- esquema tipado;
-- propiedades permitidas;
-- pruebas unitarias;
-- prueba en preview;
-- inspector de eventos;
+- esquema tipado.
+- propiedades permitidas.
+- pruebas unitarias.
+- prueba en preview.
+- inspector de eventos.
 - contrato documentado.
 
 ### Separación de entornos
 
 No mezclar:
 
-- development;
-- preview;
+- development.
+- preview.
 - production.
 
 Los dashboards de negocio deben incluir solo producción.
@@ -796,63 +796,63 @@ Los dashboards de negocio deben incluir solo producción.
 
 ### Fase 0 — Contratos y privacidad
 
-- definir objetivos;
-- aprobar taxonomía;
-- clasificar datos;
-- definir consentimiento;
-- crear identificadores seudónimos;
-- establecer retención;
+- definir objetivos.
+- aprobar taxonomía.
+- clasificar datos.
+- definir consentimiento.
+- crear identificadores seudónimos.
+- establecer retención.
 - asignar responsables.
 
 ### Fase 1 — Confiabilidad básica
 
-- eliminar mocks de producción;
-- añadir endpoint `/health`;
-- activar monitoreo externo;
-- integrar reporte de errores;
-- asociar releases a commits;
+- eliminar mocks de producción.
+- añadir endpoint `/health`.
+- activar monitoreo externo.
+- integrar reporte de errores.
+- asociar releases a commits.
 - crear alertas críticas.
 
 ### Fase 2 — Rendimiento
 
-- instrumentar Web Vitals;
-- medir latencia del API;
-- medir recursos;
-- establecer presupuestos;
+- instrumentar Web Vitals.
+- medir latencia del API.
+- medir recursos.
+- establecer presupuestos.
 - crear dashboard de rendimiento.
 
 ### Fase 3 — Embudo de invitación
 
-- implementar eventos comunes;
-- instrumentar bienvenida;
-- instrumentar secciones;
-- instrumentar RSVP;
+- implementar eventos comunes.
+- instrumentar bienvenida.
+- instrumentar secciones.
+- instrumentar RSVP.
 - validar que analítica y base de datos coincidan.
 
 ### Fase 4 — Observabilidad distribuida
 
-- logs JSON;
-- `request_id`;
-- OpenTelemetry;
-- propagación de contexto;
-- trazas del API y base de datos;
+- logs JSON.
+- `request_id`.
+- OpenTelemetry.
+- propagación de contexto.
+- trazas del API y base de datos.
 - dashboard operativo.
 
 ### Fase 5 — Analítica comercial y administrativa
 
-- instrumentar catálogo;
-- demo y contacto;
-- creación y publicación;
-- importación de invitados;
+- instrumentar catálogo.
+- demo y contacto.
+- creación y publicación.
+- importación de invitados.
 - dashboard de conversión.
 
 ### Fase 6 — Pruebas y operación
 
-- tests sintéticos;
-- simulación de fallos;
-- runbooks;
-- rotación de responsables;
-- revisión mensual de alertas;
+- tests sintéticos.
+- simulación de fallos.
+- runbooks.
+- rotación de responsables.
+- revisión mensual de alertas.
 - informe por evento.
 
 ---
@@ -873,20 +873,20 @@ Los dashboards de negocio deben incluir solo producción.
 
 El MVP 4 se considera funcional cuando:
 
-- producción no puede compilar con mocks;
-- existe monitoreo externo del shell, invitación, admin y API;
-- errores del frontend y backend llegan a un sistema central;
-- cada release está asociada a un commit;
-- las rutas críticas tienen métricas RED;
-- Web Vitals se miden por modelo y dispositivo;
-- el embudo RSVP está instrumentado;
-- la respuesta de RSVP de analítica coincide con el backend;
-- logs y eventos no contienen tokens ni datos personales;
-- existe correlación mediante `trace_id` o `request_id`;
-- dashboards de producto y operación están disponibles;
-- alertas críticas tienen responsable y procedimiento;
-- entornos preview y producción están separados;
-- existe una invitación sintética para pruebas;
+- producción no puede compilar con mocks.
+- existe monitoreo externo del shell, invitación, admin y API.
+- errores del frontend y backend llegan a un sistema central.
+- cada release está asociada a un commit.
+- las rutas críticas tienen métricas RED.
+- Web Vitals se miden por modelo y dispositivo.
+- el embudo RSVP está instrumentado.
+- la respuesta de RSVP de analítica coincide con el backend.
+- logs y eventos no contienen tokens ni datos personales.
+- existe correlación mediante `trace_id` o `request_id`.
+- dashboards de producto y operación están disponibles.
+- alertas críticas tienen responsable y procedimiento.
+- entornos preview y producción están separados.
+- existe una invitación sintética para pruebas.
 - se puede generar un informe agregado de un evento.
 
 ---
@@ -897,52 +897,52 @@ Después de cada celebración se debe generar un documento con:
 
 ### Alcance
 
-- categoría;
-- modelo;
-- periodo;
-- release;
+- categoría.
+- modelo.
+- periodo.
+- release.
 - fuentes utilizadas.
 
 ### Uso
 
-- invitaciones creadas;
-- aperturas únicas;
-- tasa de apertura;
-- aceptación;
-- rechazo;
-- pendientes;
-- acompañantes;
+- invitaciones creadas.
+- aperturas únicas.
+- tasa de apertura.
+- aceptación.
+- rechazo.
+- pendientes.
+- acompañantes.
 - tiempo de respuesta.
 
 ### Experiencia
 
-- dispositivo;
-- música;
-- secciones;
-- mapas;
-- calendario;
+- dispositivo.
+- música.
+- secciones.
+- mapas.
+- calendario.
 - embudo RSVP.
 
 ### Rendimiento
 
-- Web Vitals;
-- latencia del API;
-- tamaño de recursos;
+- Web Vitals.
+- latencia del API.
+- tamaño de recursos.
 - errores.
 
 ### Disponibilidad
 
-- uptime;
-- incidentes;
-- duración;
-- causa;
+- uptime.
+- incidentes.
+- duración.
+- causa.
 - resolución.
 
 ### Aprendizajes
 
-- puntos de abandono;
-- errores frecuentes;
-- mejoras priorizadas;
+- puntos de abandono.
+- errores frecuentes.
+- mejoras priorizadas.
 - comparación con eventos anteriores.
 
 ---
@@ -989,15 +989,15 @@ Después de cada celebración se debe generar un documento con:
 
 ## Métricas de éxito del MVP 4
 
-- 100 % de releases identificables;
-- 100 % de endpoints críticos instrumentados;
-- 100 % de errores críticos con contexto;
-- 0 tokens o datos personales detectados en telemetría;
-- detección de caída en menos de 2 minutos;
-- tiempo medio de diagnóstico menor a 30 minutos;
-- diferencia menor al 2 % entre RSVP del backend y analítica;
-- cobertura del embudo superior al 95 %;
-- disponibilidad mensual igual o superior a 99.9 %;
+- 100 % de releases identificables.
+- 100 % de endpoints críticos instrumentados.
+- 100 % de errores críticos con contexto.
+- 0 tokens o datos personales detectados en telemetría.
+- detección de caída en menos de 2 minutos.
+- tiempo medio de diagnóstico menor a 30 minutos.
+- diferencia menor al 2 % entre RSVP del backend y analítica.
+- cobertura del embudo superior al 95 %.
+- disponibilidad mensual igual o superior a 99.9 %.
 - informe generado para cada evento real.
 
 ---
@@ -1024,13 +1024,13 @@ Convierte el comportamiento y la salud técnica de la plataforma en información
 
 ## Fuera de alcance inicial
 
-- data warehouse propio;
-- machine learning predictivo;
-- atribución publicitaria avanzada;
-- perfiles comerciales individuales;
-- identificación entre dispositivos;
-- reproducción de sesiones sin enmascaramiento;
-- monitoreo de infraestructura no utilizada por FestanovaCo;
+- data warehouse propio.
+- machine learning predictivo.
+- atribución publicitaria avanzada.
+- perfiles comerciales individuales.
+- identificación entre dispositivos.
+- reproducción de sesiones sin enmascaramiento.
+- monitoreo de infraestructura no utilizada por FestanovaCo.
 - automatización de decisiones sensibles.
 
 ---
