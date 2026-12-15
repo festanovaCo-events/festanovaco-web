@@ -19,3 +19,12 @@
 ## Métricas
 
 - [Inventario model-01](./metrics/metricas-invitacion-model-01.md) — datos disponibles de la invitación.
+
+## Plantillas
+
+Un documento nuevo copia la plantilla de su tipo y se guarda en la carpeta del tema. Las cuatro llevan tabla de contenido, numeración `1` / `1.1` / `1.1.1` y glosario. `DESIGN.md` sigue en su formato de identidad visual.
+
+- [Decisión](./templates/decision.md) — qué se eligió. Documento: [arquitectura](./architecture/arquitectura.md).
+- [Guía](./templates/guia.md) — cómo se hace un trabajo. Documento: [tema light y dark](./design/patron-dark-light-mode.md).
+- [Referencia](./templates/referencia.md) — un dato que se consulta. Documento: [métricas model-01](./metrics/metricas-invitacion-model-01.md).
+- [Iniciativa](./templates/iniciativa.md) — qué se construye o qué ya se cerró. Documento: [MVP 1](./product/mvp-1.md).

@@ -1,5 +1,40 @@
 # Métricas de la invitación model-01 — inventario de datos disponibles
 
+Referencia. Estado: histórico. Fecha: 2026-11-26.
+Alcance: qué datos de la invitación model-01 pueden obtenerse del 1 de julio de 2026 al 7 de septiembre de 2026, de dónde y con qué fiabilidad.
+Fuera: tokens, nombres y contactos de invitados.
+
+## Tabla de contenido
+
+1. Hallazgo crítico: la invitación no consultaba el backend
+- 1.1 Historial de las flags (commits verificados)
+- 1.2 Consecuencias
+
+2. Fuentes de datos y disponibilidad
+
+3. Métricas que podrían documentarse
+
+4. Cronología del repositorio `wedding-model-01`
+
+5. Qué no puede reconstruirse
+
+6. Plan de extracción recomendado
+- 6.1 En Vercel
+- 6.2 En el backend
+- 6.3 Monitoreo
+
+7. Plantilla de resultados
+- 7.1 Tráfico (Vercel Web Analytics)
+- 7.2 Velocidad (Speed Insights o logs)
+- 7.3 Respuestas (backend)
+- 7.4 Disponibilidad
+
+8. Riesgos de interpretación
+
+9. Fuentes revisadas
+
+---
+
 Periodo de interés: **1 de julio de 2026 a 7 de septiembre de 2026** (inicio de uso con invitados reales hasta principios de septiembre).
 Fecha de elaboración: 2026-11-26.
 Alcance: qué datos pueden obtenerse, de dónde, con qué fiabilidad y qué no puede reconstruirse.
@@ -24,7 +59,7 @@ export const API_MOCK_FLAGS = {
 
 Cuando una flag es `true`, `InvitationService` (`src/app/shared/services/invitation.service.ts`) devuelve datos de `InvitationMockApiService` y **no realiza ninguna petición HTTP** al API real.
 
-### Historial de las flags (commits verificados)
+### 1.1. Historial de las flags (commits verificados)
 
 | Fecha | Commit | Valor de `getInfo` / `accept` / `decline` |
 |---|---|---|
@@ -36,7 +71,7 @@ Cuando una flag es `true`, `InvitationService` (`src/app/shared/services/invitat
 
 Desde el 4 de julio de 2026, todas las versiones revisadas del repositorio usan mocks.
 
-### Consecuencias
+### 1.2. Consecuencias
 
 1. **El mock guarda el estado solo en memoria del navegador** (`private readonly store = new Map(...)` en `invitation-mock-api.service.ts`). Un refresco o cerrar la pestaña borra la respuesta. No existe persistencia en servidor.
 2. **Todos los tokens devuelven el mismo invitado mock** (`Jorge Mestre`, estado `PENDING`, `total_seats: 2`, en `src/app/shared/mocks/invitation.mock.ts`). La invitación pública que consulté el 26 de noviembre de 2026 mostraba el mensaje “Hola, Jorge” y estado “No confirmado”, lo que coincide con esos datos de mock, no con invitados reales.
@@ -136,14 +171,14 @@ Historial del shell `festanovaco-web`: primer commit `b2dfbfd` el 2026-08-28.
 
 ## 6. Plan de extracción recomendado
 
-### En Vercel
+### 6.1. En Vercel
 
 1. Abrir el proyecto de `wedding-model-01` y revisar **Analytics**, **Speed Insights**, **Logs** y **Deployments** entre el 1 de julio y el 7 de septiembre de 2026.
 2. Abrir también el proyecto de `festanovaco-web` y revisar el mismo periodo.
 3. Exportar las tablas o capturas disponibles, y anotar si la retención ya no cubre julio.
 4. Confirmar qué commit está desplegado en producción.
 
-### En el backend
+### 6.2. En el backend
 
 1. Confirmar si existe el API de `/v1/invitation/*` en producción.
 2. Pedir una exportación, sin datos personales, con:
@@ -154,7 +189,7 @@ Historial del shell `festanovaco-web`: primer commit `b2dfbfd` el 2026-08-28.
    - fechas de creación y última actualización.
 3. Confirmar si el backend registra consultas por token (`GET /v1/invitation/info/:token`) y desde cuándo.
 
-### Monitoreo
+### 6.3. Monitoreo
 
 1. Buscar si existió una cuenta en UptimeRobot, Better Stack, Pingdom u otra herramienta.
 2. Si no existe historial, registrar en el documento que la disponibilidad no puede verificarse.
@@ -165,20 +200,20 @@ Historial del shell `festanovaco-web`: primer commit `b2dfbfd` el 2026-08-28.
 
 Completar únicamente con datos obtenidos.
 
-### 7.1 Tráfico (Vercel Web Analytics)
+### 7.1. Tráfico (Vercel Web Analytics)
 
 | Semana | Visitas | Páginas vistas | Referencias principales | Dispositivo móvil % |
 |---|---|---|---|---|
 | Pendiente | — | — | — | — |
 
-### 7.2 Velocidad (Speed Insights o logs)
+### 7.2. Velocidad (Speed Insights o logs)
 
 | Ruta | LCP p75 | INP p75 | CLS p75 | TTFB p75 | Muestras |
 |---|---|---|---|---|---|
 | `/` | Pendiente | Pendiente | Pendiente | Pendiente | — |
 | `/expired` | Pendiente | Pendiente | Pendiente | Pendiente | — |
 
-### 7.3 Respuestas (backend)
+### 7.3. Respuestas (backend)
 
 | Estado | Invitaciones | Acompañantes | Primera respuesta | Última respuesta |
 |---|---|---|---|---|
@@ -186,7 +221,7 @@ Completar únicamente con datos obtenidos.
 | `DECLINED` | Pendiente | Pendiente | Pendiente | Pendiente |
 | `PENDING` | Pendiente | — | — | — |
 
-### 7.4 Disponibilidad
+### 7.4. Disponibilidad
 
 | Fecha | Incidente | Duración | Causa | Fuente |
 |---|---|---|---|---|
@@ -217,3 +252,21 @@ Completar únicamente con datos obtenidos.
 - `wedding-model-01/.vercel/project.json`
 - `festanovaco-web/.vercel/project.json`
 - Historial Git de `wedding-model-01`, `festanovaco-web` y `admin-festanovaco`
+
+---
+
+## 10. Glosario
+
+Términos de este documento, en el sentido en que aquí se usan.
+
+### 10.1 Mock
+
+Respuesta falsa que el frontend devuelve sin llamar al API. El estado vive solo en la memoria de esa pestaña.
+
+### 10.2 Parcial
+
+La métrica tendría dato solo si una herramienta estuvo instalada y la retención todavía cubre el periodo.
+
+### 10.3 RSVP
+
+Respuesta del invitado: pendiente, aceptada o rechazada.

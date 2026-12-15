@@ -1,5 +1,49 @@
 # Guía y Patrón: Dark Mode / Light Mode en FestanovaCo
 
+Guía. Estado: vigente.
+Alcance: cómo implementar light/dark en el shell.
+Fuera: la identidad visual, que vive en `docs/design/DESIGN.md`.
+
+## Tabla de contenido
+
+1. Filosofía y paleta (alineada a DESIGN.md)
+
+2. Configuración técnica base
+
+3. Mapa de tokens → clases
+
+4. Guía por componente
+- 4.1 Tipografía
+- 4.2 Botones
+  - 4.2.1 A. Primario (CTA)
+  - 4.2.2 B. Secundario
+  - 4.2.3 C. Sobre media oscura (wash)
+- 4.3 Badges y chips
+  - 4.3.1 Badge de sección (editorial)
+  - 4.3.2 Chip neutro / “Próximamente”
+  - 4.3.3 Badge de disponibilidad (en bloque de texto, no sobre media)
+- 4.4 Formularios
+- 4.5 Cards y paneles (solo con interacción)
+- 4.6 Iconos
+- 4.7 Overlays
+- 4.8 Skeletons y spinners
+- 4.9 Feedback
+- 4.10 Selection
+- 4.11 Imágenes
+- 4.12 Navbar y footer
+
+5. Estados interactivos
+
+6. Microfrontends (Next.js ⇄ Angular)
+
+7. Prevención de FOUC
+
+8. Checklist al crear un componente
+
+9. Ejemplo de referencia (card interactiva)
+
+---
+
 Cookbook técnico para implementar light/dark en el shell. La identidad visual (qué se ve y por qué) está en [`docs/design/DESIGN.md`](./DESIGN.md). Los valores canónicos viven en `src/app/globals.css`.
 
 **Regla base:** usa tokens semánticos (`bg-brand`, `text-ink`, `border-line`, …). Casi nunca hace falta `dark:*` en el JSX: la clase `.dark` en `<html>` ya redefine las CSS variables.
@@ -88,7 +132,7 @@ Prefiere una sola clase semántica. Evita pares `text-stone-900 dark:text-white`
 
 ### 4.2. Botones
 
-#### A. Primario (CTA)
+#### 4.2.1. A. Primario (CTA)
 
 Usa la utilidad del sistema; no rearmes el gradiente a mano.
 
@@ -104,7 +148,7 @@ Usa la utilidad del sistema; no rearmes el gradiente a mano.
 - Light: fill brand, texto `on-cta` blanco, sombra CTA.
 - Dark: `--cta` gradiente oro, texto oscuro, sombra champagne.
 
-#### B. Secundario
+#### 4.2.2. B. Secundario
 
 ```tsx
 <button
@@ -115,7 +159,7 @@ Usa la utilidad del sistema; no rearmes el gradiente a mano.
 </button>
 ```
 
-#### C. Sobre media oscura (wash)
+#### 4.2.3. C. Sobre media oscura (wash)
 
 ```tsx
 <a href={href} className="btn-on-wash inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider border">
@@ -125,7 +169,7 @@ Usa la utilidad del sistema; no rearmes el gradiente a mano.
 
 ### 4.3. Badges y chips
 
-#### Badge de sección (editorial)
+#### 4.3.1. Badge de sección (editorial)
 
 ```tsx
 <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3.5 py-1 rounded-full bg-badge shadow-[var(--shadow-badge)]">
@@ -133,7 +177,7 @@ Usa la utilidad del sistema; no rearmes el gradiente a mano.
 </span>
 ```
 
-#### Chip neutro / “Próximamente”
+#### 4.3.2. Chip neutro / “Próximamente”
 
 ```tsx
 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-widest text-warm bg-chip border border-line-strong">
@@ -141,7 +185,7 @@ Usa la utilidad del sistema; no rearmes el gradiente a mano.
 </span>
 ```
 
-#### Badge de disponibilidad (en bloque de texto, no sobre media)
+#### 4.3.3. Badge de disponibilidad (en bloque de texto, no sobre media)
 
 ```tsx
 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-brand-muted text-brand border border-brand-line">
@@ -344,3 +388,25 @@ export function FeatureCard({ title, description, badge, href }: FeatureCardProp
   );
 }
 ```
+
+---
+
+## 10. Glosario
+
+Términos de este documento, en el sentido en que aquí se usan.
+
+### 10.1 Token semántico
+
+Variable de color con un rol (`--brand`, `--surface`, `--ink`). La clase de Tailwind apunta a esa variable.
+
+### 10.2 .dark
+
+Clase en `<html>` que redefine las variables. El componente no cambia de clase al pasar a oscuro.
+
+### 10.3 FOUC
+
+Destello del tema incorrecto al cargar. Se evita aplicando `.dark` antes del primer pintado.
+
+### 10.4 THEME_STORAGE_KEY
+
+Clave `festanova_theme` en `localStorage`, compartida por el shell y la invitación Angular.

@@ -14,4 +14,6 @@ Lee y aplica estas guías sobre el código actual de `src/`:
 - `.cursor/skills/clean-code/SKILL.md`
 - `docs/design/DESIGN.md` — identidad visual (tokens + reglas de UI para agentes; formato [Stitch DESIGN.md](https://stitch.withgoogle.com/docs/learn/overview/))
 
+Al crear un documento en `docs/`, copia la plantilla del tipo en `docs/templates/` y déjala en la carpeta del tema. Lleva tabla de contenido, numeración `1` / `1.1` / `1.1.1` y glosario. `docs/design/DESIGN.md` no se pasa a ese formato.
+
 Deja cada archivo como esas guías lo piden. El cambio se queda en lo que no cumple. No reescribas la arquitectura ni crees `index.ts` de reexportación.

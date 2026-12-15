@@ -1,10 +1,85 @@
 # MVP 1 — Primera invitación digital operativa
 
+Iniciativa. Estado: histórico. Fecha: 2026-11-26.
+Alcance: la primera invitación usada en una boda real, con panel, API e invitación pública.
+Fuera: el catálogo de varios modelos y la personalización por IA.
+
+## Tabla de contenido
+
+1. Resumen ejecutivo
+
+2. Contexto
+- 2.1 Referencias públicas
+
+3. Objetivos
+- 3.1 Objetivo principal
+- 3.2 Objetivos específicos
+
+4. Alcance funcional
+- 4.1 Panel administrativo
+  - 4.1.1 Autenticación
+  - 4.1.2 Creación del evento
+  - 4.1.3 Configuración de la boda
+  - 4.1.4 Importación de invitados
+  - 4.1.5 Seguimiento de invitados
+
+5. Invitación pública
+- 5.1 Acceso por token
+- 5.2 Experiencia de bienvenida
+- 5.3 Secciones de la boda
+- 5.4 Música
+- 5.5 Mapas y calendario
+- 5.6 Galería
+- 5.7 Temas visuales
+
+6. RSVP
+- 6.1 Estados
+- 6.2 Confirmación
+- 6.3 Rechazo
+- 6.4 Endpoints consumidos
+- 6.5 Fecha límite
+
+7. Pantalla de invitación vencida
+
+8. Arquitectura
+- 8.1 Panel administrativo
+- 8.2 Invitación
+- 8.3 Integración
+- 8.4 Separación de responsabilidades
+
+9. Despliegue
+- 9.1 Invitación
+- 9.2 Panel
+- 9.3 Dominio público
+
+10. Qué se validó
+- 10.1 Producto
+- 10.2 Ingeniería
+
+11. Funcionalidades reales y funcionalidades incompletas
+- 11.1 Implementadas
+- 11.2 Parciales o no implementadas
+
+12. Limitaciones técnicas
+
+13. Repositorios involucrados
+- 13.1 `wedding-model-01`
+- 13.2 `admin-festanovaco`
+- 13.3 Backend/API
+
+14. Métricas que debieron registrarse
+
+15. Resultado
+
+16. Fuentes revisadas
+
+---
+
 Documento histórico de producto y alcance. Fecha de documentación: 2026-11-26.
 
 ---
 
-## Resumen ejecutivo
+## 1. Resumen ejecutivo
 
 El MVP 1 de FestanovaCo fue una invitación digital desarrollada y utilizada en la boda de un familiar. Su objetivo fue comprobar que una celebración real podía administrarse y compartirse mediante una experiencia web completa:
 
@@ -22,7 +97,7 @@ El MVP no fue solamente una landing de boda. Conectó tres piezas: panel adminis
 
 ---
 
-## Contexto
+## 2. Contexto
 
 La hipótesis inicial fue:
 
@@ -30,7 +105,7 @@ La hipótesis inicial fue:
 
 Para validar esa hipótesis se construyó una experiencia para una celebración real, con datos, invitados y una fecha límite reales.
 
-### Referencias públicas
+### 2.1. Referencias públicas
 
 - Invitación: `https://festanovaco.com/invitations-wedding-model-01?token=<token>`
 - Panel administrativo: [admin.festanovaco.com](https://admin.festanovaco.com/es/auth/login)
@@ -39,13 +114,13 @@ El token real no se guarda en la documentación porque funciona como identificad
 
 ---
 
-## Objetivos
+## 3. Objetivos
 
-### Objetivo principal
+### 3.1. Objetivo principal
 
 Validar de extremo a extremo la creación, publicación, distribución y seguimiento de una invitación digital para una boda real.
 
-### Objetivos específicos
+### 3.2. Objetivos específicos
 
 - Centralizar la información de la celebración.
 - Entregar un enlace personalizado a cada invitado.
@@ -58,13 +133,13 @@ Validar de extremo a extremo la creación, publicación, distribución y seguimi
 
 ---
 
-## Alcance funcional
+## 4. Alcance funcional
 
-### Panel administrativo
+### 4.1. Panel administrativo
 
 El repositorio `admin-festanovaco` implementó el flujo operativo para preparar y monitorear la boda.
 
-#### Autenticación
+#### 4.1.1. Autenticación
 
 - registro de usuario.
 - inicio de sesión.
@@ -75,7 +150,7 @@ El repositorio `admin-festanovaco` implementó el flujo operativo para preparar 
 
 No se implementaron roles ni permisos diferenciados. Cualquier sesión válida accede al mismo nivel funcional.
 
-#### Creación del evento
+#### 4.1.2. Creación del evento
 
 El administrador podía registrar:
 
@@ -89,7 +164,7 @@ El administrador podía registrar:
 
 Aunque el selector contemplaba más tipos de evento, únicamente la boda disponía de configuración completa.
 
-#### Configuración de la boda
+#### 4.1.3. Configuración de la boda
 
 El panel ofrecía un proceso de cuatro pasos:
 
@@ -109,7 +184,7 @@ El panel ofrecía un proceso de cuatro pasos:
 
 Al finalizar, el panel enviaba la configuración y los archivos al API.
 
-#### Importación de invitados
+#### 4.1.4. Importación de invitados
 
 El administrador podía subir una lista en formato Excel:
 
@@ -119,7 +194,7 @@ El administrador podía subir una lista en formato Excel:
 
 Este flujo evitó registrar manualmente cada invitado.
 
-#### Seguimiento de invitados
+#### 4.1.5. Seguimiento de invitados
 
 El panel permitía:
 
@@ -137,11 +212,11 @@ La administración de RSVP era principalmente de consulta. No se implementó la 
 
 ---
 
-## Invitación pública
+## 5. Invitación pública
 
 El repositorio `wedding-model-01` contiene la experiencia utilizada como primer modelo de boda.
 
-### Acceso por token
+### 5.1. Acceso por token
 
 Cada enlace incluye un parámetro `token`:
 
@@ -160,7 +235,7 @@ El token permite consultar:
 
 La invitación también admite `preview=1` para mostrar una vista previa sin aplicar la redirección automática por vencimiento.
 
-### Experiencia de bienvenida
+### 5.2. Experiencia de bienvenida
 
 Al ingresar:
 
@@ -169,7 +244,7 @@ Al ingresar:
 - se activa la experiencia completa.
 - se presenta una guía de confirmación cuando corresponde.
 
-### Secciones de la boda
+### 5.3. Secciones de la boda
 
 La invitación incluye:
 
@@ -185,13 +260,13 @@ La invitación incluye:
 10. confirmación de asistencia.
 11. pie de página.
 
-### Música
+### 5.4. Música
 
 - reproducción de audio de fondo.
 - elección inicial con o sin música.
 - control flotante durante la navegación.
 
-### Mapas y calendario
+### 5.5. Mapas y calendario
 
 Cada momento del evento puede enlazar a:
 
@@ -199,13 +274,13 @@ Cada momento del evento puede enlazar a:
 - búsqueda de la ubicación como respaldo.
 - Google Calendar.
 
-### Galería
+### 5.6. Galería
 
 - carrusel de imágenes.
 - apertura ampliada mediante lightbox.
 - carga diferida para mejorar rendimiento.
 
-### Temas visuales
+### 5.7. Temas visuales
 
 El modelo incorpora dos variaciones:
 
@@ -216,9 +291,9 @@ El tema activo se selecciona durante desarrollo o compilación y se aplica media
 
 ---
 
-## RSVP
+## 6. RSVP
 
-### Estados
+### 6.1. Estados
 
 El contrato maneja:
 
@@ -226,7 +301,7 @@ El contrato maneja:
 - `ACCEPTED`.
 - `DECLINED`.
 
-### Confirmación
+### 6.2. Confirmación
 
 El invitado puede:
 
@@ -236,11 +311,11 @@ El invitado puede:
 4. confirmar aunque no utilice todos los cupos, después de aceptar una advertencia.
 5. consultar posteriormente los nombres registrados.
 
-### Rechazo
+### 6.3. Rechazo
 
 El invitado puede rechazar la invitación y visualizar el estado actualizado.
 
-### Endpoints consumidos
+### 6.4. Endpoints consumidos
 
 La aplicación de invitación está preparada para consumir:
 
@@ -252,7 +327,7 @@ GET  /v1/invitation/decline/:token
 
 La aceptación envía la lista de nombres confirmados.
 
-### Fecha límite
+### 6.5. Fecha límite
 
 La experiencia compara:
 
@@ -270,7 +345,7 @@ En el modelo 01, la fecha límite está configurada en la aplicación. No corres
 
 ---
 
-## Pantalla de invitación vencida
+## 7. Pantalla de invitación vencida
 
 La ruta:
 
@@ -289,9 +364,9 @@ También permite revisar la invitación como recuerdo mediante una vista previa.
 
 ---
 
-## Arquitectura
+## 8. Arquitectura
 
-### Panel administrativo
+### 8.1. Panel administrativo
 
 - Next.js 16.
 - React 19.
@@ -304,7 +379,7 @@ También permite revisar la invitación como recuerdo mediante una vista previa.
 - next-intl.
 - Radix UI y componentes shadcn.
 
-### Invitación
+### 8.2. Invitación
 
 - Angular 18.
 - TypeScript.
@@ -315,7 +390,7 @@ También permite revisar la invitación como recuerdo mediante una vista previa.
 - carrusel Slick.
 - Fancybox.
 
-### Integración
+### 8.3. Integración
 
 El flujo general es:
 
@@ -330,7 +405,7 @@ Administrador
   -> administrador consulta el resultado
 ```
 
-### Separación de responsabilidades
+### 8.4. Separación de responsabilidades
 
 **Panel**
 
@@ -358,9 +433,9 @@ Administrador
 
 ---
 
-## Despliegue
+## 9. Despliegue
 
-### Invitación
+### 9.1. Invitación
 
 - aplicación Angular compilada como SPA.
 - `baseHref` configurado para `/invitations-wedding-model-01/`.
@@ -368,22 +443,22 @@ Administrador
 - exclusión de indexación mediante `noindex` y `robots.txt`.
 - variable de entorno para la URL del API.
 
-### Panel
+### 9.2. Panel
 
 - aplicación Next.js separada.
 - dominio `admin.festanovaco.com`.
 - rutas privadas protegidas por cookie.
 - API configurada mediante variable de entorno.
 
-### Dominio público
+### 9.3. Dominio público
 
 La invitación se presenta bajo `festanovaco.com`, aunque la aplicación Angular se despliega de forma independiente. La integración por ruta permite que el invitado no perciba el cambio de aplicación.
 
 ---
 
-## Qué se validó
+## 10. Qué se validó
 
-### Producto
+### 10.1. Producto
 
 - Una invitación web puede utilizarse en una boda real.
 - Los invitados entienden el acceso mediante enlace.
@@ -392,7 +467,7 @@ La invitación se presenta bajo `festanovaco.com`, aunque la aplicación Angular
 - Una fecha límite puede comunicarse y aplicarse en la experiencia.
 - Los anfitriones pueden consultar las respuestas desde un panel.
 
-### Ingeniería
+### 10.2. Ingeniería
 
 - Angular puede servir la experiencia de invitación.
 - Next.js puede servir la administración.
@@ -403,9 +478,9 @@ La invitación se presenta bajo `festanovaco.com`, aunque la aplicación Angular
 
 ---
 
-## Funcionalidades reales y funcionalidades incompletas
+## 11. Funcionalidades reales y funcionalidades incompletas
 
-### Implementadas
+### 11.1. Implementadas
 
 - registro e inicio de sesión.
 - creación y eliminación de eventos.
@@ -422,7 +497,7 @@ La invitación se presenta bajo `festanovaco.com`, aunque la aplicación Angular
 - temas visuales.
 - mapas, calendario, galería y música.
 
-### Parciales o no implementadas
+### 11.2. Parciales o no implementadas
 
 - edición de los datos generales del evento.
 - roles y permisos.
@@ -438,7 +513,7 @@ La invitación se presenta bajo `festanovaco.com`, aunque la aplicación Angular
 
 ---
 
-## Limitaciones técnicas
+## 12. Limitaciones técnicas
 
 - El modelo 01 contiene información editorial específica de una boda.
 - El token personaliza invitado y RSVP, pero no convierte la aplicación en una plantilla multi-evento en tiempo de ejecución.
@@ -452,9 +527,9 @@ La invitación se presenta bajo `festanovaco.com`, aunque la aplicación Angular
 
 ---
 
-## Repositorios involucrados
+## 13. Repositorios involucrados
 
-### `wedding-model-01`
+### 13.1. `wedding-model-01`
 
 Responsable de:
 
@@ -464,7 +539,7 @@ Responsable de:
 - expiración.
 - mapas, música y galería.
 
-### `admin-festanovaco`
+### 13.2. `admin-festanovaco`
 
 Responsable de:
 
@@ -475,13 +550,13 @@ Responsable de:
 - importación de invitados.
 - seguimiento de respuestas.
 
-### Backend/API
+### 13.3. Backend/API
 
 El frontend evidencia contratos para autenticación, eventos, configuración, archivos e invitaciones. Su implementación no forma parte de los repositorios revisados.
 
 ---
 
-## Métricas que debieron registrarse
+## 14. Métricas que debieron registrarse
 
 El MVP permitió validar el uso real, pero para comparar fases futuras conviene conservar:
 
@@ -501,7 +576,7 @@ Si no existen registros históricos, no deben inventarse cifras.
 
 ---
 
-## Resultado
+## 15. Resultado
 
 El MVP 1 demostró que FestanovaCo podía operar una invitación digital real de extremo a extremo. Su principal resultado no fue únicamente el diseño de la boda, sino la integración entre administración, datos de invitados, enlaces tokenizados y RSVP.
 
@@ -509,7 +584,7 @@ También dejó claro el siguiente problema: el producto estaba construido alrede
 
 ---
 
-## Fuentes revisadas
+## 16. Fuentes revisadas
 
 - `wedding-model-01/package.json`
 - `wedding-model-01/angular.json`
@@ -530,3 +605,21 @@ También dejó claro el siguiente problema: el producto estaba construido alrede
 - `admin-festanovaco/src/proxy.ts`
 
 La invitación y la pantalla pública de inicio de sesión del administrador también fueron consultadas. No se accedió a información privada ni se realizaron operaciones sobre producción.
+
+---
+
+## 17. Glosario
+
+Términos de este documento, en el sentido en que aquí se usan.
+
+### 17.1 Token
+
+Identificador del invitado en el enlace. No se copia en la documentación porque da acceso a esa invitación.
+
+### 17.2 RSVP
+
+Respuesta de asistencia: aceptar o rechazar, con cupos y acompañantes, hasta la fecha límite.
+
+### 17.3 SPA
+
+La invitación Angular, publicada bajo su prefijo y a pantalla completa.

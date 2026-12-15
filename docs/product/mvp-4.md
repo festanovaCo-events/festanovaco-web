@@ -1,10 +1,143 @@
 # MVP 4 — Analítica, tracking y observabilidad
 
+Iniciativa. Estado: propuesta. Fecha: 2026-11-26.
+Alcance: medir el recorrido de una invitación y diagnosticar fallos sin guardar datos personales.
+Fuera: reconstruir el tráfico de julio a septiembre de 2026.
+
+## Tabla de contenido
+
+1. Resumen ejecutivo
+
+2. Punto de partida
+
+3. Objetivos
+- 3.1 Objetivo principal
+- 3.2 Objetivos específicos
+
+4. Preguntas que el sistema debe responder
+- 4.1 Producto
+- 4.2 Experiencia
+- 4.3 Rendimiento
+- 4.4 Operación
+
+5. Principios
+- 5.1 No registrar información personal
+- 5.2 Usar identificadores seudónimos
+- 5.3 Separar hechos de métricas
+- 5.4 Medir sin romper el producto
+- 5.5 Instrumentación versionada
+
+6. Arquitectura propuesta
+- 6.1 Capas
+- 6.2 Flujo de correlación
+
+7. Componentes recomendados
+- 7.1 Analítica de producto
+- 7.2 Rendimiento
+- 7.3 Errores
+- 7.4 Logs, métricas y trazas
+- 7.5 Disponibilidad
+
+8. Taxonomía de eventos
+- 8.1 Convención de nombres
+- 8.2 Propiedades comunes
+- 8.3 Eventos del sitio comercial
+- 8.4 Eventos de invitación
+- 8.5 Eventos administrativos
+
+9. Embudos
+- 9.1 Embudo comercial
+- 9.2 Embudo del invitado
+- 9.3 Segmentos
+
+10. Métricas técnicas
+- 10.1 Web Vitals
+- 10.2 API: método RED
+- 10.3 Recursos
+
+11. Logs estructurados
+- 11.1 Niveles
+- 11.2 Prohibido en logs
+
+12. Trazas distribuidas
+- 12.1 Servicios
+- 12.2 Spans importantes
+- 12.3 Muestreo
+
+13. Disponibilidad
+- 13.1 Monitores
+- 13.2 Objetivos iniciales
+
+14. Alertas
+- 14.1 Críticas
+- 14.2 Advertencias
+- 14.3 Información incluida
+
+15. Dashboards
+- 15.1 Producto
+- 15.2 Experiencia
+- 15.3 Rendimiento
+- 15.4 Operación
+- 15.5 MVP 3 / IA
+
+16. Privacidad y consentimiento
+- 16.1 Clasificación
+- 16.2 Reglas
+- 16.3 Retención inicial propuesta
+
+17. Controles de producción
+- 17.1 Evitar mocks
+- 17.2 Validación de eventos
+- 17.3 Separación de entornos
+
+18. Plan de ejecución
+- 18.1 Fase 0 — Contratos y privacidad
+- 18.2 Fase 1 — Confiabilidad básica
+- 18.3 Fase 2 — Rendimiento
+- 18.4 Fase 3 — Embudo de invitación
+- 18.5 Fase 4 — Observabilidad distribuida
+- 18.6 Fase 5 — Analítica comercial y administrativa
+- 18.7 Fase 6 — Pruebas y operación
+
+19. Historias de usuario
+
+20. Criterios de aceptación
+
+21. Informe por evento
+- 21.1 Alcance
+- 21.2 Uso
+- 21.3 Experiencia
+- 21.4 Rendimiento
+- 21.5 Disponibilidad
+- 21.6 Aprendizajes
+
+22. Riesgos y mitigaciones
+- 22.1 Exceso de eventos
+- 22.2 Fuga de información
+- 22.3 Métricas contradictorias
+- 22.4 Alertas excesivas
+- 22.5 Dependencia del proveedor
+- 22.6 Impacto en rendimiento
+
+23. Métricas de éxito del MVP 4
+
+24. Relación con los MVP anteriores
+- 24.1 MVP 1
+- 24.2 MVP 2
+- 24.3 MVP 3
+- 24.4 MVP 4
+
+25. Fuera de alcance inicial
+
+26. Próximas decisiones
+
+---
+
 Documento de visión, alcance y requisitos. Fecha: 2026-11-26.
 
 ---
 
-## Resumen ejecutivo
+## 1. Resumen ejecutivo
 
 El MVP 4 incorpora medición de producto y observabilidad de extremo a extremo en FestanovaCo.
 
@@ -36,7 +169,7 @@ El MVP no consiste en instalar una sola herramienta. Define un sistema de medici
 
 ---
 
-## Punto de partida
+## 2. Punto de partida
 
 El análisis de `wedding-model-01` dejó varias limitaciones:
 
@@ -58,13 +191,13 @@ La lección principal es:
 
 ---
 
-## Objetivos
+## 3. Objetivos
 
-### Objetivo principal
+### 3.1. Objetivo principal
 
 Poder seguir el recorrido completo de una invitación y diagnosticar cualquier problema sin exponer datos personales.
 
-### Objetivos específicos
+### 3.2. Objetivos específicos
 
 - Medir el embudo desde el enlace hasta el RSVP.
 - Conocer rendimiento por modelo, ruta y dispositivo.
@@ -79,9 +212,9 @@ Poder seguir el recorrido completo de una invitación y diagnosticar cualquier p
 
 ---
 
-## Preguntas que el sistema debe responder
+## 4. Preguntas que el sistema debe responder
 
-### Producto
+### 4.1. Producto
 
 - ¿Cuántas invitaciones fueron creadas?
 - ¿Cuántos enlaces se entregaron?
@@ -94,7 +227,7 @@ Poder seguir el recorrido completo de una invitación y diagnosticar cualquier p
 - ¿Qué modelo presenta mayor conversión?
 - ¿Qué categoría genera más solicitudes?
 
-### Experiencia
+### 4.2. Experiencia
 
 - ¿Cuántas personas continúan con o sin música?
 - ¿Cuántas abren mapas, calendario, galería o información de regalos?
@@ -103,7 +236,7 @@ Poder seguir el recorrido completo de una invitación y diagnosticar cualquier p
 - ¿La pantalla expirada se muestra correctamente?
 - ¿Qué porcentaje usa móvil?
 
-### Rendimiento
+### 4.3. Rendimiento
 
 - ¿Cuánto tarda en aparecer el contenido principal?
 - ¿La página responde rápidamente al primer clic?
@@ -112,7 +245,7 @@ Poder seguir el recorrido completo de una invitación y diagnosticar cualquier p
 - ¿Qué imágenes o audios ralentizan la experiencia?
 - ¿El API responde dentro del objetivo?
 
-### Operación
+### 4.4. Operación
 
 - ¿La plataforma está disponible?
 - ¿Existe un aumento de errores?
@@ -124,9 +257,9 @@ Poder seguir el recorrido completo de una invitación y diagnosticar cualquier p
 
 ---
 
-## Principios
+## 5. Principios
 
-### 1. No registrar información personal
+### 5.1. No registrar información personal
 
 No enviar a herramientas de analítica:
 
@@ -140,7 +273,7 @@ No enviar a herramientas de analítica:
 - fotografías.
 - token de invitación.
 
-### 2. Usar identificadores seudónimos
+### 5.2. Usar identificadores seudónimos
 
 Los eventos pueden incluir:
 
@@ -154,7 +287,7 @@ Los eventos pueden incluir:
 
 El hash debe generarse en servidor con una clave privada. No debe ser un hash simple y reversible por diccionario.
 
-### 3. Separar hechos de métricas
+### 5.3. Separar hechos de métricas
 
 - La base de datos es la fuente de verdad de RSVP.
 - La analítica mide comportamiento agregado.
@@ -162,7 +295,7 @@ El hash debe generarse en servidor con una clave privada. No debe ser un hash si
 - Las trazas conectan servicios.
 - El monitor externo comprueba disponibilidad.
 
-### 4. Medir sin romper el producto
+### 5.4. Medir sin romper el producto
 
 Una caída de analítica nunca debe impedir:
 
@@ -171,7 +304,7 @@ Una caída de analítica nunca debe impedir:
 - aceptar o rechazar.
 - utilizar mapas o calendario.
 
-### 5. Instrumentación versionada
+### 5.5. Instrumentación versionada
 
 Cada evento debe tener:
 
@@ -184,9 +317,9 @@ Cada evento debe tener:
 
 ---
 
-## Arquitectura propuesta
+## 6. Arquitectura propuesta
 
-### Capas
+### 6.1. Capas
 
 **Sitio comercial Next.js**
 
@@ -229,7 +362,7 @@ Cada evento debe tener:
 - certificado TLS.
 - rutas públicas y endpoint de salud.
 
-### Flujo de correlación
+### 6.2. Flujo de correlación
 
 ```text
 Navegador
@@ -245,11 +378,11 @@ Una investigación debe poder comenzar con un error del navegador y llegar al re
 
 ---
 
-## Componentes recomendados
+## 7. Componentes recomendados
 
 Las herramientas son reemplazables. El contrato de eventos y la estrategia de observabilidad no deben depender de un proveedor.
 
-### Analítica de producto
+### 7.1. Analítica de producto
 
 Opción recomendada: **PostHog**.
 
@@ -271,14 +404,14 @@ PostHog encaja porque permite:
 
 Las grabaciones deben permanecer desactivadas inicialmente o aplicar enmascarado total de textos y campos.
 
-### Rendimiento
+### 7.2. Rendimiento
 
 - Vercel Speed Insights para el shell.
 - medición de Web Vitals en Angular.
 - Resource Timing para recursos pesados.
 - métricas del API.
 
-### Errores
+### 7.3. Errores
 
 Opción recomendada: **Sentry** en:
 
@@ -296,7 +429,7 @@ Debe incluir:
 - alertas por regresión.
 - muestreo controlado.
 
-### Logs, métricas y trazas
+### 7.4. Logs, métricas y trazas
 
 Estándar recomendado: **OpenTelemetry**.
 
@@ -310,7 +443,7 @@ Destino posible:
 
 El panel ya contiene una integración inicial de OpenTelemetry; debe alinearse con el resto de la plataforma.
 
-### Disponibilidad
+### 7.5. Disponibilidad
 
 Opción recomendada:
 
@@ -322,9 +455,9 @@ Debe ejecutarse fuera de Vercel.
 
 ---
 
-## Taxonomía de eventos
+## 8. Taxonomía de eventos
 
-### Convención de nombres
+### 8.1. Convención de nombres
 
 Formato:
 
@@ -341,7 +474,7 @@ Ejemplos:
 
 Usar pasado para acciones completadas.
 
-### Propiedades comunes
+### 8.2. Propiedades comunes
 
 Todos los eventos deben incluir cuando aplique:
 
@@ -359,7 +492,7 @@ Todos los eventos deben incluir cuando aplique:
 | `locale` | Idioma |
 | `device_type` | móvil, tableta o escritorio |
 
-### Eventos del sitio comercial
+### 8.3. Eventos del sitio comercial
 
 | Evento | Momento | Propiedades adicionales |
 |---|---|---|
@@ -373,7 +506,7 @@ Todos los eventos deben incluir cuando aplique:
 | `faq_opened` | Expansión de pregunta | `faq_id` |
 | `theme_changed` | Cambio claro/oscuro | `theme` |
 
-### Eventos de invitación
+### 8.4. Eventos de invitación
 
 | Evento | Momento | Propiedades adicionales |
 |---|---|---|
@@ -398,7 +531,7 @@ Todos los eventos deben incluir cuando aplique:
 | `expired_page_viewed` | Página vencida | `previous_status` |
 | `invitation_preview_opened` | Modo preview | `source` |
 
-### Eventos administrativos
+### 8.5. Eventos administrativos
 
 | Evento | Momento | Propiedades adicionales |
 |---|---|---|
@@ -417,9 +550,9 @@ No registrar nombres de archivo originales si contienen información personal.
 
 ---
 
-## Embudos
+## 9. Embudos
 
-### Embudo comercial
+### 9.1. Embudo comercial
 
 ```text
 marketing_page_viewed
@@ -431,7 +564,7 @@ marketing_page_viewed
   -> event_published
 ```
 
-### Embudo del invitado
+### 9.2. Embudo del invitado
 
 ```text
 invitation_page_viewed
@@ -442,7 +575,7 @@ invitation_page_viewed
   -> rsvp_submission_succeeded
 ```
 
-### Segmentos
+### 9.3. Segmentos
 
 - modelo.
 - categoría.
@@ -459,9 +592,9 @@ Los reportes deben usar agregados y umbrales mínimos para evitar identificar pe
 
 ---
 
-## Métricas técnicas
+## 10. Métricas técnicas
 
-### Web Vitals
+### 10.1. Web Vitals
 
 Objetivos iniciales en percentil 75:
 
@@ -481,7 +614,7 @@ Separar por:
 - conexión.
 - release.
 
-### API: método RED
+### 10.2. API: método RED
 
 Por endpoint medir:
 
@@ -502,7 +635,7 @@ POST /v1/invitation/:eventId/upload
 
 Las métricas no deben incluir el token como etiqueta, porque generaría alta cardinalidad y filtraría secretos.
 
-### Recursos
+### 10.3. Recursos
 
 - tamaño total de JavaScript.
 - tamaño de imágenes.
@@ -514,7 +647,7 @@ Las métricas no deben incluir el token como etiqueta, porque generaría alta ca
 
 ---
 
-## Logs estructurados
+## 11. Logs estructurados
 
 Formato JSON recomendado:
 
@@ -536,7 +669,7 @@ Formato JSON recomendado:
 }
 ```
 
-### Niveles
+### 11.1. Niveles
 
 - `debug`: diagnóstico temporal, desactivado normalmente en producción.
 - `info`: operación completada.
@@ -544,7 +677,7 @@ Formato JSON recomendado:
 - `error`: operación fallida.
 - `fatal`: servicio no operativo.
 
-### Prohibido en logs
+### 11.2. Prohibido en logs
 
 - tokens.
 - cabecera `Authorization`.
@@ -564,9 +697,9 @@ Las URLs deben normalizarse:
 
 ---
 
-## Trazas distribuidas
+## 12. Trazas distribuidas
 
-### Servicios
+### 12.1. Servicios
 
 - shell Next.js.
 - invitación Angular.
@@ -577,7 +710,7 @@ Las URLs deben normalizarse:
 - proveedor de correo o mensajería.
 - proveedor de IA en MVP 3.
 
-### Spans importantes
+### 12.2. Spans importantes
 
 - carga de invitación.
 - consulta por token.
@@ -589,7 +722,7 @@ Las URLs deben normalizarse:
 - publicación.
 - generación por IA.
 
-### Muestreo
+### 12.3. Muestreo
 
 - 100 % de errores.
 - porcentaje configurable de solicitudes exitosas.
@@ -598,9 +731,9 @@ Las URLs deben normalizarse:
 
 ---
 
-## Disponibilidad
+## 13. Disponibilidad
 
-### Monitores
+### 13.1. Monitores
 
 | Monitor | Frecuencia | Resultado esperado |
 |---|---|---|
@@ -613,7 +746,7 @@ Las URLs deben normalizarse:
 
 No utilizar tokens reales de invitados. Crear una invitación sintética exclusiva para monitoreo.
 
-### Objetivos iniciales
+### 13.2. Objetivos iniciales
 
 - disponibilidad mensual: 99.9 %.
 - API p95: menos de 500 ms.
@@ -623,9 +756,9 @@ No utilizar tokens reales de invitados. Crear una invitación sintética exclusi
 
 ---
 
-## Alertas
+## 14. Alertas
 
-### Críticas
+### 14.1. Críticas
 
 - sitio o API sin respuesta durante dos comprobaciones.
 - tasa de errores 5xx superior al 5 % durante 5 minutos.
@@ -634,7 +767,7 @@ No utilizar tokens reales de invitados. Crear una invitación sintética exclusi
 - fallo de carga de invitaciones para múltiples eventos.
 - mocks habilitados en producción.
 
-### Advertencias
+### 14.2. Advertencias
 
 - API p95 superior a 800 ms.
 - LCP p75 superior a 3 s.
@@ -643,7 +776,7 @@ No utilizar tokens reales de invitados. Crear una invitación sintética exclusi
 - caída de conversión de RSVP.
 - certificado próximo a vencer.
 
-### Información incluida
+### 14.3. Información incluida
 
 Cada alerta debe indicar:
 
@@ -659,9 +792,9 @@ Cada alerta debe indicar:
 
 ---
 
-## Dashboards
+## 15. Dashboards
 
-### 1. Producto
+### 15.1. Producto
 
 - invitaciones creadas.
 - invitaciones abiertas.
@@ -672,7 +805,7 @@ Cada alerta debe indicar:
 - conversión por modelo.
 - conversión por dispositivo.
 
-### 2. Experiencia
+### 15.2. Experiencia
 
 - elección de música.
 - secciones visitadas.
@@ -682,7 +815,7 @@ Cada alerta debe indicar:
 - errores de validación.
 - abandono por paso.
 
-### 3. Rendimiento
+### 15.3. Rendimiento
 
 - LCP, INP, CLS y TTFB.
 - tamaño de recursos.
@@ -690,7 +823,7 @@ Cada alerta debe indicar:
 - rutas lentas.
 - comparación por release.
 
-### 4. Operación
+### 15.4. Operación
 
 - disponibilidad.
 - errores 4xx y 5xx.
@@ -699,7 +832,7 @@ Cada alerta debe indicar:
 - errores por servicio.
 - estado de despliegues.
 
-### 5. MVP 3 / IA
+### 15.5. MVP 3 / IA
 
 - generaciones.
 - validez de salida.
@@ -711,9 +844,9 @@ Cada alerta debe indicar:
 
 ---
 
-## Privacidad y consentimiento
+## 16. Privacidad y consentimiento
 
-### Clasificación
+### 16.1. Clasificación
 
 **Necesario**
 
@@ -731,7 +864,7 @@ Cada alerta debe indicar:
 
 Se debe definir si la jurisdicción y el uso requieren consentimiento previo para analítica no esencial.
 
-### Reglas
+### 16.2. Reglas
 
 - política de privacidad actualizada.
 - consentimiento cuando corresponda.
@@ -743,7 +876,7 @@ Se debe definir si la jurisdicción y el uso requieren consentimiento previo par
 - procedimiento de eliminación.
 - contratos con proveedores.
 
-### Retención inicial propuesta
+### 16.3. Retención inicial propuesta
 
 | Dato | Retención |
 |---|---|
@@ -759,9 +892,9 @@ La política definitiva debe validarse legalmente.
 
 ---
 
-## Controles de producción
+## 17. Controles de producción
 
-### Evitar mocks
+### 17.1. Evitar mocks
 
 El build de producción debe fallar si:
 
@@ -771,7 +904,7 @@ El build de producción debe fallar si:
 - falta la release.
 - se intenta desplegar con entorno de desarrollo.
 
-### Validación de eventos
+### 17.2. Validación de eventos
 
 - esquema tipado.
 - propiedades permitidas.
@@ -780,7 +913,7 @@ El build de producción debe fallar si:
 - inspector de eventos.
 - contrato documentado.
 
-### Separación de entornos
+### 17.3. Separación de entornos
 
 No mezclar:
 
@@ -792,9 +925,9 @@ Los dashboards de negocio deben incluir solo producción.
 
 ---
 
-## Plan de ejecución
+## 18. Plan de ejecución
 
-### Fase 0 — Contratos y privacidad
+### 18.1. Fase 0 — Contratos y privacidad
 
 - definir objetivos.
 - aprobar taxonomía.
@@ -804,7 +937,7 @@ Los dashboards de negocio deben incluir solo producción.
 - establecer retención.
 - asignar responsables.
 
-### Fase 1 — Confiabilidad básica
+### 18.2. Fase 1 — Confiabilidad básica
 
 - eliminar mocks de producción.
 - añadir endpoint `/health`.
@@ -813,7 +946,7 @@ Los dashboards de negocio deben incluir solo producción.
 - asociar releases a commits.
 - crear alertas críticas.
 
-### Fase 2 — Rendimiento
+### 18.3. Fase 2 — Rendimiento
 
 - instrumentar Web Vitals.
 - medir latencia del API.
@@ -821,7 +954,7 @@ Los dashboards de negocio deben incluir solo producción.
 - establecer presupuestos.
 - crear dashboard de rendimiento.
 
-### Fase 3 — Embudo de invitación
+### 18.4. Fase 3 — Embudo de invitación
 
 - implementar eventos comunes.
 - instrumentar bienvenida.
@@ -829,7 +962,7 @@ Los dashboards de negocio deben incluir solo producción.
 - instrumentar RSVP.
 - validar que analítica y base de datos coincidan.
 
-### Fase 4 — Observabilidad distribuida
+### 18.5. Fase 4 — Observabilidad distribuida
 
 - logs JSON.
 - `request_id`.
@@ -838,7 +971,7 @@ Los dashboards de negocio deben incluir solo producción.
 - trazas del API y base de datos.
 - dashboard operativo.
 
-### Fase 5 — Analítica comercial y administrativa
+### 18.6. Fase 5 — Analítica comercial y administrativa
 
 - instrumentar catálogo.
 - demo y contacto.
@@ -846,7 +979,7 @@ Los dashboards de negocio deben incluir solo producción.
 - importación de invitados.
 - dashboard de conversión.
 
-### Fase 6 — Pruebas y operación
+### 18.7. Fase 6 — Pruebas y operación
 
 - tests sintéticos.
 - simulación de fallos.
@@ -857,7 +990,7 @@ Los dashboards de negocio deben incluir solo producción.
 
 ---
 
-## Historias de usuario
+## 19. Historias de usuario
 
 1. Como responsable del producto, quiero conocer la conversión de apertura a RSVP.
 2. Como administrador, quiero saber si una invitación está fallando antes de recibir una queja.
@@ -869,7 +1002,7 @@ Los dashboards de negocio deben incluir solo producción.
 
 ---
 
-## Criterios de aceptación
+## 20. Criterios de aceptación
 
 El MVP 4 se considera funcional cuando:
 
@@ -891,11 +1024,11 @@ El MVP 4 se considera funcional cuando:
 
 ---
 
-## Informe por evento
+## 21. Informe por evento
 
 Después de cada celebración se debe generar un documento con:
 
-### Alcance
+### 21.1. Alcance
 
 - categoría.
 - modelo.
@@ -903,7 +1036,7 @@ Después de cada celebración se debe generar un documento con:
 - release.
 - fuentes utilizadas.
 
-### Uso
+### 21.2. Uso
 
 - invitaciones creadas.
 - aperturas únicas.
@@ -914,7 +1047,7 @@ Después de cada celebración se debe generar un documento con:
 - acompañantes.
 - tiempo de respuesta.
 
-### Experiencia
+### 21.3. Experiencia
 
 - dispositivo.
 - música.
@@ -923,14 +1056,14 @@ Después de cada celebración se debe generar un documento con:
 - calendario.
 - embudo RSVP.
 
-### Rendimiento
+### 21.4. Rendimiento
 
 - Web Vitals.
 - latencia del API.
 - tamaño de recursos.
 - errores.
 
-### Disponibilidad
+### 21.5. Disponibilidad
 
 - uptime.
 - incidentes.
@@ -938,7 +1071,7 @@ Después de cada celebración se debe generar un documento con:
 - causa.
 - resolución.
 
-### Aprendizajes
+### 21.6. Aprendizajes
 
 - puntos de abandono.
 - errores frecuentes.
@@ -947,39 +1080,39 @@ Después de cada celebración se debe generar un documento con:
 
 ---
 
-## Riesgos y mitigaciones
+## 22. Riesgos y mitigaciones
 
-### Exceso de eventos
+### 22.1. Exceso de eventos
 
 **Riesgo:** datos ruidosos y costos altos.
 
 **Mitigación:** comenzar con el embudo crítico y ampliar únicamente cuando exista una pregunta concreta.
 
-### Fuga de información
+### 22.2. Fuga de información
 
 **Riesgo:** tokens o datos personales en eventos y logs.
 
 **Mitigación:** lista permitida de propiedades, sanitización, pruebas y revisión.
 
-### Métricas contradictorias
+### 22.3. Métricas contradictorias
 
 **Riesgo:** analítica y backend muestran cifras diferentes.
 
 **Mitigación:** declarar fuentes de verdad, deduplicar eventos y reconciliar diariamente.
 
-### Alertas excesivas
+### 22.4. Alertas excesivas
 
 **Riesgo:** el equipo ignora notificaciones.
 
 **Mitigación:** alertar solo por impacto accionable y revisar falsos positivos.
 
-### Dependencia del proveedor
+### 22.5. Dependencia del proveedor
 
 **Riesgo:** contratos ligados a una herramienta.
 
 **Mitigación:** taxonomía propia y OpenTelemetry.
 
-### Impacto en rendimiento
+### 22.6. Impacto en rendimiento
 
 **Riesgo:** los SDK de analítica empeoran la invitación.
 
@@ -987,7 +1120,7 @@ Después de cada celebración se debe generar un documento con:
 
 ---
 
-## Métricas de éxito del MVP 4
+## 23. Métricas de éxito del MVP 4
 
 - 100 % de releases identificables.
 - 100 % de endpoints críticos instrumentados.
@@ -1002,27 +1135,27 @@ Después de cada celebración se debe generar un documento con:
 
 ---
 
-## Relación con los MVP anteriores
+## 24. Relación con los MVP anteriores
 
-### MVP 1
+### 24.1. MVP 1
 
 Validó la invitación real, pero dejó poca evidencia histórica de uso.
 
-### MVP 2
+### 24.2. MVP 2
 
 Añade múltiples modelos y categorías. El MVP 4 permite compararlos con datos.
 
-### MVP 3
+### 24.3. MVP 3
 
 Añade IA. El MVP 4 medirá calidad, costo, latencia y aceptación de las propuestas.
 
-### MVP 4
+### 24.4. MVP 4
 
 Convierte el comportamiento y la salud técnica de la plataforma en información observable y accionable.
 
 ---
 
-## Fuera de alcance inicial
+## 25. Fuera de alcance inicial
 
 - data warehouse propio.
 - machine learning predictivo.
@@ -1035,7 +1168,7 @@ Convierte el comportamiento y la salud técnica de la plataforma en información
 
 ---
 
-## Próximas decisiones
+## 26. Próximas decisiones
 
 - Elegir proveedor de analítica de producto.
 - Elegir proveedor de errores.
@@ -1048,3 +1181,21 @@ Convierte el comportamiento y la salud técnica de la plataforma en información
 - Crear token sintético de monitoreo.
 - Definir canal de alertas.
 - Acordar SLO y runbooks.
+
+---
+
+## 27. Glosario
+
+Términos de este documento, en el sentido en que aquí se usan.
+
+### 27.1 Embudo
+
+Los pasos desde que el invitado abre el enlace hasta que acepta o rechaza.
+
+### 27.2 Traza
+
+Recorrido de una solicitud entre piezas, unido por `trace_id` o `request_id`.
+
+### 27.3 Mock
+
+Respuesta falsa del frontend, sin API. En producción no debe poder publicarse.
