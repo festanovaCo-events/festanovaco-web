@@ -5,7 +5,7 @@ export function CurtainTransition({ children }: CurtainTransitionProps) {
     <>
       <div
         aria-hidden="true"
-        className="curtain fixed inset-0 z-9999 hidden items-center justify-center pointer-events-none md:flex"
+        className="curtain fixed inset-0 z-9999 flex items-center justify-center pointer-events-none"
       >
         <div className="curtain-brand flex flex-col items-center justify-center gap-2">
           <span className="font-serif-luxury text-2xl sm:text-3xl font-normal tracking-wider text-white">
@@ -19,7 +19,7 @@ export function CurtainTransition({ children }: CurtainTransitionProps) {
 
       <div
         aria-hidden="true"
-        className="curtain-back fixed inset-0 z-9998 hidden pointer-events-none md:block"
+        className="curtain-back fixed inset-0 z-9998 block pointer-events-none"
       />
 
       <div className="curtain-stage w-full flex-1 flex flex-col">{children}</div>
