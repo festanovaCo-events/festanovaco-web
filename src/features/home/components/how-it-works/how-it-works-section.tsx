@@ -4,7 +4,11 @@ import {
   howItWorksSteps,
 } from "@/features/home/data/how-it-works-data";
 import { SECTION_IDS } from "@/shared/config/routes";
-import { REVEAL_INTRO, REVEAL_LIST_ITEM } from "@/shared/constants/reveal";
+import {
+  HOVER_LIFT_CLASS_NAME,
+  REVEAL_CARD,
+  REVEAL_INTRO,
+} from "@/shared/constants/reveal";
 import { Reveal } from "@/shared/ui/reveal";
 
 export function HowItWorksSection() {
@@ -28,20 +32,20 @@ export function HowItWorksSection() {
         </p>
       </Reveal>
 
-      <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12">
+      <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
         {howItWorksSteps.map((step, index) => (
           <Reveal
             as="li"
             key={step.number}
-            preset={REVEAL_LIST_ITEM}
+            preset={REVEAL_CARD}
             delaySeconds={index * STEP_REVEAL_DELAY_SECONDS}
-            className="relative flex flex-col text-left md:text-center"
+            className={`${HOVER_LIFT_CLASS_NAME} relative flex flex-col p-5 sm:p-6 rounded-3xl border border-line-strong bg-surface hover:bg-surface-hover hover:border-accent shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)]`}
           >
-            <div className="flex items-baseline justify-between md:justify-center gap-3 mb-4">
+            <div className="flex items-center justify-between gap-3 mb-4">
               <span className="font-serif-luxury text-3xl sm:text-4xl font-normal text-brand/80">
                 {step.number}
               </span>
-              <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-warm">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-brand border border-badge-line px-2.5 py-1 rounded-full bg-badge">
                 {step.tag}
               </span>
             </div>

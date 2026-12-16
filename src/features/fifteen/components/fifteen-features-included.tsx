@@ -1,5 +1,9 @@
 import { SECTION_IDS } from "@/shared/config/routes";
-import { REVEAL_INTRO, REVEAL_LIST_ITEM } from "@/shared/constants/reveal";
+import {
+  HOVER_LIFT_CLASS_NAME,
+  REVEAL_CARD,
+  REVEAL_INTRO,
+} from "@/shared/constants/reveal";
 import { Reveal } from "@/shared/ui/reveal";
 import { FEATURE_REVEAL_DELAY_SECONDS } from "../constants/catalog";
 import {
@@ -28,20 +32,20 @@ export function FifteenFeaturesIncluded() {
         </p>
       </Reveal>
 
-      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 sm:gap-y-12">
+      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {fifteenFeatures.map((feature, index) => (
           <Reveal
             as="li"
             key={feature.title}
-            preset={REVEAL_LIST_ITEM}
+            preset={REVEAL_CARD}
             delaySeconds={index * FEATURE_REVEAL_DELAY_SECONDS}
-            className="flex flex-col"
+            className={`${HOVER_LIFT_CLASS_NAME} relative flex flex-col p-5 sm:p-6 rounded-3xl border border-line-strong bg-surface hover:bg-surface-hover hover:border-accent shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)]`}
           >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="size-10 flex items-center justify-center text-brand">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="size-10 shrink-0 flex items-center justify-center text-brand">
                 {feature.icon}
               </div>
-              <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-brand border border-badge-line px-2.5 py-1 rounded-full bg-badge">
                 {feature.badge}
               </span>
             </div>
