@@ -302,6 +302,19 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* theme-switching vive en <html> solo el frame en que cambia .dark. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
 }
 
 html,
@@ -320,7 +333,12 @@ body {
     radial-gradient(980px 560px at 50% -8%, rgb(231 201 138 / 0.16), transparent 62%),
     radial-gradient(720px 480px at 100% 18%, rgb(231 201 138 / 0.07), transparent 58%),
     radial-gradient(680px 460px at 0% 72%, rgb(196 150 120 / 0.06), transparent 55%);
-  background-attachment: fixed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark body {
+    background-attachment: fixed;
+  }
 }
 
 ::selection {

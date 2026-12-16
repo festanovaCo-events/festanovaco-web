@@ -22,6 +22,15 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+function applyThemeClass(nextTheme: Theme) {
+  const root = document.documentElement;
+  const isDark = nextTheme === "dark";
+  if (root.classList.contains("dark") === isDark) return;
+
+  root.classList.add(THEME_SWITCHING_CLASS);
+  root.classList.toggle("dark", isDark);
+}
+
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
   try {
@@ -42,16 +51,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    const isDark = theme === "dark";
-    const themeAlreadyApplied = root.classList.contains("dark") === isDark;
-    const switching = root.classList.contains(THEME_SWITCHING_CLASS);
+    applyThemeClass(theme);
 
-    if (themeAlreadyApplied && !switching) return;
-
-    if (!themeAlreadyApplied) {
-      root.classList.add(THEME_SWITCHING_CLASS);
-      root.classList.toggle("dark", isDark);
-    }
+    if (!root.classList.contains(THEME_SWITCHING_CLASS)) return;
 
     let secondFrame = 0;
     const firstFrame = window.requestAnimationFrame(() => {
@@ -67,6 +69,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const setTheme = (nextTheme: Theme) => {
+    applyThemeClass(nextTheme);
     setThemeState(nextTheme);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
