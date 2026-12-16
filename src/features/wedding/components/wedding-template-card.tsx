@@ -1,9 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { weddingTemplatePath } from "@/shared/config/routes";
+import { REVEAL_CARD } from "@/shared/constants/reveal";
+import { Reveal } from "@/shared/ui/reveal";
 import {
   CARD_CTA_CLASS_NAME,
   CARD_MEDIA_ASPECT_CLASS_NAME,
@@ -23,15 +22,10 @@ export function WeddingTemplateCard({
     template.isAvailable && template.demoHref ? template.demoHref : undefined;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{
-        duration: 0.45,
-        delay: (index % CARD_REVEAL_COLUMN_COUNT) * CARD_REVEAL_DELAY_SECONDS,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <Reveal
+      as="article"
+      preset={REVEAL_CARD}
+      delaySeconds={(index % CARD_REVEAL_COLUMN_COUNT) * CARD_REVEAL_DELAY_SECONDS}
       className="group relative flex flex-col w-full rounded-4xl sm:rounded-5xl overflow-hidden shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-media)] border border-line bg-surface select-none"
     >
       <div className="hairline hairline-gold absolute inset-x-0 top-0 h-0.5 z-30 pointer-events-none" />
@@ -114,6 +108,6 @@ export function WeddingTemplateCard({
           </Link>
         )}
       </div>
-    </motion.article>
+    </Reveal>
   );
 }

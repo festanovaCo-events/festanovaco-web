@@ -1,7 +1,6 @@
-"use client";
-
-import { motion } from "motion/react";
 import { SECTION_IDS } from "@/shared/config/routes";
+import { REVEAL_INTRO, REVEAL_LIST_ITEM } from "@/shared/constants/reveal";
+import { Reveal } from "@/shared/ui/reveal";
 import { FEATURE_REVEAL_DELAY_SECONDS } from "../constants/catalog";
 import {
   weddingFeatures,
@@ -14,11 +13,8 @@ export function WeddingFeaturesIncluded() {
       id={SECTION_IDS.weddingFeatures}
       className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-t border-line scroll-mt-20"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <Reveal
+        preset={REVEAL_INTRO}
         className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
       >
         <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3.5 py-1 rounded-full bg-badge shadow-[var(--shadow-badge)]">
@@ -30,20 +26,15 @@ export function WeddingFeaturesIncluded() {
         <p className="text-sm sm:text-base text-muted font-light mt-3">
           {weddingFeaturesIntro.description}
         </p>
-      </motion.div>
+      </Reveal>
 
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 sm:gap-y-12">
         {weddingFeatures.map((feature, index) => (
-          <motion.li
+          <Reveal
+            as="li"
             key={feature.title}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{
-              duration: 0.5,
-              delay: index * FEATURE_REVEAL_DELAY_SECONDS,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            preset={REVEAL_LIST_ITEM}
+            delaySeconds={index * FEATURE_REVEAL_DELAY_SECONDS}
             className="flex flex-col"
           >
             <div className="flex items-center gap-3 mb-3">
@@ -61,7 +52,7 @@ export function WeddingFeaturesIncluded() {
             <p className="text-xs sm:text-sm text-muted font-light leading-relaxed">
               {feature.description}
             </p>
-          </motion.li>
+          </Reveal>
         ))}
       </ul>
     </section>

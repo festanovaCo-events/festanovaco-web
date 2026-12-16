@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import { FAQ_REVEAL_DELAY_SECONDS } from "@/features/home/constants/reveal";
 import { faqIntro, faqs } from "@/features/home/data/faq-data";
 import { SECTION_IDS } from "@/shared/config/routes";
+import { REVEAL_FAQ_ITEM, REVEAL_INTRO } from "@/shared/constants/reveal";
+import { Reveal } from "@/shared/ui/reveal";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -18,11 +19,8 @@ export function FaqSection() {
       id={SECTION_IDS.faq}
       className="relative z-10 w-full py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto text-foreground scroll-mt-20"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <Reveal
+        preset={REVEAL_INTRO}
         className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
       >
         <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3.5 py-1 rounded-full bg-badge shadow-[var(--shadow-badge)]">
@@ -34,23 +32,17 @@ export function FaqSection() {
         <p className="text-sm sm:text-base text-muted font-light mt-3">
           {faqIntro.description}
         </p>
-      </motion.div>
+      </Reveal>
 
       <div className="space-y-3.5 sm:space-y-4">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
-            <motion.div
+            <Reveal
               key={faq.question}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{
-                duration: 0.45,
-                delay: index * FAQ_REVEAL_DELAY_SECONDS,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={`rounded-2xl border transition-colors duration-300 overflow-hidden backdrop-blur-xl ${
+              preset={REVEAL_FAQ_ITEM}
+              delaySeconds={index * FAQ_REVEAL_DELAY_SECONDS}
+              className={`rounded-2xl border overflow-hidden backdrop-blur-xl ${
                 isOpen
                   ? "border-accent bg-surface shadow-[var(--shadow-card)]"
                   : "border-line hover:border-accent bg-surface hover:bg-surface-hover shadow-[var(--shadow-soft)]"
@@ -92,7 +84,7 @@ export function FaqSection() {
                   {faq.answer}
                 </div>
               )}
-            </motion.div>
+            </Reveal>
           );
         })}
       </div>

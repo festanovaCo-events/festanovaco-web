@@ -339,10 +339,7 @@ document.documentElement.classList.toggle("dark", isDark);
 ## 9. Ejemplo de referencia (card interactiva)
 
 ```tsx
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
 
 type FeatureCardProps = {
   title: string;
@@ -353,10 +350,8 @@ type FeatureCardProps = {
 
 export function FeatureCard({ title, description, badge, href }: FeatureCardProps) {
   return (
-    <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="group relative flex flex-col justify-between p-6 rounded-3xl border border-line hover:border-accent bg-surface hover:bg-surface-hover shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all duration-300"
+    <article
+      className="hover-lift group relative flex flex-col justify-between p-6 rounded-3xl border border-line hover:border-accent bg-surface hover:bg-surface-hover shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)]"
     >
       <div className="hairline absolute inset-x-0 top-0 h-0.5 pointer-events-none" />
 
@@ -384,7 +379,7 @@ export function FeatureCard({ title, description, badge, href }: FeatureCardProp
           <span aria-hidden="true">&rarr;</span>
         </Link>
       </div>
-    </motion.article>
+    </article>
   );
 }
 ```

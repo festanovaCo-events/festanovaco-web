@@ -1,11 +1,22 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { whatsappUrl } from "@/shared/config/contact";
 import { fifteenTemplatePath, ROUTES } from "@/shared/config/routes";
+import {
+  HOVER_LIFT_CLASS_NAME,
+  PRESSABLE_CLASS_NAME,
+  REVEAL_DETAIL_CARD,
+  REVEAL_INTRO,
+  REVEAL_MODULE,
+  REVEAL_NOTE,
+} from "@/shared/constants/reveal";
 import { ContactPanel } from "@/shared/ui/contact-panel";
+import { Reveal } from "@/shared/ui/reveal";
+import {
+  CARD_REVEAL_COLUMN_COUNT,
+  CARD_REVEAL_DELAY_SECONDS,
+  FEATURE_REVEAL_DELAY_SECONDS,
+} from "../constants/catalog";
 import { modelContactPanel } from "../data/fifteen-contact";
 import type {
   ColorSwatch,
@@ -98,32 +109,28 @@ export function FifteenTemplateDetail({
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <motion.a
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <a
               href={templateWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full btn-primary font-medium text-xs sm:text-sm transition-colors"
+              className={`inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full btn-primary font-medium text-xs sm:text-sm ${PRESSABLE_CLASS_NAME}`}
             >
               <span>Cotizar este Modelo por WhatsApp</span>
               <span aria-hidden="true">&rarr;</span>
-            </motion.a>
+            </a>
 
             {template.isAvailable && template.demoHref && (
-              <motion.a
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <a
                 href={template.demoHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-chip text-ink font-medium text-xs sm:text-sm shadow-xs transition-colors"
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-chip text-ink font-medium text-xs sm:text-sm shadow-xs ${PRESSABLE_CLASS_NAME}`}
               >
                 <span>Ver Invitación en Vivo (Demo)</span>
                 <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
-              </motion.a>
+              </a>
             )}
           </div>
         </div>
@@ -177,11 +184,8 @@ export function FifteenTemplateDetail({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 mb-16 sm:mb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        <Reveal
+          preset={REVEAL_DETAIL_CARD}
           className="p-6 sm:p-7 rounded-3xl bg-surface border border-line shadow-xs flex flex-col justify-between"
         >
           <div>
@@ -217,13 +221,11 @@ export function FifteenTemplateDetail({
           <p className="text-[11px] text-faint font-light mt-4 pt-3 border-t border-line-faint">
             * Se pueden personalizar los tonos según la decoración de la fiesta.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        <Reveal
+          preset={REVEAL_DETAIL_CARD}
+          delaySeconds={CARD_REVEAL_DELAY_SECONDS}
           className="p-6 sm:p-7 rounded-3xl bg-surface border border-line shadow-xs flex flex-col justify-between"
         >
           <div>
@@ -266,13 +268,11 @@ export function FifteenTemplateDetail({
           <p className="text-[11px] text-faint font-light mt-4 pt-3 border-t border-line-faint">
             * Puedes elegir la canción de la celebración.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        <Reveal
+          preset={REVEAL_DETAIL_CARD}
+          delaySeconds={CARD_REVEAL_DELAY_SECONDS * 2}
           className="p-6 sm:p-7 rounded-3xl bg-surface border border-line shadow-xs flex flex-col justify-between"
         >
           <div>
@@ -304,15 +304,12 @@ export function FifteenTemplateDetail({
           <p className="text-[11px] text-faint font-light mt-4 pt-3 border-t border-line-faint">
             * Optimización automática para carga ultrarrápida en smartphones.
           </p>
-        </motion.div>
+        </Reveal>
       </div>
 
       <div className="mb-16 sm:mb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        <Reveal
+          preset={REVEAL_INTRO}
           className="text-center max-w-2xl mx-auto mb-10"
         >
           <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3.5 py-1 rounded-full bg-badge shadow-[var(--shadow-badge)]">
@@ -324,22 +321,15 @@ export function FifteenTemplateDetail({
           <p className="text-xs sm:text-sm text-muted font-light mt-2">
             Cada sección está pensada para la quinceañera y para sus invitados.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {template.includedModules.map((module: IncludedModule, idx: number) => (
-            <motion.div
+            <Reveal
               key={module.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{
-                duration: 0.45,
-                delay: (idx % 3) * 0.07,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{ y: -4, transition: { duration: 0.25 } }}
-              className="p-5 sm:p-6 rounded-3xl bg-surface hover:bg-surface-hover border border-line hover:border-accent transition-colors duration-300 shadow-xs flex flex-col justify-between"
+              preset={REVEAL_MODULE}
+              delaySeconds={(idx % CARD_REVEAL_COLUMN_COUNT) * FEATURE_REVEAL_DELAY_SECONDS}
+              className={`${HOVER_LIFT_CLASS_NAME} p-5 sm:p-6 rounded-3xl bg-surface hover:bg-surface-hover border border-line hover:border-accent shadow-xs flex flex-col justify-between`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -357,16 +347,13 @@ export function FifteenTemplateDetail({
                   {module.description}
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <Reveal
+        preset={REVEAL_NOTE}
         className="panel p-6 sm:p-10 rounded-3xl sm:rounded-4xl border border-line mb-16 sm:mb-20"
       >
         <div className="max-w-3xl mx-auto">
@@ -393,7 +380,7 @@ export function FifteenTemplateDetail({
             ))}
           </ul>
         </div>
-      </motion.div>
+      </Reveal>
 
       <ContactPanel
         heading="h3"

@@ -551,3 +551,119 @@ body {
 .dark .model-wash {
   background-image: linear-gradient(var(--tw-gradient-stops));
 }
+
+:root {
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --catalog-swap-duration: 0.4s;
+  --catalog-swap-distance: 16px;
+  --press-scale: 1.02;
+  --press-scale-active: 0.98;
+  --hover-lift: -4px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 20px)) scale(var(--reveal-scale, 1));
+  transition:
+    opacity var(--reveal-duration, 0.6s) var(--ease-reveal) var(--reveal-delay, 0s),
+    transform var(--reveal-duration, 0.6s) var(--ease-reveal) var(--reveal-delay, 0s),
+    color 0.25s var(--ease-reveal),
+    background-color 0.25s var(--ease-reveal),
+    border-color 0.25s var(--ease-reveal),
+    box-shadow 0.25s var(--ease-reveal);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal.is-settled {
+  transition-delay: 0s;
+  transition-duration: 0.25s;
+}
+
+.pressable {
+  transition-property: transform, color, background-color, border-color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: var(--ease-reveal);
+}
+
+.hover-lift:not(.reveal) {
+  transition-property: transform, color, background-color, border-color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease-reveal);
+}
+
+.catalog-swap {
+  animation: catalog-swap-in var(--catalog-swap-duration) var(--ease-reveal) both;
+}
+
+.catalog-swap.is-leaving {
+  animation: catalog-swap-out var(--catalog-swap-duration) var(--ease-reveal) both;
+  pointer-events: none;
+}
+
+@keyframes catalog-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--catalog-swap-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes catalog-swap-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--catalog-swap-distance) * -1));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pressable:hover {
+    transform: scale(var(--press-scale));
+  }
+
+  .hover-lift:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.pressable:active {
+  transform: scale(var(--press-scale-active));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pressable:hover,
+  .pressable:active,
+  .hover-lift:hover {
+    transform: none;
+  }
+
+  .catalog-swap,
+  .catalog-swap.is-leaving {
+    animation: none;
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

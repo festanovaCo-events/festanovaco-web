@@ -1,6 +1,8 @@
-"use client";
-
-import { motion } from "motion/react";
+import Link from "next/link";
+import {
+  PRESSABLE_CLASS_NAME,
+  REVEAL_PANEL,
+} from "@/shared/constants/reveal";
 import {
   CONTACT_SECONDARY_CLASS_NAME,
   CONTACT_WHATSAPP_CLASS_NAME,
@@ -9,7 +11,7 @@ import {
 } from "@/shared/constants/contact-panel";
 import type { ContactPanelProps } from "@/shared/types/contact-panel.types";
 import { MailIcon } from "@/shared/ui/mail-icon";
-import { MotionLink } from "@/shared/ui/motion-link";
+import { Reveal } from "@/shared/ui/reveal";
 import { isAppRoute, isMailLink } from "@/shared/utils/href";
 
 export function ContactPanel({
@@ -33,11 +35,8 @@ export function ContactPanel({
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    <Reveal
+      preset={REVEAL_PANEL}
       className={`panel relative overflow-hidden rounded-5xl sm:rounded-7xl border border-line p-8 sm:p-14 text-center backdrop-blur-2xl ${className}`}
     >
       <div className="relative z-10 max-w-2xl mx-auto">
@@ -53,36 +52,30 @@ export function ContactPanel({
         <p className={contactDescriptionClassName[heading]}>{description}</p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <motion.a
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+          <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={CONTACT_WHATSAPP_CLASS_NAME}
+            className={`${CONTACT_WHATSAPP_CLASS_NAME} ${PRESSABLE_CLASS_NAME}`}
           >
             <span>{whatsappLabel}</span>
             <span aria-hidden="true">&rarr;</span>
-          </motion.a>
+          </a>
 
           {isAppRoute(secondaryHref) ? (
-            <MotionLink
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <Link
               href={secondaryHref}
-              className={CONTACT_SECONDARY_CLASS_NAME}
+              className={`${CONTACT_SECONDARY_CLASS_NAME} ${PRESSABLE_CLASS_NAME}`}
             >
               {secondaryContent}
-            </MotionLink>
+            </Link>
           ) : (
-            <motion.a
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <a
               href={secondaryHref}
-              className={CONTACT_SECONDARY_CLASS_NAME}
+              className={`${CONTACT_SECONDARY_CLASS_NAME} ${PRESSABLE_CLASS_NAME}`}
             >
               {secondaryContent}
-            </motion.a>
+            </a>
           )}
         </div>
 
@@ -90,6 +83,6 @@ export function ContactPanel({
           {footnote}
         </p>
       </div>
-    </motion.div>
+    </Reveal>
   );
 }

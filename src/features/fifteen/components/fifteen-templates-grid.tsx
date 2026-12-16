@@ -1,8 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { SECTION_IDS } from "@/shared/config/routes";
+import {
+  CATALOG_SWAP_CLASS_NAME,
+  CATALOG_SWAP_LEAVING_CLASS_NAME,
+  REVEAL_FADE,
+  REVEAL_INTRO,
+} from "@/shared/constants/reveal";
+import { usePageSwap } from "@/shared/hooks/use-page-swap";
+import { Reveal } from "@/shared/ui/reveal";
 import { CATALOG_PAGE_SIZE } from "../constants/catalog";
 import { FifteenTemplateCard } from "./fifteen-template-card";
 import type { FifteenTemplatesGridProps } from "../types/fifteen-templates.types";
@@ -13,9 +20,17 @@ export function FifteenTemplatesGrid({ templates }: FifteenTemplatesGridProps) {
   const totalPages = Math.ceil(templates.length / CATALOG_PAGE_SIZE) || 1;
   const safeCurrentPage = Math.min(currentPage, totalPages);
 
+  const { displayedPage, isLeaving } = usePageSwap(safeCurrentPage);
   const startIndex = (safeCurrentPage - 1) * CATALOG_PAGE_SIZE;
   const endIndex = Math.min(startIndex + CATALOG_PAGE_SIZE, templates.length);
-  const currentTemplates = templates.slice(startIndex, endIndex);
+  const visibleStart = (displayedPage - 1) * CATALOG_PAGE_SIZE;
+  const visibleTemplates = templates.slice(
+    visibleStart,
+    Math.min(visibleStart + CATALOG_PAGE_SIZE, templates.length),
+  );
+  const swapClassName = isLeaving
+    ? `${CATALOG_SWAP_CLASS_NAME} ${CATALOG_SWAP_LEAVING_CLASS_NAME}`
+    : CATALOG_SWAP_CLASS_NAME;
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
@@ -30,11 +45,8 @@ export function FifteenTemplatesGrid({ templates }: FifteenTemplatesGridProps) {
       id={SECTION_IDS.fifteenCatalog}
       className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-t border-line scroll-mt-20"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <Reveal
+        preset={REVEAL_INTRO}
         className="mb-10 sm:mb-12 border-b border-line pb-6"
       >
         <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3 py-0.5 rounded-full bg-badge shadow-[var(--shadow-badge)]">
@@ -46,33 +58,21 @@ export function FifteenTemplatesGrid({ templates }: FifteenTemplatesGridProps) {
         <p className="text-xs sm:text-sm text-muted font-light mt-1 max-w-xl">
           Descubre plantillas con carta de apertura, música, itinerario y confirmación en vivo.
         </p>
-      </motion.div>
+      </Reveal>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={safeCurrentPage}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"
-        >
-          {currentTemplates.map((template, index) => (
-            <FifteenTemplateCard
-              key={template.id}
-              template={template}
-              index={index}
-            />
-          ))}
-        </motion.div>
-      </AnimatePresence>
+      <div className={`${swapClassName} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10`}>
+        {visibleTemplates.map((template, index) => (
+          <FifteenTemplateCard
+            key={template.id}
+            template={template}
+            index={index}
+          />
+        ))}
+      </div>
 
       {templates.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+        <Reveal
+          preset={REVEAL_FADE}
           className="mt-12 sm:mt-16 pt-8 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <p className="text-xs text-subtle font-light">
@@ -131,7 +131,7 @@ export function FifteenTemplatesGrid({ templates }: FifteenTemplatesGridProps) {
               </svg>
             </button>
           </div>
-        </motion.div>
+        </Reveal>
       )}
     </section>
   );
