@@ -45,14 +45,14 @@ export function ComingSoonSection({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium text-xs sm:text-sm transition-all transform hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium text-xs sm:text-sm transition-[color,background-color,border-color,transform] transform hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <span>{whatsappLabel}</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
         <Link
           href={secondaryHref}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-line-strong bg-chip text-ink text-xs sm:text-sm font-medium transition-all"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-line-strong bg-chip text-ink text-xs sm:text-sm font-medium transition-colors"
         >
           <span>{secondaryLabel}</span>
         </Link>

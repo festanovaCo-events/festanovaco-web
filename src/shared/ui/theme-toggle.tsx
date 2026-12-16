@@ -30,7 +30,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
       onClick={toggleTheme}
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       title={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className={`relative flex items-center justify-center w-9 h-9 rounded-full border border-toggle-border bg-toggle text-toggle-fg shadow-[var(--shadow-toggle)] transition-all duration-300 hover:bg-toggle-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${className}`}
+      className={`relative flex items-center justify-center w-9 h-9 rounded-full border border-toggle-border bg-toggle text-toggle-fg shadow-[var(--shadow-toggle)] transition-colors duration-300 hover:bg-toggle-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${className}`}
     >
       {isDark ? (
         <svg

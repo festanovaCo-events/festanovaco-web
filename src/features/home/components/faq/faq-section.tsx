@@ -50,7 +50,7 @@ export function FaqSection() {
                 delay: index * FAQ_REVEAL_DELAY_SECONDS,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`rounded-2xl border transition-all duration-300 overflow-hidden backdrop-blur-xl ${
+              className={`rounded-2xl border transition-colors duration-300 overflow-hidden backdrop-blur-xl ${
                 isOpen
                   ? "border-accent bg-surface shadow-[var(--shadow-card)]"
                   : "border-line hover:border-accent bg-surface hover:bg-surface-hover shadow-[var(--shadow-soft)]"

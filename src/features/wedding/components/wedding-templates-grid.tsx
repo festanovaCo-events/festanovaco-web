@@ -104,7 +104,7 @@ export function WeddingTemplatesGrid({ templates }: WeddingTemplatesGridProps) {
                   key={page}
                   type="button"
                   onClick={() => handlePageChange(page)}
-                  className={`w-9 h-9 rounded-xl text-xs font-medium flex items-center justify-center transition-all cursor-pointer ${
+                  className={`w-9 h-9 rounded-xl text-xs font-medium flex items-center justify-center transition-colors cursor-pointer ${
                     safeCurrentPage === page
                       ? "bg-brand text-on-cta font-semibold shadow-xs"
                       : "bg-chip text-muted hover:bg-chip-hover border border-line-soft"

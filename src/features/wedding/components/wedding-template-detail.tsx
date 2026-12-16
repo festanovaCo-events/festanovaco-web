@@ -106,7 +106,7 @@ export function WeddingTemplateDetail({
               href={templateWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full btn-primary font-medium text-xs sm:text-sm transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full btn-primary font-medium text-xs sm:text-sm transition-colors"
             >
               <span>Cotizar este Modelo por WhatsApp</span>
               <span aria-hidden="true">&rarr;</span>
@@ -119,7 +119,7 @@ export function WeddingTemplateDetail({
                 href={template.demoHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-chip text-ink font-medium text-xs sm:text-sm shadow-xs transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-chip text-ink font-medium text-xs sm:text-sm shadow-xs transition-colors"
               >
                 <span>Ver Invitación en Vivo (Demo)</span>
                 <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -366,7 +366,7 @@ export function WeddingTemplateDetail({
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -4, transition: { duration: 0.25 } }}
-              className="p-5 sm:p-6 rounded-3xl bg-surface hover:bg-surface-hover border border-line hover:border-accent transition-all duration-300 shadow-xs flex flex-col justify-between"
+              className="p-5 sm:p-6 rounded-3xl bg-surface hover:bg-surface-hover border border-line hover:border-accent transition-colors duration-300 shadow-xs flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

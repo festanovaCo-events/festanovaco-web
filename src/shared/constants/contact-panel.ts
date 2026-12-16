@@ -11,7 +11,7 @@ export const contactDescriptionClassName: Record<ContactHeading, string> = {
 };
 
 export const CONTACT_WHATSAPP_CLASS_NAME =
-  "btn-primary btn-asesoria w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-medium text-sm transition-all duration-300";
+  "btn-primary btn-asesoria w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-medium text-sm transition-colors duration-300";
 
 export const CONTACT_SECONDARY_CLASS_NAME =
-  "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-ghost hover:bg-ghost-hover text-ink text-sm font-medium transition-all duration-300 shadow-xs";
+  "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-ghost hover:bg-ghost-hover text-ink text-sm font-medium transition-colors duration-300 shadow-xs";

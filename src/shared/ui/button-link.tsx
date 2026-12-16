@@ -10,7 +10,7 @@ export function ButtonLink({
   fullPage = false,
 }: ButtonLinkProps) {
   const combinedClassName =
-    `inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all ${buttonLinkVariantClassName[variant]} ${className}`.trim();
+    `inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-colors ${buttonLinkVariantClassName[variant]} ${className}`.trim();
 
   if (fullPage) {
     return (

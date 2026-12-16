@@ -29,7 +29,7 @@ export function SiteNavbar() {
       : ROUTES.contact;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-line-soft bg-navbar backdrop-blur-xl transition-all duration-300">
+    <header className="sticky top-0 z-50 w-full border-b border-line-soft bg-navbar-solid md:bg-navbar md:backdrop-blur-xl transition-colors duration-300">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4">
         <Link
           href={ROUTES.home}
@@ -57,7 +57,7 @@ export function SiteNavbar() {
 
           <Link
             href={advisoryHref}
-            className="btn-primary btn-asesoria inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+            className="btn-primary btn-asesoria inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full hover:scale-[1.02] active:scale-[0.98] transition-[color,background-color,border-color,transform] duration-200"
           >
             <span>Pedir Asesoría</span>
             <svg
@@ -120,7 +120,7 @@ export function SiteNavbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-line bg-navbar-menu backdrop-blur-2xl px-4 pt-3 pb-6 space-y-3 animate-in fade-in duration-200">
+        <div className="md:hidden border-t border-line bg-navbar-solid px-4 pt-3 pb-6 space-y-3 animate-in fade-in duration-200">
           <nav className="flex flex-col space-y-1">
             {currentNavItems.map((item) => (
               <Link
@@ -138,7 +138,7 @@ export function SiteNavbar() {
             <Link
               href={advisoryHref}
               onClick={() => setMobileMenuOpen(false)}
-              className="btn-primary btn-asesoria w-full flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider rounded-xl active:scale-[0.98] transition-all"
+              className="btn-primary btn-asesoria w-full flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider rounded-xl active:scale-[0.98] transition-[color,background-color,border-color,transform]"
             >
               <span>Pedir Asesoría</span>
               <svg

@@ -4,7 +4,7 @@ import type { HeroCardProps } from "@/features/home/types/hero.types";
 export function HeroCard({ cat }: HeroCardProps) {
   const CardContent = (
     <div
-      className={`group relative flex flex-col items-center justify-between w-full h-[270px] xs:h-[285px] sm:h-[310px] p-4 sm:p-5 rounded-t-6xl xs:rounded-t-8xl sm:rounded-t-9xl rounded-b-2xl sm:rounded-b-3xl bg-surface hover:bg-surface-hover backdrop-blur-xl border border-line ${cat.theme.borderHover} shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all duration-300 transform hover:-translate-y-1.5 active:scale-[0.98] cursor-pointer overflow-hidden`}
+      className={`group relative flex flex-col items-center justify-between w-full h-[270px] xs:h-[285px] sm:h-[310px] p-4 sm:p-5 rounded-t-6xl xs:rounded-t-8xl sm:rounded-t-9xl rounded-b-2xl sm:rounded-b-3xl bg-surface hover:bg-surface-hover backdrop-blur-xl border border-line ${cat.theme.borderHover} shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-[color,background-color,border-color,transform] duration-300 transform hover:-translate-y-1.5 active:scale-[0.98] cursor-pointer overflow-hidden`}
     >
       <div className="hairline absolute inset-x-0 top-0 h-0.5 pointer-events-none" />
 
