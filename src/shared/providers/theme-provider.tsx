@@ -7,7 +7,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { THEME_STORAGE_KEY } from "@/shared/config/theme";
+import {
+  THEME_STORAGE_KEY,
+  THEME_SWITCHING_CLASS,
+} from "@/shared/config/theme";
 
 type Theme = "light" | "dark";
 
@@ -39,11 +42,28 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
+    const isDark = theme === "dark";
+    const themeAlreadyApplied = root.classList.contains("dark") === isDark;
+    const switching = root.classList.contains(THEME_SWITCHING_CLASS);
+
+    if (themeAlreadyApplied && !switching) return;
+
+    if (!themeAlreadyApplied) {
+      root.classList.add(THEME_SWITCHING_CLASS);
+      root.classList.toggle("dark", isDark);
     }
+
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        root.classList.remove(THEME_SWITCHING_CLASS);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
   }, [theme]);
 
   const setTheme = (nextTheme: Theme) => {
