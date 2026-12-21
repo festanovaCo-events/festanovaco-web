@@ -149,7 +149,7 @@ flowchart TB
 
   shell -->|"responde"| marketing["/ · /wedding · /15-anos · /birthday<br/>features home, wedding, fifteen, birthday"]
   shell -->|"rewrite WEDDING_APP_URL"| wedding["Angular bodas<br/>wedding-invitation-tmp<br/>/invitations-wedding-model-01, 02, …"]
-  shell -->|"rewrite FIFTEEN_APP_URL"| xv["Angular 15 años<br/>xv-model-01<br/>/invitations-xv-model-01"]
+  shell -->|"rewrite FIFTEEN_APP_URL"| xv["Angular 15 años<br/>xv-model-01, 02<br/>/invitations-xv-model-01, 02"]
   shell -->|"rewrite BIRTHDAY_APP_URL"| birthday["Angular cumpleaños<br/>repo futuro<br/>/invitations-birthday"]
 
   wedding -->|"token · el shell no intermedia"| api["API<br/>/v1/invitation/info/:token"]
@@ -163,7 +163,7 @@ flowchart TB
 |-------|------|-----------|------------------|
 | Shell | `festanovaco-web` | `/`, `/wedding`, `/15-anos`, `/birthday` | Proyecto Vercel **con el dominio** |
 | Bodas | `wedding-invitation-tmp` | SPA de invitación | Otro proyecto Vercel (`WEDDING_APP_URL`) |
-| 15 Años | `xv-model-01` | SPA de invitación | `xv-invitations-m01.festanovaco.com` (`FIFTEEN_APP_URL`) |
+| 15 Años | `xv-model-01`, `xv-model-02` | SPA de invitación | `xv-invitations-m01/m02.festanovaco.com` (`FIFTEEN_APP_URL`) |
 | Cumpleaños | futuro | SPA de invitación | Otro proyecto; `BIRTHDAY_APP_URL` |
 
 ### 6.3. Rutas públicas
@@ -178,6 +178,7 @@ flowchart TB
 | `festanovaco.com/invitations-wedding-model-02?token=…` | Angular modelo 02 (rewrite) |
 | `festanovaco.com/invitations-wedding-model-01/expired?token=…` | Angular modelo 01 |
 | `festanovaco.com/invitations-xv-model-01?token=…` | Angular quince modelo 01 (rewrite) |
+| `festanovaco.com/invitations-xv-model-02?token=…` | Angular quince modelo 02 (rewrite) |
 | `festanovaco.com/invitations-birthday?token=…` | Angular cumpleaños (cuando exista) |
 
 Next **no** define rutas `/invitations-wedding-model-01/*`. Si existiera una página React ahí, taparía el SPA.
@@ -187,8 +188,10 @@ Next **no** define rutas `/invitations-wedding-model-01/*`. Si existiera una pá
 - `/invitations-wedding-model-01` → 1.er origen de `{WEDDING_APP_URL}/`
 - `/invitations-wedding-model-01/:path*` → `{origen-01}/:path*`
 - `/invitations-wedding-model-02` → 2.º origen, etc.
+- `/invitations-xv-model-01` → 1.er origen de `{FIFTEEN_APP_URL}/`
+- `/invitations-xv-model-02` → 2.º origen de `{FIFTEEN_APP_URL}/`
 
-Local: `WEDDING_APP_URL=http://localhost:4200`. Producción: URL del deploy Angular en Vercel. La query (`token`, `preview`) se reenvía.
+Local: `WEDDING_APP_URL=http://localhost:4200`. Producción: URL del deploy Angular en Vercel. La query (`token`, `preview`) se reenvía. Si `FIFTEEN_APP_URL` se omite, el shell usa los modelos 01 y 02 publicados.
 
 El Angular de bodas debe servirse con `base href` `/invitations-wedding-model-01/` para que JS, CSS y el router no pidan archivos a la raíz de Next.
 

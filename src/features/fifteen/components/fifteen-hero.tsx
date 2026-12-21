@@ -26,7 +26,7 @@ export function FifteenHero() {
         </h1>
 
         <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-muted font-light tracking-wide max-w-2xl mx-auto leading-relaxed">
-          Papelería digital para una noche de quince. Explora el primer modelo
+          Papelería digital para una noche de quince. Explora los modelos
           de la colección.
         </p>
 
