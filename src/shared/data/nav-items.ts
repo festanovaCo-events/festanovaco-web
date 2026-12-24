@@ -18,3 +18,9 @@ export const fifteenNavItems: NavItem[] = [
   { href: ROUTES.fifteenCatalog, label: "Catálogo" },
   { href: ROUTES.fifteenCustom, label: "Personalizable" },
 ];
+
+export const birthdayNavItems: NavItem[] = [
+  { href: ROUTES.birthdayFeatures, label: "Características" },
+  { href: ROUTES.birthdayCatalog, label: "Catálogo" },
+  { href: ROUTES.birthdayCustom, label: "Personalizable" },
+];

@@ -4,29 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/shared/config/routes";
-import {
-  fifteenNavItems,
-  homeNavItems,
-  weddingNavItems,
-} from "@/shared/data/nav-items";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
+import { resolveNavbarContext } from "@/shared/utils/resolve-navbar-context";
 
 export function SiteNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-
-  const isWeddingPage = pathname.startsWith(ROUTES.wedding);
-  const isFifteenPage = pathname.startsWith(ROUTES.fifteen);
-  const currentNavItems = isWeddingPage
-    ? weddingNavItems
-    : isFifteenPage
-      ? fifteenNavItems
-      : homeNavItems;
-  const advisoryHref = isWeddingPage
-    ? ROUTES.weddingCustom
-    : isFifteenPage
-      ? ROUTES.fifteenCustom
-      : ROUTES.contact;
+  const { navItems: currentNavItems, advisoryHref } =
+    resolveNavbarContext(pathname);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-line-soft bg-navbar-solid md:bg-navbar md:backdrop-blur-xl transition-colors duration-300">

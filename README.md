@@ -13,11 +13,15 @@ Las invitaciones de quince viven en los repos Angular (`xv-model-01`, `xv-model-
 - Modelo 01 → `/invitations-xv-model-01`
 - Modelo 02 → `/invitations-xv-model-02`
 
-`BIRTHDAY_APP_URL` es opcional. Cuando exista el SPA de cumpleaños, activa el rewrite de `/invitations-birthday`.
+Las invitaciones de cumpleaños viven en el repo Angular (`birthday-model-01`, …) y se sirven en el mismo dominio con rewrites:
+
+- Modelo 01 → `/invitations-birthday-model-01`
 
 Los subdominios `wedding-invitations-m01/m02/m03/m04/m05.festanovaco.com` son el origen de cada SPA Angular de bodas (destino de los rewrites). La URL pública sigue siendo `festanovaco.com/invitations-wedding-model-0X`. En Vercel, `WEDDING_APP_URL` debe apuntar a esos subdominios (con `https://`). Los proyectos Angular no deben redirigir esos hosts de vuelta a `festanovaco.com`, o se crea un bucle.
 
-Los subdominios `xv-invitations-m01/m02.festanovaco.com` son el origen de cada SPA Angular de quince (destino de los rewrites). La URL pública sigue siendo `festanovaco.com/invitations-xv-model-0X`. En Vercel, `FIFTEEN_APP_URL` debe apuntar a esos subdominios (con `https://`). Si se omite, el shell usa los dos modelos publicados. Esos hosts no deben redirigir de vuelta a `festanovaco.com`, o se crea un bucle.
+Los subdominios `xv-invitations-m01/m02.festanovaco.com` son el origen de cada SPA Angular de quince (destino de los rewrites). La URL pública sigue siendo `festanovaco.com/invitations-xv-model-0X`. En Vercel, `FIFTEEN_APP_URL` debe apuntar a esos subdominios (con `https://`). Esos hosts no deben redirigir de vuelta a `festanovaco.com`, o se crea un bucle.
+
+El subdominio `birthday-invitations-m01.festanovaco.com` es el origen del SPA Angular de cumpleaños (destino del rewrite). La URL pública sigue siendo `festanovaco.com/invitations-birthday-model-01`. En Vercel, `BIRTHDAY_APP_URL` debe apuntar a ese subdominio (con `https://`). Ese host no debe redirigir de vuelta a `festanovaco.com`, o se crea un bucle.
 
 Documentación: [docs/README.md](./docs/README.md). Arquitectura, razones y alcance: [docs/architecture/arquitectura.md](./docs/architecture/arquitectura.md).
 
@@ -27,7 +31,7 @@ Documentación: [docs/README.md](./docs/README.md). Arquitectura, razones y alca
 - `src/features/<feature>` — cada dominio es un feature (`home`, `wedding`, `fifteen`, `birthday`). Lo nuevo entra aquí.
 - `src/shared` — layout, botones y config usados por más de un feature.
 
-No hay página Next en `/invitations-wedding-model-01`, `-02`, etc., ni en `/invitations-xv-model-01` o `/invitations-xv-model-02`. Esas rutas se reescriben a cada SPA Angular según el orden de `WEDDING_APP_URL` y `FIFTEEN_APP_URL`. `/invitations-wedding` redirige al modelo 01 de bodas, y `/invitations-15-anos` al modelo 01 de quince.
+No hay página Next en `/invitations-wedding-model-01`, `-02`, etc., ni en `/invitations-xv-model-01`, `/invitations-xv-model-02` o `/invitations-birthday-model-01`. Esas rutas se reescriben a cada SPA Angular según el orden de `WEDDING_APP_URL`, `FIFTEEN_APP_URL` y `BIRTHDAY_APP_URL`. `/invitations-wedding` redirige al modelo 01 de bodas, `/invitations-15-anos` al modelo 01 de quince, y `/invitations-birthday` al modelo 01 de cumpleaños.
 
 ## Arranque local
 
@@ -46,7 +50,7 @@ Para ver la invitación Angular de bodas detrás del rewrite, en `wedding-model-
 ng serve
 ```
 
-Luego entra a `http://localhost:3000/invitations-wedding-model-01?token=...`. El CTA de `/wedding` usa `WEDDING_DEMO_TOKEN` si está en `.env.local`. El de `/15-anos` usa `FIFTEEN_DEMO_TOKEN`. Si `FIFTEEN_APP_URL` se omite, `/invitations-xv-model-01` y `/invitations-xv-model-02` apuntan a los modelos publicados. Con varios orígenes en `WEDDING_APP_URL`, también existen `/invitations-wedding-model-02`, `-03`, etc.
+Luego entra a `http://localhost:3000/invitations-wedding-model-01?token=...`. El CTA de `/wedding` usa `WEDDING_DEMO_TOKEN` si está en `.env.local`. El de `/15-anos` usa `FIFTEEN_DEMO_TOKEN`. El de `/birthday` usa `BIRTHDAY_DEMO_TOKEN`. Con varios orígenes en `WEDDING_APP_URL`, también existen `/invitations-wedding-model-02`, `-03`, etc.
 
 El enlace a la invitación es un `<a>` de página completa, no `next/link`, para que el rewrite llegue al servidor.
 

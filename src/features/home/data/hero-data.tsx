@@ -65,9 +65,8 @@ export const allCategories: HeroCategory[] = [
     id: "cumpleanos",
     title: "Cumpleaños",
     subtitle: "Momentos únicos",
-    badge: "Próximamente",
     href: ROUTES.birthday,
-    isAvailable: false,
+    isAvailable: true,
     theme: {
       ...brandTheme,
       tagline: "Celebración",
