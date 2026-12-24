@@ -40,7 +40,7 @@ export function getWeddingAppUrls(): string[] {
 
 /** Orígenes del SPA de quince (uno o varios, separados por coma en FIFTEEN_APP_URL). */
 export function getFifteenAppUrls(): string[] {
-  return readOrigins(process.env.FIFTEEN_APP_URL);
+  return readOrigins(process.env.XV_APP_URL);
 }
 
 /** Orígenes del SPA de cumpleaños (uno o varios, separados por coma en BIRTHDAY_APP_URL). */
