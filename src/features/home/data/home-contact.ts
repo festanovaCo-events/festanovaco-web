@@ -12,5 +12,5 @@ export const homeContactPanel: ContactPanelProps = {
   whatsappLabel: "Escríbenos por WhatsApp",
   secondaryHref: `mailto:${CONTACT_EMAIL}`,
   secondaryLabel: "Escríbenos por correo",
-  footnote: "Trabajamos en toda Colombia. La entrega es digital.",
+  footnote: "Trabajamos en línea, estés donde estés. La entrega es digital.",
 };

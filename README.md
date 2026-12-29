@@ -61,3 +61,7 @@ El enlace a la invitación es un `<a>` de página completa, no `next/link`, para
 - `npm run start` — servir el build
 - `npm run typecheck` — TypeScript
 - `npm run lint` — ESLint
+
+## Licencia
+
+Software propietario. © 2026 FestanovaCo. Todos los derechos reservados. Consulta [LICENSE](./LICENSE).

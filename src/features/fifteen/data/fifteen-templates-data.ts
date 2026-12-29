@@ -52,12 +52,12 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       },
       photoCapacity: {
         stats: [
-          { count: 4, label: "Retratos" },
+          { count: 3, label: "Retratos" },
           { count: 1, label: "Portada" },
           { count: 1, label: "Cierre" },
         ],
         description:
-          "Cuatro retratos de la quinceañera: de pie, sentada, de espaldas y el retrato de portada. El itinerario es de horarios y no lleva fotos.",
+          "Tres retratos de la quinceañera: de pie en la portada, sentada y con ramo de flores. El itinerario es de horarios y no lleva fotos.",
       },
       includedModules: [
         {
@@ -139,12 +139,12 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       },
       photoCapacity: {
         stats: [
-          { count: 3, label: "Retratos" },
           { count: 1, label: "Portada" },
+          { count: 2, label: "Flores" },
           { count: 1, label: "Sello" },
         ],
         description:
-          "Tres retratos de la quinceañera: portada, sentada y de pie entre flores. El sello de lacre y las florituras son ilustración.",
+          "Un retrato de la quinceañera en la portada y dos fotos de flores: rosas y peonías. El sello de lacre y las florituras son ilustración.",
       },
       includedModules: [
         {
@@ -164,8 +164,8 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
           description: "Etiqueta formal, con el rosa reservado para la quinceañera.",
         },
         {
-          title: "Cuenta regresiva y retratos",
-          description: "La frase de Ximena, dos retratos y el tiempo que falta para el 29 de diciembre de 2026.",
+          title: "Cuenta regresiva y flores",
+          description: "La frase de Ximena, dos fotos de flores y el tiempo que falta para el 29 de diciembre de 2026.",
         },
         {
           title: "Regalo y confirmación",
@@ -175,7 +175,7 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       customizationNotes: [
         "Nombre, padres, fecha y lugares se cambian con los datos de la celebración.",
         "La música de fondo se sustituye por el archivo de la quinceañera.",
-        "Los tres retratos, el sello y el mensaje de regalo se reemplazan.",
+        "El retrato, las fotos de flores, el sello y el mensaje de regalo se reemplazan.",
         "La paleta activa es oro: principal, profundo, papel y tinta.",
       ],
     },
