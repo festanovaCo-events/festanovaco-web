@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { SITE_URL } from "@/shared/config/site";
 import { THEME_STORAGE_KEY } from "@/shared/config/theme";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
 
@@ -22,6 +23,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "FestanovaCo",
     template: "%s | FestanovaCo",
