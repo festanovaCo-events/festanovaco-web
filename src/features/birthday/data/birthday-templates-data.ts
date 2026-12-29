@@ -16,7 +16,7 @@ export function getBirthdayTemplates(demoHrefs: string[]): BirthdayTemplate[] {
       description:
         "Carta azul para los 20 años de Katherina: apertura con música, calendario, recepción, cuenta regresiva, vestimenta, regalo y confirmación.",
       isAvailable: Boolean(demoHref01),
-      badge: demoHref01 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref01 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/birthday-m01-preview.jpg",
       theme: {
         accent: "#5B7C99",
@@ -33,7 +33,7 @@ export function getBirthdayTemplates(demoHrefs: string[]): BirthdayTemplate[] {
       ],
       demoHref: demoHref01,
       whatsappMessage:
-        "Hola FestanovaCo, me encanta el modelo 'Carta Azul (Katherina)' y quisiera recibir asesoría y cotización para un cumpleaños.",
+        "Hola FestanovaCo, me gusta el modelo Carta Azul y quiero información para un cumpleaños.",
       story:
         "Carta en azul para los 20 años de Katherina, el 26 de marzo de 2027. La invitación se abre eligiendo si entra la música. Luego presenta el mensaje de bienvenida, el calendario del gran día, la recepción de 9:30 p. m. a 5:00 a. m., la cuenta regresiva, la etiqueta formal, la sugerencia de regalo y la confirmación.",
       colors: [
@@ -62,32 +62,26 @@ export function getBirthdayTemplates(demoHrefs: string[]): BirthdayTemplate[] {
         {
           title: "Apertura con música",
           description: "La invitación se abre y deja elegir si entra la música de fondo.",
-          tag: "Portada",
         },
         {
           title: "Portada y mensaje",
           description: "Nombre de Katherina, los veinte años y la frase de bienvenida.",
-          tag: "Bienvenida",
         },
         {
           title: "Calendario y recepción",
           description: "Viernes 26 de marzo de 2027, recepción a las 9:30 p. m., con mapa y agenda.",
-          tag: "Mapas",
         },
         {
           title: "Cuenta regresiva",
           description: "El tiempo que falta para el 26 de marzo de 2027.",
-          tag: "Tiempo",
         },
         {
           title: "Código de vestimenta",
           description: "Etiqueta formal elegante para la noche.",
-          tag: "Etiqueta",
         },
         {
           title: "Regalo y confirmación",
           description: "La presencia es lo principal, con datos para un presente, y el botón para confirmar antes del 12 de marzo.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [

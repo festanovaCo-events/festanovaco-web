@@ -2,7 +2,6 @@ export type ComingSoonTone = "honey" | "blush";
 
 export type ComingSoonSectionProps = {
   tone: ComingSoonTone;
-  badge: string;
   accent: string;
   description: string;
   whatsappHref: string;
@@ -12,7 +11,5 @@ export type ComingSoonSectionProps = {
 };
 
 export type ComingSoonToneClasses = {
-  pill: string;
-  dot: string;
   accent: string;
 };

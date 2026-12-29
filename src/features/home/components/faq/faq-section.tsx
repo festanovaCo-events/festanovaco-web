@@ -23,10 +23,7 @@ export function FaqSection() {
         preset={REVEAL_INTRO}
         className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
       >
-        <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3.5 py-1 rounded-full bg-badge shadow-[var(--shadow-badge)]">
-          {faqIntro.badge}
-        </span>
-        <h2 className="font-serif-luxury text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink mt-4">
+        <h2 className="font-serif-luxury text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink">
           {faqIntro.title}
         </h2>
         <p className="text-sm sm:text-base text-muted font-light mt-3">

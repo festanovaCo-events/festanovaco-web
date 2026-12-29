@@ -8,26 +8,17 @@ import BabyBottleIcon from "@hugeicons/core-free-icons/BabyBottleIcon";
 
 import { ROUTES } from "@/shared/config/routes";
 import type { HeroCategory } from "@/features/home/types/hero.types";
+import { publishedHeroCategories } from "@/features/home/utils/published-hero-categories";
 
-const brandTheme = {
-  glowClassName: "bg-accent/20",
-  borderHover: "hover:border-accent",
-} as const;
-
-const brandIconClassName =
-  "w-10 h-10 sm:w-11 sm:h-11 text-brand transition-transform duration-300 group-hover:scale-105";
+const brandIconClassName = "w-10 h-10 sm:w-11 sm:h-11 text-brand";
 
 export const allCategories: HeroCategory[] = [
   {
     id: "bodas",
     title: "Bodas",
-    subtitle: "Romance & elegancia",
+    subtitle: "Modelos de boda",
     href: ROUTES.wedding,
     isAvailable: true,
-    theme: {
-      ...brandTheme,
-      tagline: "El gran día",
-    },
     iconNode: (
       <HugeiconsIcon
         icon={WeddingIcon}
@@ -40,20 +31,16 @@ export const allCategories: HeroCategory[] = [
   {
     id: "15-anos",
     title: "15 Años",
-    subtitle: "Magia & brillo",
+    subtitle: "Modelos de quince",
     href: ROUTES.fifteen,
     isAvailable: true,
-    theme: {
-      ...brandTheme,
-      tagline: "Mis Quince",
-    },
     iconNode: (
       <div className="flex flex-col items-center justify-center">
         <HugeiconsIcon
           icon={CrownIcon}
           size={32}
           strokeWidth={1.75}
-          className="w-8 h-8 sm:w-9 sm:h-9 text-brand transition-transform duration-300 group-hover:scale-105"
+          className="w-8 h-8 sm:w-9 sm:h-9 text-brand"
         />
         <span className="font-serif-luxury text-lg sm:text-xl font-semibold text-brand-deep leading-none mt-1">
           15
@@ -64,13 +51,9 @@ export const allCategories: HeroCategory[] = [
   {
     id: "cumpleanos",
     title: "Cumpleaños",
-    subtitle: "Momentos únicos",
+    subtitle: "Modelos de cumpleaños",
     href: ROUTES.birthday,
     isAvailable: true,
-    theme: {
-      ...brandTheme,
-      tagline: "Celebración",
-    },
     iconNode: (
       <HugeiconsIcon
         icon={BalloonsIcon}
@@ -83,14 +66,9 @@ export const allCategories: HeroCategory[] = [
   {
     id: "empresarial",
     title: "Empresarial",
-    subtitle: "Galas & eventos",
+    subtitle: "Eventos de empresa",
     href: ROUTES.home,
-    badge: "Próximamente",
     isAvailable: false,
-    theme: {
-      ...brandTheme,
-      tagline: "Corporativo",
-    },
     iconNode: (
       <HugeiconsIcon
         icon={Suit01Icon}
@@ -103,14 +81,9 @@ export const allCategories: HeroCategory[] = [
   {
     id: "graduacion",
     title: "Graduación",
-    subtitle: "Logros & etapas",
+    subtitle: "Invitaciones de grado",
     href: ROUTES.home,
-    badge: "Próximamente",
     isAvailable: false,
-    theme: {
-      ...brandTheme,
-      tagline: "Grados",
-    },
     iconNode: (
       <HugeiconsIcon
         icon={GraduationCapIcon}
@@ -123,14 +96,9 @@ export const allCategories: HeroCategory[] = [
   {
     id: "baby-shower",
     title: "Baby Shower",
-    subtitle: "Bienvenida especial",
+    subtitle: "Invitaciones de baby shower",
     href: ROUTES.home,
-    badge: "Próximamente",
     isAvailable: false,
-    theme: {
-      ...brandTheme,
-      tagline: "Bebés",
-    },
     iconNode: (
       <HugeiconsIcon
         icon={BabyBottleIcon}
@@ -141,3 +109,5 @@ export const allCategories: HeroCategory[] = [
     ),
   },
 ];
+
+export const publishedCategories = publishedHeroCategories(allCategories);

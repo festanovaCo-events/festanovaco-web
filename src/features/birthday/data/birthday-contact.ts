@@ -3,18 +3,17 @@ import { ROUTES } from "@/shared/config/routes";
 import type { ContactPanelProps } from "@/shared/types/contact-panel.types";
 
 const BIRTHDAY_WHATSAPP_MESSAGE =
-  "Hola FestanovaCo, quisiera asesoría para las invitaciones digitales de un cumpleaños";
+  "Hola FestanovaCo, quiero una invitación digital para un cumpleaños";
 
 export const birthdayContactPanel: ContactPanelProps = {
-  badge: "Atención Personalizada para Celebraciones",
-  title: "¿Deseas una invitación 100% personalizada?",
+  title: "¿Quieres un modelo a tu medida?",
   description:
-    "Si tienes una paleta de color específica o quieres adaptar el modelo de la colección, escríbenos y creamos la invitación para tu cumpleaños.",
+    "Si tienes colores o quieres adaptar un modelo de la colección, escríbenos y lo armamos para tu cumpleaños.",
   whatsappHref: whatsappUrl(BIRTHDAY_WHATSAPP_MESSAGE),
-  whatsappLabel: "Hablar con un asesor por WhatsApp",
+  whatsappLabel: "Escríbenos por WhatsApp",
   secondaryHref: `mailto:${CONTACT_EMAIL}`,
-  secondaryLabel: "Escríbenos por Correo",
-  footnote: "FestanovaCo • Papelería Digital & Experiencias Web de Cumpleaños",
+  secondaryLabel: "Escríbenos por correo",
+  footnote: "FestanovaCo · Invitaciones de cumpleaños",
 };
 
 export function modelContactPanel(
@@ -22,14 +21,13 @@ export function modelContactPanel(
   whatsappHref: string,
 ): ContactPanelProps {
   return {
-    badge: "Atención Directa • Respuesta Rápida",
     title: `¿Te gustó el modelo ${modelName}?`,
     description:
-      "Escríbenos directamente a WhatsApp o envíanos un correo para consultar fecha de entrega, cotización y opciones de personalización para tu cumpleaños.",
+      "Escríbenos por WhatsApp o por correo. Te decimos plazo, precio y cómo lo adaptamos a tu cumpleaños.",
     whatsappHref,
-    whatsappLabel: "Pedir Asesoría para este Modelo",
+    whatsappLabel: "Pedir este modelo",
     secondaryHref: ROUTES.birthdayCatalog,
-    secondaryLabel: "Ver Otros Modelos",
-    footnote: "FestanovaCo • Papelería Digital & Experiencias Web de Cumpleaños",
+    secondaryLabel: "Ver otros modelos",
+    footnote: "FestanovaCo · Invitaciones de cumpleaños",
   };
 }

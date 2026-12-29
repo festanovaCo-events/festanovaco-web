@@ -95,8 +95,8 @@
   --shadow-badge: 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow-media: 0 12px 40px rgb(0 0 0 / 0.08);
   --shadow-toggle: 0 1px 2px rgb(0 0 0 / 0.04);
-  --shadow-cta: 0 8px 24px var(--shadow-brand-strong);
-  --shadow-cta-hover: 0 12px 28px var(--shadow-brand-hover);
+  --shadow-cta: none;
+  --shadow-cta-hover: none;
 
   --cta: var(--brand);
   --cta-hover: var(--brand-deep);
@@ -194,11 +194,11 @@
   --shadow-badge: none;
   --shadow-media: 0 20px 50px rgb(0 0 0 / 0.4);
   --shadow-toggle: 0 2px 10px rgb(231 201 138 / 0.14);
-  --shadow-cta: 0 8px 24px rgb(231 201 138 / 0.28);
-  --shadow-cta-hover: 0 12px 32px rgb(231 201 138 / 0.4);
+  --shadow-cta: none;
+  --shadow-cta-hover: none;
 
-  --cta: linear-gradient(90deg, #faeecd, #e7c98a, #d7b56a);
-  --cta-hover: linear-gradient(90deg, #fff6df, #f3e0b5);
+  --cta: var(--brand);
+  --cta-hover: #e7c98a;
   --selection: rgb(231 201 138 / 0.28);
   --selection-fg: #161311;
 }
@@ -328,18 +328,6 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.dark body {
-  background-image:
-    radial-gradient(980px 560px at 50% -8%, rgb(231 201 138 / 0.16), transparent 62%),
-    radial-gradient(720px 480px at 100% 18%, rgb(231 201 138 / 0.07), transparent 58%),
-    radial-gradient(680px 460px at 0% 72%, rgb(196 150 120 / 0.06), transparent 55%);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .dark body {
-    background-attachment: fixed;
-  }
-}
 
 ::selection {
   background: var(--selection);
@@ -391,17 +379,6 @@ body {
 
 .dark .panel {
   background: linear-gradient(180deg, #2a2520, var(--surface));
-}
-
-.hero-atmosphere {
-  background: var(--background);
-}
-
-.dark .hero-atmosphere {
-  background:
-    radial-gradient(640px circle at 50% 8%, rgb(231 201 138 / 0.2), transparent 68%),
-    radial-gradient(520px circle at 18% 70%, rgb(231 201 138 / 0.08), transparent 70%),
-    radial-gradient(480px circle at 82% 78%, rgb(196 150 120 / 0.08), transparent 70%);
 }
 
 .ornament-rule {
@@ -473,7 +450,7 @@ body {
 }
 
 .dark .progress-fill {
-  background: linear-gradient(to right, #faeecd, #e7c98a);
+  background: var(--brand);
 }
 
 .curtain {
@@ -540,22 +517,6 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.card-glow {
-  opacity: 0.3;
-}
-
-.group:hover .card-glow {
-  opacity: 0.8;
-}
-
-.dark .card-glow {
-  opacity: 0.4;
-}
-
-.dark .group:hover .card-glow {
-  opacity: 0.9;
 }
 
 .model-wash-br {

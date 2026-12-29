@@ -3,13 +3,13 @@ import Link from "next/link";
 import { whatsappUrl } from "@/shared/config/contact";
 import { birthdayTemplatePath, ROUTES } from "@/shared/config/routes";
 import {
-  HOVER_LIFT_CLASS_NAME,
   PRESSABLE_CLASS_NAME,
   REVEAL_DETAIL_CARD,
   REVEAL_INTRO,
   REVEAL_MODULE,
   REVEAL_NOTE,
 } from "@/shared/constants/reveal";
+import { TEMPLATE_DETAIL_COPY } from "@/shared/data/template-detail-copy";
 import { ContactPanel } from "@/shared/ui/contact-panel";
 import { Reveal } from "@/shared/ui/reveal";
 import {
@@ -18,6 +18,7 @@ import {
   FEATURE_REVEAL_DELAY_SECONDS,
 } from "../constants/catalog";
 import { modelContactPanel } from "../data/birthday-contact";
+import { BIRTHDAY_DETAIL_COPY } from "../data/birthday-detail-copy";
 import type {
   BirthdayTemplateDetailProps,
   ColorSwatch,
@@ -41,11 +42,11 @@ export function BirthdayTemplateDetail({
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm font-light text-subtle">
           <Link href={ROUTES.home} className="hover:text-brand transition-colors">
-            Inicio
+            {TEMPLATE_DETAIL_COPY.homeLabel}
           </Link>
           <span className="text-bullet">&bull;</span>
           <Link href={ROUTES.birthday} className="hover:text-brand transition-colors">
-            Colección Cumpleaños
+            {BIRTHDAY_DETAIL_COPY.collectionLabel}
           </Link>
           <span className="text-bullet">&bull;</span>
           <span className="font-medium text-ink font-serif-luxury">
@@ -60,26 +61,21 @@ export function BirthdayTemplateDetail({
           <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
-          <span>Volver al Catálogo</span>
+          <span>{TEMPLATE_DETAIL_COPY.backToCatalog}</span>
         </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-16 sm:mb-20">
         <div className="lg:col-span-7 flex flex-col justify-center">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="font-serif-luxury text-[11px] font-semibold tracking-wider uppercase px-3 py-0.5 rounded-full bg-brand text-on-cta shadow-xs">
-              Modelo {template.number}
-            </span>
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted bg-chip border border-line-soft px-3 py-0.5 rounded-full">
-              {template.styleTag}
-            </span>
-          </div>
+          <p className="mb-4 text-xs text-subtle font-light tracking-wide">
+            Modelo {template.number} · {template.styleTag}
+          </p>
 
           <h1 className="font-serif-luxury text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.12]">
             {template.name}
           </h1>
           <p className="font-serif-luxury text-lg sm:text-xl text-emphasis font-light mt-1">
-            Diseño para {template.celebrantName}
+            {TEMPLATE_DETAIL_COPY.designedForPrefix} {template.celebrantName}
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mt-3 text-xs sm:text-sm text-subtle font-light">
@@ -87,7 +83,8 @@ export function BirthdayTemplateDetail({
               <svg className="size-4 text-brand-mid" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              Fecha Ref: <strong className="font-medium text-ink-soft">{template.dateExample}</strong>
+              {TEMPLATE_DETAIL_COPY.dateLabel}{" "}
+              <strong className="font-medium text-ink-soft">{template.dateExample}</strong>
             </span>
             <span>&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -101,7 +98,7 @@ export function BirthdayTemplateDetail({
 
           <div className="mt-6 p-5 sm:p-6 rounded-3xl bg-surface border border-line shadow-xs">
             <h2 className="text-xs font-serif-luxury uppercase tracking-[0.2em] text-brand font-semibold mb-2">
-              Concepto Editorial del Diseño
+              {TEMPLATE_DETAIL_COPY.storyTitle}
             </h2>
             <p className="text-sm sm:text-base text-muted font-light leading-relaxed">
               {template.story}
@@ -115,7 +112,7 @@ export function BirthdayTemplateDetail({
               rel="noopener noreferrer"
               className={`inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full btn-primary font-medium text-xs sm:text-sm ${PRESSABLE_CLASS_NAME}`}
             >
-              <span>Cotizar este Modelo por WhatsApp</span>
+              <span>{TEMPLATE_DETAIL_COPY.quoteCta}</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
 
@@ -126,7 +123,7 @@ export function BirthdayTemplateDetail({
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-line-strong hover:border-line-hover bg-chip text-ink font-medium text-xs sm:text-sm shadow-xs ${PRESSABLE_CLASS_NAME}`}
               >
-                <span>Ver Invitación en Vivo (Demo)</span>
+                <span>{TEMPLATE_DETAIL_COPY.demoCta}</span>
                 <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
@@ -150,7 +147,7 @@ export function BirthdayTemplateDetail({
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-black/55" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <p className="font-serif-luxury text-sm font-semibold">{template.name}</p>
-                  <p className="text-[11px] text-white/80 font-light">Retrato del modelo en la colección</p>
+                  <p className="text-[11px] text-white/80 font-light">{BIRTHDAY_DETAIL_COPY.previewCaption}</p>
                 </div>
               </div>
             ) : (
@@ -160,7 +157,7 @@ export function BirthdayTemplateDetail({
                   F{template.number}
                 </div>
                 <p className="font-serif-luxury text-xs uppercase tracking-[0.25em] text-faint">
-                  Modelo en Preparación
+                  {TEMPLATE_DETAIL_COPY.preparingLabel}
                 </p>
                 <h3 className="font-serif-luxury text-2xl font-normal text-ink-soft text-center mt-1">
                   {template.celebrantName}
@@ -176,7 +173,7 @@ export function BirthdayTemplateDetail({
               className={`model-wash model-wash-r p-4 ${template.theme.accentGradient} text-white flex items-center justify-between text-xs`}
               style={{ backgroundColor: template.theme.accent }}
             >
-              <span className="font-serif-luxury tracking-wider">Colección FestanovaCo Cumpleaños</span>
+              <span className="font-serif-luxury tracking-wider">{BIRTHDAY_DETAIL_COPY.collectionWash}</span>
               <span className="font-mono text-[10px] uppercase">{template.badge}</span>
             </div>
           </div>
@@ -195,10 +192,10 @@ export function BirthdayTemplateDetail({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
                 </svg>
               </div>
-              <h3 className="font-serif-luxury text-lg font-medium text-ink">Paleta de Colores</h3>
+              <h3 className="font-serif-luxury text-lg font-medium text-ink">{TEMPLATE_DETAIL_COPY.colorsTitle}</h3>
             </div>
             <p className="text-xs text-subtle font-light mb-4">
-              Combinación armónica seleccionada para este modelo:
+              {TEMPLATE_DETAIL_COPY.colorsIntro}
             </p>
             <div className="space-y-2.5">
               {template.colors.map((color: ColorSwatch) => (
@@ -219,7 +216,7 @@ export function BirthdayTemplateDetail({
             </div>
           </div>
           <p className="text-[11px] text-faint font-light mt-4 pt-3 border-t border-line-faint">
-            * Se pueden personalizar los tonos según la decoración de la fiesta.
+            {BIRTHDAY_DETAIL_COPY.colorsFootnote}
           </p>
         </Reveal>
 
@@ -235,10 +232,10 @@ export function BirthdayTemplateDetail({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                 </svg>
               </div>
-              <h3 className="font-serif-luxury text-lg font-medium text-ink">Música & Ambientación</h3>
+              <h3 className="font-serif-luxury text-lg font-medium text-ink">{TEMPLATE_DETAIL_COPY.musicTitle}</h3>
             </div>
             <p className="text-xs text-subtle font-light mb-4">
-              Melodía sugerida para la experiencia de apertura:
+              {TEMPLATE_DETAIL_COPY.musicIntro}
             </p>
             <div className="p-4 rounded-2xl bg-surface-sunken text-ink shadow-xs border border-line">
               <div className="flex items-center gap-3 mb-3">
@@ -254,19 +251,19 @@ export function BirthdayTemplateDetail({
                 <div className="progress-fill w-2/5 h-full rounded-full" />
               </div>
               <div className="flex items-center justify-between gap-3 text-[10px] text-subtle">
-                <span>Género: <strong className="text-ink-soft">{template.music.genre}</strong></span>
+                <span>{TEMPLATE_DETAIL_COPY.genreLabel} <strong className="text-ink-soft">{template.music.genre}</strong></span>
                 <span className="text-right">{template.music.playback}</span>
               </div>
             </div>
             <div className="mt-4 p-3 rounded-xl bg-inset border border-line-faint">
               <span className="text-[10px] uppercase font-semibold text-brand tracking-wider">
-                Vibra que transmite:
+                {TEMPLATE_DETAIL_COPY.vibeLabel}
               </span>
               <p className="text-xs text-muted font-light mt-1">{template.music.vibe}</p>
             </div>
           </div>
           <p className="text-[11px] text-faint font-light mt-4 pt-3 border-t border-line-faint">
-            * Puedes elegir la canción de la celebración.
+            {BIRTHDAY_DETAIL_COPY.musicFootnote}
           </p>
         </Reveal>
 
@@ -282,10 +279,10 @@ export function BirthdayTemplateDetail({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 className="font-serif-luxury text-lg font-medium text-ink">Capacidad de Imágenes</h3>
+              <h3 className="font-serif-luxury text-lg font-medium text-ink">{TEMPLATE_DETAIL_COPY.photosTitle}</h3>
             </div>
             <p className="text-xs text-subtle font-light mb-4">
-              Distribución de fotos en alta resolución para la plantilla:
+              {TEMPLATE_DETAIL_COPY.photosIntro}
             </p>
             <div className="grid grid-cols-3 gap-2 text-center mb-4">
               {template.photoCapacity.stats.map((stat) => (
@@ -302,7 +299,7 @@ export function BirthdayTemplateDetail({
             </p>
           </div>
           <p className="text-[11px] text-faint font-light mt-4 pt-3 border-t border-line-faint">
-            * Optimización automática para carga ultrarrápida en smartphones.
+            {TEMPLATE_DETAIL_COPY.photosFootnote}
           </p>
         </Reveal>
       </div>
@@ -312,14 +309,11 @@ export function BirthdayTemplateDetail({
           preset={REVEAL_INTRO}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3.5 py-1 rounded-full bg-badge shadow-[var(--shadow-badge)]">
-            Todo Incluido
-          </span>
-          <h2 className="font-serif-luxury text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-ink mt-3">
-            Módulos y características de esta plantilla
+          <h2 className="font-serif-luxury text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-ink">
+            {TEMPLATE_DETAIL_COPY.modulesTitle}
           </h2>
           <p className="text-xs sm:text-sm text-muted font-light mt-2">
-            Cada sección está pensada para la festejada y para sus invitados.
+            {BIRTHDAY_DETAIL_COPY.modulesDescription}
           </p>
         </Reveal>
 
@@ -329,17 +323,12 @@ export function BirthdayTemplateDetail({
               key={module.title}
               preset={REVEAL_MODULE}
               delaySeconds={(idx % CARD_REVEAL_COLUMN_COUNT) * FEATURE_REVEAL_DELAY_SECONDS}
-              className={`${HOVER_LIFT_CLASS_NAME} p-5 sm:p-6 rounded-3xl bg-surface hover:bg-surface-hover border border-line hover:border-accent shadow-xs flex flex-col justify-between`}
+              className="p-5 sm:p-6 rounded-3xl bg-surface border border-line shadow-xs flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="size-7 rounded-full bg-brand-muted-strong text-brand text-xs font-semibold flex items-center justify-center">
-                    0{idx + 1}
-                  </span>
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-subtle bg-chip px-2.5 py-0.5 rounded-full">
-                    {module.tag}
-                  </span>
-                </div>
+                <span className="mb-3 size-7 rounded-full bg-brand-muted-strong text-brand text-xs font-semibold flex items-center justify-center">
+                  0{idx + 1}
+                </span>
                 <h4 className="font-serif-luxury text-base font-medium text-ink mb-1.5">
                   {module.title}
                 </h4>
@@ -362,11 +351,11 @@ export function BirthdayTemplateDetail({
               ✓
             </span>
             <h3 className="font-serif-luxury text-xl sm:text-2xl md:text-3xl font-normal text-ink leading-snug">
-              ¿Cómo personalizamos este modelo para tu cumpleaños?
+              {BIRTHDAY_DETAIL_COPY.customTitle}
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-muted font-light leading-relaxed mb-6">
-            Al ordenar tu invitación con FestanovaCo, nosotros nos encargamos del montaje. Tú envías la información y preparamos el enlace exclusivo.
+            {TEMPLATE_DETAIL_COPY.customBody}
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
             {template.customizationNotes.map((note: string) => (
@@ -397,7 +386,7 @@ export function BirthdayTemplateDetail({
             &larr;
           </span>
           <div className="hidden sm:flex flex-col text-left">
-            <span className="text-[10px] text-faint">Anterior</span>
+            <span className="text-[10px] text-faint">{TEMPLATE_DETAIL_COPY.previousLabel}</span>
             <span className="font-serif-luxury font-medium text-ink">{prevTemplate.name}</span>
           </div>
         </Link>
@@ -406,7 +395,7 @@ export function BirthdayTemplateDetail({
           href={ROUTES.birthdayCatalog}
           className="text-xs font-serif-luxury uppercase tracking-widest text-brand font-semibold hover:underline"
         >
-          Catálogo Completo
+          {TEMPLATE_DETAIL_COPY.fullCatalog}
         </Link>
 
         <Link
@@ -414,7 +403,7 @@ export function BirthdayTemplateDetail({
           className="group flex items-center gap-2 text-xs text-subtle hover:text-brand"
         >
           <div className="hidden sm:flex flex-col text-right">
-            <span className="text-[10px] text-faint">Siguiente</span>
+            <span className="text-[10px] text-faint">{TEMPLATE_DETAIL_COPY.nextLabel}</span>
             <span className="font-serif-luxury font-medium text-ink">{nextTemplate.name}</span>
           </div>
           <span className="size-8 rounded-full border border-line-strong flex items-center justify-center group-hover:border-brand-mid transition-colors">

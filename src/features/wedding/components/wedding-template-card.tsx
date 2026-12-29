@@ -70,13 +70,10 @@ export function WeddingTemplateCard({
         <Link href={detailHref} className="min-w-0 hover:opacity-90">
           <div className="flex items-center gap-2 mb-1.5">
             <span
-              className={`inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider ${
+              className={`text-[10px] font-medium uppercase tracking-wider ${
                 template.isAvailable ? "text-brand" : "text-subtle"
               }`}
             >
-              {template.isAvailable ? (
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-dot animate-pulse" />
-              ) : null}
               {template.badge}
             </span>
             <span className="font-mono text-[10px] font-medium tracking-wider text-faint">

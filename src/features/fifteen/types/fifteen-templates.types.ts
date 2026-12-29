@@ -27,7 +27,6 @@ export interface PhotoCapacity {
 export interface IncludedModule {
   title: string;
   description: string;
-  tag: string;
 }
 
 export interface FifteenTemplate {

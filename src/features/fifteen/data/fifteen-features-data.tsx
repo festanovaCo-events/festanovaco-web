@@ -4,18 +4,16 @@ import type {
 } from "../types/fifteen-features.types";
 
 export const fifteenFeaturesIntro: FifteenFeaturesIntro = {
-  badge: "Experiencia Completa",
-  title: "¿Qué incluye tu invitación digital?",
+  title: "Qué incluye tu invitación",
   description:
-    "Todo lo necesario para que tus invitados vivan la celebración desde el primer momento en que abren la invitación.",
+    "Fecha, misa, recepción, fotos, música y confirmación, en el mismo enlace.",
 };
 
 export const fifteenFeatures: FifteenFeature[] = [
   {
-    title: "Confirmación RSVP en Vivo",
+    title: "Confirmación de asistencia",
     description:
-      "Tus invitados confirman asistencia desde el celular, con cupos y acompañantes, antes de la fecha límite.",
-    badge: "Gestión Fácil",
+      "Tus invitados confirman desde el celular, con cupos y acompañantes, antes de la fecha límite.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -28,10 +26,9 @@ export const fifteenFeatures: FifteenFeature[] = [
     ),
   },
   {
-    title: "Música de Fondo Personalizada",
+    title: "Música de fondo",
     description:
-      "La carta se abre con la canción de la celebración y el invitado elige si la visita suena con música.",
-    badge: "Ambiente Único",
+      "La carta se abre con la canción de la celebración y el invitado elige si suena.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -44,10 +41,9 @@ export const fifteenFeatures: FifteenFeature[] = [
     ),
   },
   {
-    title: "Ubicación GPS (Waze & Google Maps)",
+    title: "Cómo llegar",
     description:
-      "Botones directos para llegar a la misa y a la recepción sin perderse.",
-    badge: "Llegada Segura",
+      "Botones para llegar a la misa y a la recepción.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -66,10 +62,9 @@ export const fifteenFeatures: FifteenFeature[] = [
     ),
   },
   {
-    title: "Itinerario de la Celebración",
+    title: "Itinerario de la tarde",
     description:
       "Misa, recepción, comida, vals y baile, en el orden de la tarde.",
-    badge: "Cronograma",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -82,10 +77,9 @@ export const fifteenFeatures: FifteenFeature[] = [
     ),
   },
   {
-    title: "Código de Vestimenta",
+    title: "Vestimenta",
     description:
-      "Muestra la etiqueta de la noche y el color reservado para la quinceañera.",
-    badge: "Guía de Estilo",
+      "La etiqueta de la noche y el color reservado para la quinceañera.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -98,10 +92,9 @@ export const fifteenFeatures: FifteenFeature[] = [
     ),
   },
   {
-    title: "Mesa de Regalos",
+    title: "Mesa de regalos",
     description:
-      "Comparte la mesa de regalos con un enlace y un código, en una presentación discreta.",
-    badge: "Regalos",
+      "El enlace y el código de la mesa, en un bloque discreto de la invitación.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path

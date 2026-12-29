@@ -11,6 +11,7 @@ import {
 import { usePageSwap } from "@/shared/hooks/use-page-swap";
 import { Reveal } from "@/shared/ui/reveal";
 import { CATALOG_PAGE_SIZE } from "../constants/catalog";
+import { CATALOG_INTRO_COPY } from "../data/catalog-card-copy";
 import { FifteenTemplateCard } from "./fifteen-template-card";
 import type { FifteenTemplatesGridProps } from "../types/fifteen-templates.types";
 
@@ -49,14 +50,11 @@ export function FifteenTemplatesGrid({ templates }: FifteenTemplatesGridProps) {
         preset={REVEAL_INTRO}
         className="mb-10 sm:mb-12 border-b border-line pb-6"
       >
-        <span className="text-[11px] font-serif-luxury uppercase tracking-[0.2em] text-brand border border-badge-line px-3 py-0.5 rounded-full bg-badge shadow-[var(--shadow-badge)]">
-          Catálogo Editorial &bull; Colección Exclusiva
-        </span>
-        <h2 className="font-serif-luxury text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-ink mt-3">
-          Explora nuestros modelos de 15 años
+        <h2 className="font-serif-luxury text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-ink">
+          {CATALOG_INTRO_COPY.title}
         </h2>
         <p className="text-xs sm:text-sm text-muted font-light mt-1 max-w-xl">
-          Descubre plantillas con carta de apertura, música, itinerario y confirmación en vivo.
+          {CATALOG_INTRO_COPY.description}
         </p>
       </Reveal>
 

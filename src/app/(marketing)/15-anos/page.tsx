@@ -5,7 +5,7 @@ import { getFifteenDemoToken } from "@/shared/config/env";
 
 export const metadata: Metadata = {
   title: "15 Años",
-  description: "Invitaciones digitales para quince años.",
+  description: "Invitaciones digitales de quince años. Elige un modelo y lo armamos con tus datos.",
 };
 
 export default function FifteenRoute() {

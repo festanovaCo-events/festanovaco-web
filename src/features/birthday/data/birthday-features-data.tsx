@@ -4,18 +4,16 @@ import type {
 } from "../types/birthday-features.types";
 
 export const birthdayFeaturesIntro: BirthdayFeaturesIntro = {
-  badge: "Experiencia Completa",
-  title: "¿Qué incluye tu invitación digital?",
+  title: "Qué incluye tu invitación",
   description:
-    "Todo lo necesario para que tus invitados vivan la celebración desde el primer momento en que abren la invitación.",
+    "Fecha, lugar, fotos, música y confirmación, en el mismo enlace.",
 };
 
 export const birthdayFeatures: BirthdayFeature[] = [
   {
-    title: "Confirmación RSVP en Vivo",
+    title: "Confirmación de asistencia",
     description:
-      "Tus invitados confirman asistencia desde el celular, antes de la fecha límite.",
-    badge: "Gestión Fácil",
+      "Tus invitados confirman desde el celular, antes de la fecha límite.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -28,10 +26,9 @@ export const birthdayFeatures: BirthdayFeature[] = [
     ),
   },
   {
-    title: "Música de Fondo Personalizada",
+    title: "Música de fondo",
     description:
-      "La invitación se abre con la canción de la fiesta y el invitado elige si la visita suena con música.",
-    badge: "Ambiente Único",
+      "La invitación se abre con la canción de la fiesta y el invitado elige si suena.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -44,10 +41,9 @@ export const birthdayFeatures: BirthdayFeature[] = [
     ),
   },
   {
-    title: "Ubicación GPS (Waze & Google Maps)",
+    title: "Cómo llegar",
     description:
-      "Botón directo para llegar a la recepción sin perderse.",
-    badge: "Llegada Segura",
+      "Un botón para abrir el mapa y llegar a la recepción.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -66,10 +62,9 @@ export const birthdayFeatures: BirthdayFeature[] = [
     ),
   },
   {
-    title: "Calendario y Cuenta Regresiva",
+    title: "Calendario y cuenta regresiva",
     description:
-      "El gran día queda marcado y el tiempo que falta se actualiza hasta la fiesta.",
-    badge: "Cronograma",
+      "La fecha queda marcada y el tiempo que falta se actualiza hasta la fiesta.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -82,10 +77,9 @@ export const birthdayFeatures: BirthdayFeature[] = [
     ),
   },
   {
-    title: "Código de Vestimenta",
+    title: "Vestimenta",
     description:
-      "Muestra la etiqueta de la noche para que cada invitado llegue acorde a la celebración.",
-    badge: "Guía de Estilo",
+      "La etiqueta de la noche, para que cada invitado sepa cómo ir.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -98,10 +92,9 @@ export const birthdayFeatures: BirthdayFeature[] = [
     ),
   },
   {
-    title: "Sugerencia de Regalo",
+    title: "Sugerencia de regalo",
     description:
-      "Comparte un mensaje y los datos para quien quiera hacer un presente, en una presentación discreta.",
-    badge: "Regalos",
+      "Un mensaje y los datos para quien quiera hacer un presente.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
