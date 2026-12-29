@@ -3,18 +3,17 @@ import { ROUTES } from "@/shared/config/routes";
 import type { ContactPanelProps } from "@/shared/types/contact-panel.types";
 
 const WEDDING_WHATSAPP_MESSAGE =
-  "Hola FestanovaCo, quisiera asesoría para las invitaciones digitales de mi boda";
+  "Hola FestanovaCo, quiero una invitación digital para mi boda";
 
 export const weddingContactPanel: ContactPanelProps = {
-  badge: "Atención Personalizada para Novios",
-  title: "¿Deseas una invitación 100% personalizada?",
+  title: "¿Quieres un modelo a tu medida?",
   description:
-    "Si tienes una paleta de color específica, monograma propio o quieres adaptar uno de los modelos que están en preparación, escríbenos y creamos la invitación perfecta para tu matrimonio.",
+    "Si tienes colores, monograma o quieres adaptar uno de la colección, escríbenos y lo armamos para tu boda.",
   whatsappHref: whatsappUrl(WEDDING_WHATSAPP_MESSAGE),
-  whatsappLabel: "Hablar con un asesor por WhatsApp",
+  whatsappLabel: "Escríbenos por WhatsApp",
   secondaryHref: `mailto:${CONTACT_EMAIL}`,
-  secondaryLabel: "Escríbenos por Correo",
-  footnote: "FestanovaCo • Papelería Digital & Experiencias Web de Boda",
+  secondaryLabel: "Escríbenos por correo",
+  footnote: "FestanovaCo · Invitaciones de boda",
 };
 
 export function modelContactPanel(
@@ -22,14 +21,13 @@ export function modelContactPanel(
   whatsappHref: string,
 ): ContactPanelProps {
   return {
-    badge: "Atención Directa • Respuesta Rápida",
     title: `¿Te gustó el modelo ${modelName}?`,
     description:
-      "Escríbenos directamente a WhatsApp o envíanos un correo para consultar fecha de entrega, cotización y opciones de personalización para tu boda.",
+      "Escríbenos por WhatsApp o por correo. Te decimos plazo, precio y cómo lo adaptamos a tu boda.",
     whatsappHref,
-    whatsappLabel: "Pedir Asesoría para este Modelo",
+    whatsappLabel: "Pedir este modelo",
     secondaryHref: ROUTES.weddingCatalog,
-    secondaryLabel: "Ver Otros Modelos",
-    footnote: "FestanovaCo • Papelería Digital & Experiencias Web de Boda",
+    secondaryLabel: "Ver otros modelos",
+    footnote: "FestanovaCo · Invitaciones de boda",
   };
 }

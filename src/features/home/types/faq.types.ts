@@ -4,7 +4,6 @@ export type FaqItem = {
 };
 
 export type FaqIntro = {
-  badge: string;
   title: string;
   description: string;
 };

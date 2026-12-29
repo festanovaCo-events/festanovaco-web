@@ -182,7 +182,7 @@ Principios de composición:
 - **Poco ruido:** evita clusters de pills, tiras de stats, filas de iconos y bloques de marketing secundario en el hero.
 - **Motion con intención:** 2–3 movimientos deliberados (entrada, hover de CTA, transición de cortina); no decoración aleatoria.
 
-Modo claro: papel cálido (`neutral`) + tinta piedra + esmeralda de marca. Modo oscuro: noche cálida (`#161311`) con acentos champagne/oro (`#f3e0b5` / `#e7c98a`); el CTA pasa a gradiente dorado sobre texto oscuro.
+Modo claro: papel cálido (`neutral`) + tinta piedra + esmeralda de marca. Modo oscuro: noche cálida (`#161311`) con acentos champagne/oro (`#f3e0b5` / `#e7c98a`); el CTA pasa a champagne sólido sobre texto oscuro.
 
 ## Colors
 
@@ -198,17 +198,17 @@ La paleta se ancla en un fondo de papel cálido, tinta stone y un verde esmerald
 - **Tertiary / Blush (#9f1239):** Solo matices de categoría o estados especiales; no competir con brand.
 - **Live (#34d399):** Indicadores “en vivo” / puntos de estado.
 
-Contraste: texto normal ≥ WCAG AA (4.5:1). CTA light: blanco sobre brand. CTA dark: tinta oscura sobre gradiente oro.
+Contraste: texto normal ≥ WCAG AA (4.5:1). CTA light: blanco sobre brand. CTA dark: tinta oscura sobre champagne sólido.
 
 ## Typography
 
 Dos voces: serif de lujo para marca y títulos; sans ligera para cuerpo y UI.
 
-- **Playfair Display (**`font-serif-luxury`**):** Brand wordmark, H1–H3 de sección, nombres de plantilla, badges editoriales en mayúsculas con tracking amplio.
+- **Playfair Display (**`font-serif-luxury`**):** Brand wordmark, H1–H3 de sección y nombres de plantilla.
 - **Geist:** Cuerpo, nav, botones, metadatos. Preferir `font-light` / `font-medium`; evitar paredes de `font-bold` en sans.
 - **Geist Mono:** Metadatos técnicos (códigos de plantilla, badges de colección).
 
-Jerarquía típica de sección: badge label-sm (serif o sans uppercase) → headline serif → body-sm/md muted light → CTA.
+Jerarquía típica de sección: headline serif → body-sm/md muted light → CTA. El título abre la sección. Un estado real (demo en vivo, próximamente) puede ir como texto junto al modelo; no se abre cada bloque con la misma píldora.
 
 El wordmark es `Festanova` + `Co` en peso semibold y color `primary-mid` (light) o `gold` (sobre cortina oscura).
 
@@ -225,7 +225,7 @@ Hero de marketing: full-bleed o atmósfera de fondo a borde; no meter la imagen 
 Profundidad suave, no material design pesado.
 
 - Cards / paneles: `shadow-card` / `shadow-panel` (sombra brand teñida al 6–12% en light; más profunda en dark).
-- CTA: `shadow-cta` con glow brand; refuerza en hover.
+- CTA: fill sólido, sin glow. El hover oscurece un poco el mismo color.
 - Navbar: vidrio (`rgb(255 255 255 / 0.9)` light; tinta oscura translúcida en dark) + blur.
 - Alternativa flat: bordes `line` / `badge-line` y capas tonales (`surface` sobre `neutral`) cuando no haga falta sombra.
 - Dark mode: atmósfera con radiales champagne fijos en `body`; no aplanar a negro puro.
@@ -241,11 +241,11 @@ Lenguaje redondeado y amable, no geométrico-agresivo.
 
 ## Components
 
-- **Buttons primary (**`.btn-primary` **/** `.btn-asesoria`**):** Fill brand (light) o gradiente oro (dark); texto `on-cta`; uppercase tracking-wider; `rounded-full`; hover scale sutil (\~1.02) y active \~0.98.
+- **Buttons primary (**`.btn-primary` **/** `.btn-asesoria`**):** Fill brand sólido (light) o champagne sólido (dark); texto `on-cta`; uppercase tracking-wider; `rounded-full`; hover scale sutil (\~1.02) y active \~0.98.
 - **Buttons secondary:** Chip/surface, borde `line-strong`, texto ink; mismo radio full en CTAs de página.
 - **Buttons on-wash (**`.btn-on-wash`**):** Sobre foto/wash oscuro — borde blanco translúcido; hover a papel + tinta.
 - **Navbar:** Wordmark serif + links muted medium + un solo CTA asesoria; menú móvil sheet con items `rounded-xl`.
-- **Badges / chips:** Pill con borde `badge-line` o `brand-line`; label 11px uppercase tracking amplio.
+- **Estado de modelo:** Texto corto junto al código (`Demo en vivo`, `Próximamente`). No usar una píldora decorativa encima de cada título de sección.
 - **Panels (**`.panel`**):** Surface elevada; en dark, gradiente sutil hacia surface.
 - **Cards de catálogo:** Interacción (hover glow, link); no usar cards decorativas en el hero.
 - **Theme toggle:** Círculo 36px, borde `toggle-border`, sombra suave.
@@ -261,6 +261,7 @@ Lenguaje redondeado y amable, no geométrico-agresivo.
 - Do mantener contraste AA; en dark, texto champagne sobre fondos `#161311` / `#221e1a`.
 - Don't llenar el primer viewport con stats, agendas, direcciones o promos secundarias.
 - Don't superponer badges flotantes ni stickers encima de media hero.
+- Don't abrir cada sección con la misma píldora en mayúsculas; el título basta.
 - Don't caer en purple-on-white, glow neon ni tipografías system (Inter/Roboto/Arial) como voz de marca.
 - Don't añadir una tercera familia tipográfica ni un acento que compita con brand + gold.
 - Don't convertir secciones narrativas en dashboards de cards; las cards solo cuando contienen interacción (catálogo, FAQ, formularios).

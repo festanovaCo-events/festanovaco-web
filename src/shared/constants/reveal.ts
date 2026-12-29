@@ -62,6 +62,5 @@ export const MILLISECONDS_PER_SECOND = 1000;
 export const PAGE_SWAP_MS = 400;
 
 export const PRESSABLE_CLASS_NAME = "pressable";
-export const HOVER_LIFT_CLASS_NAME = "hover-lift";
 export const CATALOG_SWAP_CLASS_NAME = "catalog-swap";
 export const CATALOG_SWAP_LEAVING_CLASS_NAME = "is-leaving";

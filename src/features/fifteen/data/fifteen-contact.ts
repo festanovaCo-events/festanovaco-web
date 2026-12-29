@@ -3,18 +3,17 @@ import { ROUTES } from "@/shared/config/routes";
 import type { ContactPanelProps } from "@/shared/types/contact-panel.types";
 
 const FIFTEEN_WHATSAPP_MESSAGE =
-  "Hola FestanovaCo, quisiera asesoría para las invitaciones digitales de unos quince años";
+  "Hola FestanovaCo, quiero una invitación digital para unos quince años";
 
 export const fifteenContactPanel: ContactPanelProps = {
-  badge: "Atención Personalizada para Quinceañeras",
-  title: "¿Deseas una invitación 100% personalizada?",
+  title: "¿Quieres un modelo a tu medida?",
   description:
-    "Si tienes una paleta de color específica o quieres adaptar el modelo de la colección, escríbenos y creamos la invitación para tus quince.",
+    "Si tienes colores o quieres adaptar un modelo de la colección, escríbenos y lo armamos para tus quince.",
   whatsappHref: whatsappUrl(FIFTEEN_WHATSAPP_MESSAGE),
-  whatsappLabel: "Hablar con un asesor por WhatsApp",
+  whatsappLabel: "Escríbenos por WhatsApp",
   secondaryHref: `mailto:${CONTACT_EMAIL}`,
-  secondaryLabel: "Escríbenos por Correo",
-  footnote: "FestanovaCo • Papelería Digital & Experiencias Web de 15 Años",
+  secondaryLabel: "Escríbenos por correo",
+  footnote: "FestanovaCo · Invitaciones de quince",
 };
 
 export function modelContactPanel(
@@ -22,14 +21,13 @@ export function modelContactPanel(
   whatsappHref: string,
 ): ContactPanelProps {
   return {
-    badge: "Atención Directa • Respuesta Rápida",
     title: `¿Te gustó el modelo ${modelName}?`,
     description:
-      "Escríbenos directamente a WhatsApp o envíanos un correo para consultar fecha de entrega, cotización y opciones de personalización para tus quince.",
+      "Escríbenos por WhatsApp o por correo. Te decimos plazo, precio y cómo lo adaptamos a tus quince.",
     whatsappHref,
-    whatsappLabel: "Pedir Asesoría para este Modelo",
+    whatsappLabel: "Pedir este modelo",
     secondaryHref: ROUTES.fifteenCatalog,
-    secondaryLabel: "Ver Otros Modelos",
-    footnote: "FestanovaCo • Papelería Digital & Experiencias Web de 15 Años",
+    secondaryLabel: "Ver otros modelos",
+    footnote: "FestanovaCo · Invitaciones de quince",
   };
 }

@@ -4,32 +4,28 @@ import type {
 } from "@/features/home/types/how-it-works.types";
 
 export const howItWorksIntro: HowItWorksIntro = {
-  badge: "Proceso Simple",
-  title: "¿Cómo obtener tu invitación?",
+  title: "Cómo pedir tu invitación",
   description:
-    "En solo 3 pasos tendrás una experiencia web interactiva, moderna y elegante para compartir con tus invitados.",
+    "Eliges el modelo, nos pasas los datos y recibes el enlace para enviar.",
 };
 
 export const howItWorksSteps: HowItWorksStep[] = [
   {
     number: "01",
-    title: "Elige tu Evento",
+    title: "Elige el modelo",
     description:
-      "Selecciona la categoría y estilo que sueñas para tu celebración (Boda, 15 Años, Cumpleaños, Gala o Baby Shower).",
-    tag: "Paso Inicial",
+      "Mira las invitaciones de boda, quince o cumpleaños y quédate con el estilo que te guste.",
   },
   {
     number: "02",
-    title: "Personalizamos todo",
+    title: "Nos pasas los datos",
     description:
-      "Nos compartes la fecha, fotos, música de fondo, itinerario, código de vestimenta y ubicación con GPS (Waze / Maps).",
-    tag: "A tu medida",
+      "Fecha, fotos, música, itinerario, vestimenta y el lugar de la celebración.",
   },
   {
     number: "03",
-    title: "Comparte y celebra",
+    title: "Envías el enlace",
     description:
-      "Recibes tu enlace web exclusivo listo para enviar por WhatsApp, con confirmación de asistencia (RSVP) en tiempo real.",
-    tag: "100% Digital",
+      "Te llega la invitación lista para WhatsApp. Tus invitados confirman desde ahí.",
   },
 ];

@@ -20,7 +20,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       description:
         "Invitación de Jorge y Yina con tema Hojas Forest: portada en video, cuenta regresiva, ceremonia y fiesta en Cartagena, retratos y confirmación.",
       isAvailable: Boolean(demoHref01),
-      badge: demoHref01 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref01 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/wedding-demo-preview.jpg",
       theme: {
         accent: "#4A6360",
@@ -37,7 +37,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       ],
       demoHref: demoHref01,
       whatsappMessage:
-        "Hola FestanovaCo, me encanta el modelo 'Cartagena Romance (Jorge & Yina)' y quisiera recibir asesoría y cotización para mi boda.",
+        "Hola FestanovaCo, me gusta el modelo Cartagena Romance y quiero información para mi boda.",
       story:
         "Tema Hojas Forest para la boda de Jorge y Yina. La portada une video e imagen, sigue una cuenta regresiva y abre la ceremonia en la Parroquia Cristo Sacerdote y la fiesta en Los Alpes Social Hall, ambas en Cartagena, con mapa y calendario.",
       colors: [
@@ -66,32 +66,26 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
         {
           title: "Portada con video",
           description: "Imagen y video de fondo con los nombres de Jorge y Yina y la fecha 12.09.2026.",
-          tag: "Portada",
         },
         {
           title: "Cuenta regresiva",
           description: "Días, horas, minutos y segundos hasta el sábado 12 de septiembre de 2026.",
-          tag: "Tiempo",
         },
         {
           title: "Ceremonia y fiesta",
           description: "Parroquia Cristo Sacerdote a las 16:00 y Los Alpes Social Hall a las 19:30, con mapa y calendario.",
-          tag: "Mapas",
         },
         {
           title: "Retratos",
           description: "Galería de siete fotos con vista ampliada.",
-          tag: "Galería",
         },
         {
           title: "Vestuario, tips y canción",
           description: "Etiqueta elegante formal, nota sobre el blanco reservado a la novia y opción de sugerir una canción.",
-          tag: "Invitados",
         },
         {
           title: "Sobres, Instagram y confirmación",
           description: "Lluvia de sobres, hashtag #Jorge&Yina y confirmación de asistencia con cupos.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [
@@ -113,7 +107,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       description:
         "La misma boda de Jorge y Yina en Cartagena, compuesta con eucalipto, padres, itinerario, pases reservados y aviso de solo adultos.",
       isAvailable: Boolean(demoHref02),
-      badge: demoHref02 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref02 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/wedding-m02-preview.jpg",
       theme: {
         accent: "#3A4A3E",
@@ -130,7 +124,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       ],
       demoHref: demoHref02,
       whatsappMessage:
-        "Hola FestanovaCo, me gustaría apartar o solicitar información sobre el modelo 'Botanical Serenade' para mi boda.",
+        "Hola FestanovaCo, me gusta el modelo Botanical Serenade y quiero información para mi boda.",
       story:
         "Otra lectura de la boda de Jorge y Yina en Cartagena. La página abre con eucalipto, presenta a los padres, cita Colosenses 3:14-15 y recorre ceremonia, recepción, itinerario, pases, lluvia de sobres y el aviso de solo adultos.",
       colors: [
@@ -159,32 +153,26 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
         {
           title: "Portada botánica",
           description: "Monograma, foto de la pareja e ilustraciones de eucalipto.",
-          tag: "Portada",
         },
         {
           title: "Invitación y padres",
           description: "Cita bíblica, padres de Jorge y de Yina, y la frase de honor para invitar.",
-          tag: "Carta",
         },
         {
           title: "Ceremonia y recepción",
           description: "Parroquia Cristo Sacerdote a las 5:00 p. m. y Los Alpes Social Hall a las 7:30 p. m., con mapa.",
-          tag: "Mapas",
         },
         {
           title: "Itinerario",
           description: "Iglesia, cóctel, entrada de novios, banquete, fiesta y despedida, de 5:00 p. m. a 3:30 a. m.",
-          tag: "Horarios",
         },
         {
           title: "Pases reservados",
           description: "Muestra cuántos lugares quedan apartados para el invitado.",
-          tag: "Cupos",
         },
         {
           title: "Regalos, confirmación y solo adultos",
           description: "Lluvia de sobres, confirmación de asistencia y el aviso de celebración solo para adultos.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [
@@ -206,7 +194,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       description:
         "Carta en inglés para Sophia y Daniel: tema Emerald Gold, ceremonia y recepción, timeline, vestimenta, regalo con QR y datos para el invitado.",
       isAvailable: Boolean(demoHref03),
-      badge: demoHref03 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref03 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/wedding-m03-preview.jpg",
       theme: {
         accent: "#0B2E2A",
@@ -223,7 +211,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       ],
       demoHref: demoHref03,
       whatsappMessage:
-        "Hola FestanovaCo, me interesa el modelo 'Emerald Gold (Sophia & Daniel)' para mi matrimonio.",
+        "Hola FestanovaCo, me gusta el modelo Emerald Gold y quiero información para mi boda.",
       story:
         "Carta en inglés con el tema Emerald Gold. Sophia y Daniel se casan el sábado 24 de agosto de 2025: ceremonia en St. Mary's Catholic Church y recepción en The Botanical Garden. La página sigue con timeline, vestimenta, regalo y datos para quien viaja.",
       colors: [
@@ -252,32 +240,26 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
         {
           title: "Apertura en carta",
           description: "La invitación se abre como una carta antes de mostrar la página.",
-          tag: "Portada",
         },
         {
           title: "Ceremonia y recepción",
           description: "St. Mary's a las 4:00 p. m. y The Botanical Garden a las 6:00 p. m., con mapa y calendario.",
-          tag: "Mapas",
         },
         {
           title: "Timeline",
           description: "Ceremonia, fotos y cóctel, cena, baile y despedida con luces, hasta las 11:00 p. m.",
-          tag: "Horarios",
         },
         {
           title: "Código de vestimenta",
           description: "Semi formal, con cinco tonos de referencia para los invitados.",
-          tag: "Etiqueta",
         },
         {
           title: "Regalo con QR",
           description: "Mensaje de contribución y código para escanear.",
-          tag: "Regalos",
         },
         {
           title: "Invitado y confirmación",
           description: "Transporte, hotel, hashtag #SophiaAndDaniel2025 y RSVP antes del 10 de julio de 2025.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [
@@ -299,7 +281,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       description:
         "Carta con sello de lacre para Carlos y Camila: florales, padres, cuenta regresiva, recepción en Coatzacoalcos, itinerario y vestimenta.",
       isAvailable: Boolean(demoHref04),
-      badge: demoHref04 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref04 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/wedding-m04-preview.jpg",
       theme: {
         accent: "#B05E3C",
@@ -316,7 +298,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       ],
       demoHref: demoHref04,
       whatsappMessage:
-        "Hola FestanovaCo, me encanta el modelo 'Carta Terracota (Carlos & Camila)' y quisiera recibir asesoría y cotización para mi boda.",
+        "Hola FestanovaCo, me gusta el modelo Carta Terracota y quiero información para mi boda.",
       story:
         "Carta boho del tema Boho Terracota. Carlos y Camila celebran el 19 de diciembre de 2026 en el Salón de Eventos Jardín, en Coatzacoalcos. La portada reúne cita, padres, monograma y cuenta regresiva; después vienen la recepción, el itinerario y la vestimenta.",
       colors: [
@@ -345,32 +327,26 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
         {
           title: "Apertura con sello de lacre",
           description: "La carta se abre al tocar el sello y deja elegir si entra la música.",
-          tag: "Portada",
         },
         {
           title: "Portada, padres y cuenta regresiva",
           description: "Cita de Colosenses 3:14, padres de Camila y de Carlos, monograma y reloj hasta la boda.",
-          tag: "Carta",
         },
         {
           title: "Recepción e itinerario",
           description: "Salón de Eventos Jardín a las 17:00, con mapa. Luego recepción, entrada, brindis, banquete y fiesta.",
-          tag: "Horarios",
         },
         {
           title: "Código de vestimenta",
           description: "Semi formal, con la petición de evitar blanco y beige.",
-          tag: "Etiqueta",
         },
         {
           title: "Sobres y transferencia",
           description: "Lluvia de sobres y datos bancarios como sugerencia de regalo.",
-          tag: "Regalos",
         },
         {
           title: "Confirmación",
           description: "Pide respuesta antes del 5 de diciembre y cierra con una foto y el agradecimiento.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [
@@ -392,7 +368,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       description:
         "Invitación de Ethan y Olivia en Bogotá: ceremonia en el observatorio, cena en el Gran Hotel Estelar, historia, galería, cortejo y preguntas.",
       isAvailable: Boolean(demoHref05),
-      badge: demoHref05 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref05 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/wedding-m05-preview.jpg",
       theme: {
         accent: "#1E1B4B",
@@ -409,7 +385,7 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
       ],
       demoHref: demoHref05,
       whatsappMessage:
-        "Hola FestanovaCo, me gustaría solicitar informes sobre el modelo 'Noche Estrellada (Ethan & Olivia)'.",
+        "Hola FestanovaCo, me gusta el modelo Noche Estrellada y quiero información para mi boda.",
       story:
         "Tema Noche Estrellada para Ethan y Olivia, el 18 de agosto de 2027. La ceremonia es en el Mirador del Observatorio y la cena en el Gran Hotel Estelar, en Bogotá. La página cuenta la historia, muestra la galería, el plan de la noche, el cortejo y las preguntas de los invitados.",
       colors: [
@@ -438,32 +414,26 @@ export function getWeddingTemplates(demoHrefs: string[]): WeddingTemplate[] {
         {
           title: "Apertura y cuenta regresiva",
           description: "La carta se abre al tocarla. Luego vienen la fecha, el calendario y los días que faltan.",
-          tag: "Portada",
         },
         {
           title: "Historia en tres capítulos",
           description: "El encuentro en el sendero, el café y la pregunta bajo las estrellas.",
-          tag: "Historia",
         },
         {
           title: "Galería",
           description: "Cuatro fotos de la pareja en un recorrido propio.",
-          tag: "Galería",
         },
         {
           title: "Plan de la noche y dos sedes",
           description: "Ceremonia, cóctel, transporte, cena y baile, con mapa para el observatorio y el hotel.",
-          tag: "Horarios",
         },
         {
           title: "Cortejo",
           description: "Padrinos con nombre, foto y una línea sobre cada uno.",
-          tag: "Cortejo",
         },
         {
           title: "Preguntas y confirmación",
           description: "Vestimenta, transporte entre sedes, acompañantes y RSVP antes del 1 de agosto de 2027.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [

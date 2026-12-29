@@ -1,5 +1,6 @@
 export const FIRST_WEDDING_MODEL_NUMBER = 1;
 export const FIRST_XV_MODEL_NUMBER = 1;
+export const FIRST_BIRTHDAY_MODEL_NUMBER = 1;
 const MODEL_NUMBER_WIDTH = 2;
 
 const PATHS = {
@@ -11,10 +12,12 @@ const PATHS = {
   invitationsWedding: "/invitations-wedding-model-01",
   /** Primer origen de FIFTEEN_APP_URL. */
   invitationsXv: "/invitations-xv-model-01",
-  invitationsBirthday: "/invitations-birthday",
+  /** Primer origen de BIRTHDAY_APP_URL. */
+  invitationsBirthday: "/invitations-birthday-model-01",
   /** Prefijo anterior a los modelos numerados. Sigue redirigiendo al modelo 01. */
   legacyInvitationsWedding: "/invitations-wedding",
   legacyInvitationsFifteen: "/invitations-15-anos",
+  legacyInvitationsBirthday: "/invitations-birthday",
 } as const;
 
 export const SECTION_IDS = {
@@ -27,6 +30,9 @@ export const SECTION_IDS = {
   fifteenFeatures: "caracteristicas",
   fifteenCatalog: "catalogo",
   fifteenCustom: "personalizable",
+  birthdayFeatures: "caracteristicas",
+  birthdayCatalog: "catalogo",
+  birthdayCustom: "personalizable",
 } as const;
 
 function sectionRoute(path: string, sectionId: string): string {
@@ -44,6 +50,9 @@ export const ROUTES = {
   fifteenFeatures: sectionRoute(PATHS.fifteen, SECTION_IDS.fifteenFeatures),
   fifteenCatalog: sectionRoute(PATHS.fifteen, SECTION_IDS.fifteenCatalog),
   fifteenCustom: sectionRoute(PATHS.fifteen, SECTION_IDS.fifteenCustom),
+  birthdayFeatures: sectionRoute(PATHS.birthday, SECTION_IDS.birthdayFeatures),
+  birthdayCatalog: sectionRoute(PATHS.birthday, SECTION_IDS.birthdayCatalog),
+  birthdayCustom: sectionRoute(PATHS.birthday, SECTION_IDS.birthdayCustom),
 } as const;
 
 export type Category = "wedding" | "birthday" | "fifteen";
@@ -75,6 +84,23 @@ export function xvInvitationPath(modelNumber: number): string {
 
 export function fifteenTemplatePath(templateId: string): string {
   return `${ROUTES.fifteen}/${templateId}`;
+}
+
+/** Prefijo público de un modelo de cumpleaños: `/invitations-birthday-model-01`, `-02`, … */
+export function birthdayInvitationPath(modelNumber: number): string {
+  if (
+    !Number.isInteger(modelNumber) ||
+    modelNumber < FIRST_BIRTHDAY_MODEL_NUMBER
+  ) {
+    throw new Error(`Número de modelo de cumpleaños inválido: ${modelNumber}`);
+  }
+
+  const paddedModelNumber = String(modelNumber).padStart(MODEL_NUMBER_WIDTH, "0");
+  return `/invitations-birthday-model-${paddedModelNumber}`;
+}
+
+export function birthdayTemplatePath(templateId: string): string {
+  return `${ROUTES.birthday}/${templateId}`;
 }
 
 export function categoryPath(category: Category): string {
@@ -128,4 +154,16 @@ export function invitationsXvUrl(
   modelNumber: number = FIRST_XV_MODEL_NUMBER,
 ): string {
   return withOptionalToken(xvInvitationPath(modelNumber), token);
+}
+
+/**
+ * URL pública de una invitación de cumpleaños en el shell.
+ * @param token — opcional
+ * @param modelNumber — 1 → model-01 (por defecto 1)
+ */
+export function invitationsBirthdayUrl(
+  token?: string,
+  modelNumber: number = FIRST_BIRTHDAY_MODEL_NUMBER,
+): string {
+  return withOptionalToken(birthdayInvitationPath(modelNumber), token);
 }

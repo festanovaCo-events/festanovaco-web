@@ -8,13 +8,9 @@ export const comingSoonToneClassName: Record<
   ComingSoonToneClasses
 > = {
   honey: {
-    pill: "border-honey-line",
-    dot: "bg-honey",
     accent: "text-honey",
   },
   blush: {
-    pill: "border-blush-line",
-    dot: "bg-blush",
     accent: "text-blush",
   },
 };
