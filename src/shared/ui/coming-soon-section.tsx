@@ -4,7 +4,6 @@ import type { ComingSoonSectionProps } from "@/shared/types/coming-soon.types";
 
 export function ComingSoonSection({
   tone,
-  badge,
   accent,
   description,
   whatsappHref,
@@ -16,19 +15,6 @@ export function ComingSoonSection({
 
   return (
     <section className="relative mx-auto max-w-4xl px-4 sm:px-6 py-20 sm:py-28 text-center">
-      <div
-        className={`mb-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pill border shadow-xs backdrop-blur-md ${toneClasses.pill}`}
-      >
-        <span
-          className={`w-1.5 h-1.5 rounded-full animate-pulse ${toneClasses.dot}`}
-        />
-        <span
-          className={`text-[11px] font-serif-luxury tracking-widest uppercase font-semibold ${toneClasses.accent}`}
-        >
-          {badge}
-        </span>
-      </div>
-
       <h1 className="font-serif-luxury text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-ink leading-[1.15]">
         Invitaciones Digitales <br />
         <span className={`italic font-normal ${toneClasses.accent}`}>

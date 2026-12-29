@@ -26,6 +26,16 @@ const nextConfig: NextConfig = {
         destination: `${ROUTES.invitationsXv}/:path*`,
         permanent: true,
       },
+      {
+        source: ROUTES.legacyInvitationsBirthday,
+        destination: ROUTES.invitationsBirthday,
+        permanent: true,
+      },
+      {
+        source: `${ROUTES.legacyInvitationsBirthday}/:path*`,
+        destination: `${ROUTES.invitationsBirthday}/:path*`,
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

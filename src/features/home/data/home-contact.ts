@@ -2,16 +2,15 @@ import { CONTACT_EMAIL, whatsappUrl } from "@/shared/config/contact";
 import type { ContactPanelProps } from "@/shared/types/contact-panel.types";
 
 const HOME_WHATSAPP_MESSAGE =
-  "Hola FestanovaCo, quiero crear mi invitación digital exclusiva";
+  "Hola FestanovaCo, quiero una invitación digital";
 
 export const homeContactPanel: ContactPanelProps = {
-  badge: "Atención personalizada",
-  title: "¿Listo para diseñar tu invitación soñada?",
+  title: "¿Quieres que armemos tu invitación?",
   description:
-    "Escríbenos directamente a WhatsApp o envíanos un correo. Te asesoramos con la plantilla perfecta, cotización inmediata y personalización total.",
+    "Escríbenos por WhatsApp o por correo. Te decimos modelo, precio y plazo.",
   whatsappHref: whatsappUrl(HOME_WHATSAPP_MESSAGE),
   whatsappLabel: "Escríbenos por WhatsApp",
   secondaryHref: `mailto:${CONTACT_EMAIL}`,
-  secondaryLabel: "Escríbenos por Correo",
-  footnote: "Servicio para toda Colombia • Entregas digitales 100% online",
+  secondaryLabel: "Escríbenos por correo",
+  footnote: "Trabajamos en línea, estés donde estés. La entrega es digital.",
 };

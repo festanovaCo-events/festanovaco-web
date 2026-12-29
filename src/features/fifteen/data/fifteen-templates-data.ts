@@ -17,7 +17,7 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       description:
         "Carta rosa para los XV de Paola Sofía: misa en Atotonilco el Grande, recepción, itinerario con vals, padres, padrinos y confirmación.",
       isAvailable: Boolean(demoHref01),
-      badge: demoHref01 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref01 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/xv-m01-preview.jpg",
       theme: {
         accent: "#D08B9A",
@@ -34,7 +34,7 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       ],
       demoHref: demoHref01,
       whatsappMessage:
-        "Hola FestanovaCo, me encanta el modelo 'Carta Rosa (Paola Sofía)' y quisiera recibir asesoría y cotización para unos quince años.",
+        "Hola FestanovaCo, me gusta el modelo Carta Rosa y quiero información para unos quince años.",
       story:
         "Carta en rosa para los XV de Paola Sofía, el 26 de septiembre de 2026. La misa es en el Templo y Convento de San Agustín, en Atotonilco el Grande, y la recepción en el Salón & Spa Los Arcos. La página presenta a padres y padrinos, el itinerario de la tarde y la confirmación de asistencia.",
       colors: [
@@ -52,43 +52,37 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       },
       photoCapacity: {
         stats: [
-          { count: 4, label: "Retratos" },
+          { count: 3, label: "Retratos" },
           { count: 1, label: "Portada" },
           { count: 1, label: "Cierre" },
         ],
         description:
-          "Cuatro retratos de la quinceañera: de pie, sentada, de espaldas y el retrato de portada. El itinerario es de horarios y no lleva fotos.",
+          "Tres retratos de la quinceañera: de pie en la portada, sentada y con ramo de flores. El itinerario es de horarios y no lleva fotos.",
       },
       includedModules: [
         {
           title: "Apertura en carta",
           description: "La invitación se abre como una carta y deja elegir si entra la música.",
-          tag: "Portada",
         },
         {
           title: "Portada y cuenta regresiva",
           description: "Nombre de Paola Sofía, la frase de bienvenida y el tiempo que falta para el 26 de septiembre de 2026.",
-          tag: "Tiempo",
         },
         {
           title: "Padres y padrinos",
           description: "Sebastian Gonzales Arnez y Nayeli Torrez Claros, con sus padrinos Zinedine Flores Indra y Cindy Lopez Acuña.",
-          tag: "Familia",
         },
         {
           title: "Misa y recepción",
           description: "Templo de San Agustín a las 2:00 p. m. y Salón & Spa Los Arcos a las 3:30 p. m., con mapa y calendario.",
-          tag: "Mapas",
         },
         {
           title: "Itinerario",
           description: "Celebración religiosa, recepción, comida, vals y baile, de 2:00 p. m. a 8:00 p. m.",
-          tag: "Horarios",
         },
         {
           title: "Vestimenta, regalos y confirmación",
           description: "Etiqueta formal, rosa reservado para la quinceañera, mesa en Liverpool y RSVP antes del 20 de septiembre.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [
@@ -110,7 +104,7 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       description:
         "Carta dorada para los XV de Ximena: sello de lacre, padres, ceremonia, recepción, vals, cuenta regresiva y confirmación.",
       isAvailable: Boolean(demoHref02),
-      badge: demoHref02 ? "Demo en Vivo" : "Próximamente",
+      badge: demoHref02 ? "Disponible" : "Próximamente",
       previewImage: "/images/templates/xv-m02-preview.jpg",
       theme: {
         accent: "#C4A15A",
@@ -127,7 +121,7 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       ],
       demoHref: demoHref02,
       whatsappMessage:
-        "Hola FestanovaCo, me encanta el modelo 'Sello Dorado (Ximena)' y quisiera recibir asesoría y cotización para unos quince años.",
+        "Hola FestanovaCo, me gusta el modelo Sello Dorado y quiero información para unos quince años.",
       story:
         "Carta en oro para los XV de Ximena, el 29 de diciembre de 2026. La invitación se abre con un sello de lacre. Luego presenta a sus padres Maria González y Juan Pérez, la ceremonia en la Parroquia de San Judas Tadeo, la recepción en Hacienda Santa Fe, el vals, la cuenta regresiva y la confirmación.",
       colors: [
@@ -145,49 +139,43 @@ export function getFifteenTemplates(demoHrefs: string[]): FifteenTemplate[] {
       },
       photoCapacity: {
         stats: [
-          { count: 3, label: "Retratos" },
           { count: 1, label: "Portada" },
+          { count: 2, label: "Flores" },
           { count: 1, label: "Sello" },
         ],
         description:
-          "Tres retratos de la quinceañera: portada, sentada y de pie entre flores. El sello de lacre y las florituras son ilustración.",
+          "Un retrato de la quinceañera en la portada y dos fotos de flores: rosas y peonías. El sello de lacre y las florituras son ilustración.",
       },
       includedModules: [
         {
           title: "Apertura con sello de lacre",
           description: "La carta se abre al tocar el sello y deja elegir si entra la música.",
-          tag: "Portada",
         },
         {
           title: "Portada y padres",
           description: "Nombre de Ximena, la bendición y sus padres Maria González y Juan Pérez.",
-          tag: "Familia",
         },
         {
           title: "Ceremonia, recepción y vals",
           description: "Parroquia de San Judas Tadeo a las 5:00 p. m., Hacienda Santa Fe a las 7:00 p. m. y vals a las 9:00 p. m., con mapa.",
-          tag: "Mapas",
         },
         {
           title: "Código de vestimenta",
           description: "Etiqueta formal, con el rosa reservado para la quinceañera.",
-          tag: "Etiqueta",
         },
         {
-          title: "Cuenta regresiva y retratos",
-          description: "La frase de Ximena, dos retratos y el tiempo que falta para el 29 de diciembre de 2026.",
-          tag: "Tiempo",
+          title: "Cuenta regresiva y flores",
+          description: "La frase de Ximena, dos fotos de flores y el tiempo que falta para el 29 de diciembre de 2026.",
         },
         {
           title: "Regalo y confirmación",
           description: "Tu presencia es suficiente, con la opción de un sobre el día del evento, y el botón para confirmar.",
-          tag: "RSVP",
         },
       ],
       customizationNotes: [
         "Nombre, padres, fecha y lugares se cambian con los datos de la celebración.",
         "La música de fondo se sustituye por el archivo de la quinceañera.",
-        "Los tres retratos, el sello y el mensaje de regalo se reemplazan.",
+        "El retrato, las fotos de flores, el sello y el mensaje de regalo se reemplazan.",
         "La paleta activa es oro: principal, profundo, papel y tinta.",
       ],
     },

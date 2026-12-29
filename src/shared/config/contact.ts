@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = "573000000000";
+const WHATSAPP_PHONE = "573242689415";
 
 export const CONTACT_EMAIL = "festanovaco.events@gmail.com";
 

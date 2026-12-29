@@ -15,7 +15,6 @@ import { Reveal } from "@/shared/ui/reveal";
 import { isAppRoute, isMailLink } from "@/shared/utils/href";
 
 export function ContactPanel({
-  badge,
   title,
   description,
   whatsappHref,
@@ -40,13 +39,6 @@ export function ContactPanel({
       className={`panel relative overflow-hidden rounded-5xl sm:rounded-7xl border border-line p-8 sm:p-14 text-center backdrop-blur-2xl ${className}`}
     >
       <div className="relative z-10 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brand-line bg-brand-muted backdrop-blur-md mb-6">
-          <span className="size-2 rounded-full bg-brand-dot animate-pulse" />
-          <span className="text-[11px] font-medium uppercase tracking-widest text-brand">
-            {badge}
-          </span>
-        </div>
-
         <Title className={contactTitleClassName[heading]}>{title}</Title>
 
         <p className={contactDescriptionClassName[heading]}>{description}</p>

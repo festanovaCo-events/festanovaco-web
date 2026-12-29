@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: "FestanovaCo",
     template: "%s | FestanovaCo",
   },
-  description: "Invitaciones digitales para bodas, cumpleaños y celebraciones.",
+  description: "Invitaciones digitales para bodas, quince años y cumpleaños.",
 };
 
 const themeScript = `
