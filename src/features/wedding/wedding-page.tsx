@@ -12,8 +12,8 @@ export function WeddingPage({ demoToken }: WeddingPageProps) {
   return (
     <div className="w-full flex flex-col min-h-screen">
       <WeddingHero />
-      <WeddingFeaturesIncluded />
       <WeddingTemplatesGrid templates={templates} />
+      <WeddingFeaturesIncluded />
       <WeddingContactBanner />
     </div>
   );

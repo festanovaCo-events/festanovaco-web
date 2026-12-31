@@ -1,14 +1,23 @@
 import type { ReactNode } from "react";
 
-export interface HeroCategory {
+interface HeroCategoryBase {
   id: string;
   title: string;
   href: string;
-  subtitle: string;
-  isAvailable: boolean;
+}
+
+export interface PublishedHeroCategory extends HeroCategoryBase {
+  isAvailable: true;
+  photoSrc: string;
+}
+
+export interface UpcomingHeroCategory extends HeroCategoryBase {
+  isAvailable: false;
   iconNode: ReactNode;
 }
 
+export type HeroCategory = PublishedHeroCategory | UpcomingHeroCategory;
+
 export type HeroCardProps = {
-  cat: HeroCategory;
+  cat: PublishedHeroCategory;
 };

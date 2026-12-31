@@ -12,8 +12,8 @@ export function FifteenPage({ demoToken }: FifteenPageProps) {
   return (
     <div className="w-full flex flex-col min-h-screen">
       <FifteenHero />
-      <FifteenFeaturesIncluded />
       <FifteenTemplatesGrid templates={templates} />
+      <FifteenFeaturesIncluded />
       <FifteenContactBanner />
     </div>
   );

@@ -12,8 +12,8 @@ export function BirthdayPage({ demoToken }: BirthdayPageProps) {
   return (
     <div className="w-full flex flex-col min-h-screen">
       <BirthdayHero />
-      <BirthdayFeaturesIncluded />
       <BirthdayTemplatesGrid templates={templates} />
+      <BirthdayFeaturesIncluded />
       <BirthdayContactBanner />
     </div>
   );

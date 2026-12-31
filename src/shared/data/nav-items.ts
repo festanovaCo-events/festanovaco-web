@@ -8,19 +8,19 @@ export const homeNavItems: NavItem[] = [
 ];
 
 export const weddingNavItems: NavItem[] = [
-  { href: ROUTES.weddingFeatures, label: "Qué incluye" },
   { href: ROUTES.weddingCatalog, label: "Catálogo" },
+  { href: ROUTES.weddingFeatures, label: "Qué incluye" },
   { href: ROUTES.weddingCustom, label: "A tu medida" },
 ];
 
 export const fifteenNavItems: NavItem[] = [
-  { href: ROUTES.fifteenFeatures, label: "Qué incluye" },
   { href: ROUTES.fifteenCatalog, label: "Catálogo" },
+  { href: ROUTES.fifteenFeatures, label: "Qué incluye" },
   { href: ROUTES.fifteenCustom, label: "A tu medida" },
 ];
 
 export const birthdayNavItems: NavItem[] = [
-  { href: ROUTES.birthdayFeatures, label: "Qué incluye" },
   { href: ROUTES.birthdayCatalog, label: "Catálogo" },
+  { href: ROUTES.birthdayFeatures, label: "Qué incluye" },
   { href: ROUTES.birthdayCustom, label: "A tu medida" },
 ];
